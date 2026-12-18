@@ -1,0 +1,98 @@
+{
+  "choice": "adjusted",
+  "p6_focus": [
+    "weighted",
+    "xgb_p6",
+    0.5,
+    1.15
+  ],
+  "winners": {
+    "xgb": "xgb_tune4",
+    "cat": "cat_forward_cat",
+    "lgb": "lgb_tune1"
+  },
+  "ensembles": {
+    "top_three": {
+      "xgb_tune4": 0.3333333333333333,
+      "xgb_add_crash": 0.3333333333333333,
+      "xgb_tune2": 0.3333333333333333
+    },
+    "across_algorithms": {
+      "xgb_tune4": 0.3333333333333333,
+      "cat_forward_cat": 0.3333333333333333,
+      "lgb_tune1": 0.3333333333333333
+    },
+    "complementary": {
+      "xgb_add_crash": 0.3333333333333333,
+      "xgb_tune3": 0.3333333333333333,
+      "cat_threeway_soft": 0.3333333333333333
+    },
+    "weighted": {
+      "xgb_tune2": 0.4,
+      "xgb_exhaustive_xgb": 0.2,
+      "cat_forward_cat": 0.4
+    }
+  },
+  "threshold_source": "weighted",
+  "multipliers": [
+    1.0,
+    1.1,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "priorities": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9
+  ],
+  "stack_inputs": [
+    "xgb_selective",
+    "cat_selective",
+    "lgb_selective"
+  ],
+  "pool": [
+    "xgb_tune4",
+    "xgb_add_crash",
+    "xgb_tune2",
+    "xgb_tune3",
+    "xgb_exhaustive_xgb",
+    "xgb_add_weather",
+    "cat_forward_cat",
+    "lgb_tune1",
+    "xgb_p6_soft",
+    "xgb_threeway_soft",
+    "cat_p6_soft",
+    "cat_threeway_soft",
+    "lgb_p6_soft",
+    "lgb_threeway_soft"
+  ],
+  "routes": {
+    "binary": "P6 vs remaining, redistribute remaining mass with standard model",
+    "threeway": [
+      [
+        6
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        4,
+        5,
+        9
+      ]
+    ],
+    "soft_weights": [
+      0.8,
+      0.2
+    ]
+  }
+}

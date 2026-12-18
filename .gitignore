@@ -1,0 +1,38 @@
+# Raw inputs and prepared/downloaded data
+/data/Calls_for_Service_(NIBRS_Reporting_Period_2022_-_Present).csv
+/data/Calls for Serivce Data Dictionary (DD).xlsx
+/prepared/
+/external_12/
+/downloads/
+/raw_downloads/
+/private_evaluation/
+labels_2025.csv
+
+# Submissions and predictions
+submission*.csv
+**/submissions*/
+**/predictions*.csv
+**/predictions*.npz
+
+# Generated training and analysis outputs
+/trained_models/
+/training_results/
+/analysis/
+/outputs*/
+/final_decision.json
+/historical_recall.csv
+/feature_importance_by_priority.csv
+feature_importance_by_priority_default.csv
+slurm-*.out
+*.log
+
+# Python and notebook artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
+Thumbs.db
