@@ -1,0 +1,31 @@
+{
+  "components": [
+    "xgb_tune2",
+    "xgb_exhaustive_xgb",
+    "cat_forward_cat"
+  ],
+  "weights": [
+    0.29,
+    0.42,
+    0.29
+  ],
+  "multipliers": [
+    0.7788007830714049,
+    1.2860302907864547,
+    1.2062302494209807,
+    1.1987148205416183,
+    1.7117222030848647,
+    1.0,
+    1.0
+  ],
+  "priorities": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9
+  ],
+  "selection_note": "Frozen retrospective 2025 score rules. No labels are read at inference."
+}

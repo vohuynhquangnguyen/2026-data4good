@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from tqdm import tqdm
-from feature_pipeline import build_matrix
+from .feature_pipeline import build_matrix
 
 PRIORITIES = np.array([1,2,3,4,5,6,9])
 SEEDS = (7,17,27)
