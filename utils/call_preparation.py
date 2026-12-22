@@ -49,9 +49,6 @@ import pandas as pd
 # Optional libraries reported by library_status(), in this order.
 OPTIONAL_LIBRARIES = ["requests", "lightgbm", "sklearn", "scipy", "holidays"]
 
-# Kept from the original setup cell, which set this switch but never read it. Not used.
-UNUSED_TARGET_DOWNLOAD = False
-
 
 def have(module_name):
     """True if ``module_name`` is installed (checked without importing it)."""
@@ -227,9 +224,7 @@ def combine_calls(train_raw, test_raw, smoke=False):
 # =============================================================================
 # (decision, reason) for each raw column: "keep" as a feature, "derive" (replaced by
 # recomputed features), "drop" (not used) or "target" (the label). Unlisted columns
-# are kept. The post-dispatch fields of Tempe's public file (FinalCaseType, UnitID1-3,
-# ReportFlag, CaseStatus, ClearedBy, CallType, CallCategory, CreatedOn, LastEditedOn)
-# are never downloaded or used.
+# are kept.
 COLUMN_DECISIONS = {
     "PrimaryKey": ("derive", "identifier; only its year + running number are used (creation order, gaps)"),
     "OccurrenceDatetime": ("derive", "UTC timestamp -> local hour, weekday, month, day of year, day of month, minute"),
@@ -501,7 +496,11 @@ def add_call_history(calls):
        PrimaryKey number.
     5. ``_add_surprise_columns``: surprise_* columns, the last hour against earlier weeks.
 
-    Every column uses only the call itself and earlier calls, and none reads Priority.
+    Steps 1 and 2 describe the call itself. The n_*, s_prev_* and surprise_* columns
+    use only earlier calls in time order (calls in the same second are ordered by their
+    PrimaryKey running number). The prev_* columns describe the call created just before
+    it in the same PrimaryKey year, which can have a later occurrence time; no saved
+    model reads them. No column reads Priority.
     """
     calls = calls.copy()
     _add_code_columns(calls)

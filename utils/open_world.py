@@ -217,12 +217,11 @@ def sun_minutes(doy):
             noon - 4 * hour_angle(TWILIGHT_ZENITH), noon + 4 * hour_angle(TWILIGHT_ZENITH))
 
 
-def trailing_counts(call_groups, call_t, evt_groups, evt_t, window, call_keys=None, evt_keys=None):
+def trailing_counts(call_groups, call_t, evt_groups, evt_t, window):
     """For each call: number of events in the same group with call_t - window <= t < call_t.
 
     Returns float32. Groups are compared as text, events without a time are dropped,
-    and calls whose group has no events get 0. ``call_keys`` and ``evt_keys`` are
-    accepted but not used.
+    and calls whose group has no events get 0.
     """
     out = np.zeros(len(call_t), dtype=np.float32)
     events = pd.DataFrame({"group": np.asarray(evt_groups).astype(str), "time": evt_t}).dropna().sort_values("time")
@@ -580,9 +579,8 @@ def build(calls, fetch_external=True, use_unused_external=False):
     "weather_open_meteo", "nws_warnings_iem", "census_acs", "cdc_svi",
     "tempe_crashes" and "openstreetmap" when ``fetch_external`` is true, or
     "downloads" when it is false. ``use_unused_external`` switches on the optional
-    sources (ACS, SVI and OpenStreetMap). In a SMOKE run the
-    original setup cell turned the downloads off, so pass fetch_external=False then
-    (the notebook does).
+    sources (ACS, SVI and OpenStreetMap). In a SMOKE run the original setup cell turned
+    the downloads off, so pass fetch_external=False then (the notebook does).
     """
     context = calendars(calls)
     status = {"calendars": "built in"}

@@ -54,7 +54,7 @@ Sections 2 to 4 run only when `prepared/` lacks one of `features.pkl`, `features
 | 8 | Optional check on 2024 Q4 | `historical_recall.csv` |
 | 9 | Final training on all labelled calls, seeds 7, 17 and 27 | `trained_models/` |
 | 10 | Prediction of the test calls | `results/submission.csv` |
-| 11 | Mean absolute SHAP value of every input, per model and priority | `results/feature_importance_by_priority.csv` |
+| 11 | Mean absolute SHAP value of every input for each model's score of each priority (needs no priorities) | `results/feature_importance_by_priority.csv` |
 
 Sections 2 to 4 also write other files to `prepared/`, among them the download status in `prepared/external_status.json`, and keep their downloads (see Public data). Sections 7 and 9 write only when `RUN_TRAINING` is on.
 

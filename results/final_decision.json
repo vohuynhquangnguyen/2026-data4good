@@ -27,5 +27,5 @@
     6,
     9
   ],
-  "selection_note": "Chosen by comparing the public leaderboard scores of earlier submissions. No labels are read at inference."
+  "selection_note": "Chosen by comparing the public leaderboard scores of earlier submissions. The pipeline reads only the 2022-2024 training priorities; test.csv has none."
 }

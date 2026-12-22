@@ -645,8 +645,9 @@ def _public_context_features(npz_path, calls, local_time, hourly_temperature):
     features['tree_density'] = tract_value(pub['trees'][loc] / np.maximum(MIN_LAND_KM2, land))  # trees per km2
     features['land_park_share'] = tract_value(pub['parks'][loc])
     features['land_km2'] = tract_value(land)
-    # Previous observed hourly temperature only, never a future observation: the median
-    # over the calls in each hour, read from the hour before the call (NaN if no calls).
+    # The ERA5 reanalysis temperature (Open-Meteo archive) of the hour before the call:
+    # the median over the calls in each hour, read from the hour before the call (NaN if
+    # no calls). ERA5 is public weather; it is not tied to any call or priority.
     hours = local_time.dt.floor('h')
     temperature = hourly_temperature.groupby(hours).median()
     features['air_prev_temp'] = temperature.reindex(hours - pd.Timedelta(hours=1)).to_numpy()
