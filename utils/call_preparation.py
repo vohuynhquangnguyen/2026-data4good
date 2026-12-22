@@ -304,12 +304,8 @@ KEYWORDS = {"kw_weapon": r"WEAPON|GUN|KNIFE|ARMED|SHOT|SHOOT", "kw_injury": r"IN
 MINUTE, HOUR, DAY = 60, 3600, 86400                    # seconds, for the count windows
 TIME_ORIGIN = pd.Timestamp("2020-01-01", tz="UTC")     # tsec = whole seconds since this instant
 OLD_REGIME_END = pd.Timestamp("2022-06-01", tz="UTC")  # regime_old = 1 before this date (the Jan-May 2022 regime)
-HOUR_BANDS = [-1, 5, 11, 17, 23]   # hourband 0: 00-05 h, 1: 06-11 h, 2: 12-17 h, 3: 18-23 h
 PLACE_DECIMALS = 4                 # llkey rounds coordinates to 4 decimals (about 10 m)
 NO_EARLIER_CALL = 1e9              # s_prev_* value (seconds) for the first call of a group
-# cnt_<columns joined by "_">: number of calls in the whole table (training and test
-# calls, all dates) that share these values.
-COMBINATION_COUNTS = [["InitialCaseType", "HowReceived"], ["InitialCaseType", "Zone"], ["InitialCaseType", "hourband"]]
 
 
 def past_count(t, groups, window):
@@ -336,14 +332,6 @@ def since_prev(t, groups):
         d = np.diff(t[idx].astype(float), prepend=np.nan)
         out[idx] = np.where(np.isnan(d), NO_EARLIER_CALL, d)
     return out
-
-
-def keystr(df, keys):
-    """The values of the ``keys`` columns joined with "|" for each row, as Python strings ("NA" when missing)."""
-    k = df[keys[0]].astype("string").fillna("NA")
-    for c in keys[1:]:
-        k = k + "|" + df[c].astype("string").fillna("NA")
-    return k.astype(str)
 
 
 def _add_code_columns(calls):
@@ -374,16 +362,16 @@ def _add_code_columns(calls):
 def _add_clock_and_place_columns(calls):
     """Add the local clock columns, tsec, regime_old, has_ll and llkey to ``calls`` in place; returns nothing.
 
-    hour, dow (Monday = 0), month, doy, day_of_month, mod (minute of the day), weekend
-    (Saturday or Sunday) and hourband (HOUR_BANDS) use Arizona time. tsec counts whole
-    seconds since TIME_ORIGIN. llkey identifies the place: the coordinates rounded to
-    PLACE_DECIMALS, or a key unique to the row when they are missing, so calls without
-    coordinates never share a place. Used by the saved models: doy, weekend, has_ll.
-    The other columns are not used by the saved models, but later steps compute with
-    some of them: tsec (the counts, gaps and prev_gap_s here, and the offense and crash
-    windows in open_world), llkey (the counts at the same place), hourband
-    (cnt_InitialCaseType_hourband), hour, dow and mod (open_world.calendars, with doy)
-    and has_ll (the crash cells and OpenStreetMap distances in open_world).
+    hour, dow (Monday = 0), month, doy, day_of_month, mod (minute of the day) and
+    weekend (Saturday or Sunday) use Arizona time. tsec counts whole seconds since
+    TIME_ORIGIN. llkey identifies the place: the coordinates rounded to PLACE_DECIMALS,
+    or a key unique to the row when they are missing, so calls without coordinates
+    never share a place. Used by the saved models: doy, weekend, has_ll. The other
+    columns are not used by the saved models, but later steps compute with some of
+    them: tsec (the counts, gaps and prev_gap_s here, and the crash windows in
+    open_world), llkey (the counts at the same place), hour, dow and mod
+    (open_world.calendars, with doy) and has_ll (the crash cells and OpenStreetMap
+    distances in open_world).
     """
     local = calls["dtl"]
     calls["hour"] = local.dt.hour
@@ -393,7 +381,6 @@ def _add_clock_and_place_columns(calls):
     calls["day_of_month"] = local.dt.day
     calls["mod"] = calls["hour"] * 60 + local.dt.minute
     calls["weekend"] = (calls["dow"] >= 5).astype(int)
-    calls["hourband"] = pd.cut(calls["hour"], HOUR_BANDS, labels=False)
     calls["tsec"] = (calls["dt"] - TIME_ORIGIN).dt.total_seconds().astype(np.int64)
     calls["regime_old"] = (calls["dt"] < OLD_REGIME_END).astype(int)
     calls["has_ll"] = calls["Latitude"].notna().astype(int)
@@ -461,16 +448,6 @@ def _add_previous_call_columns(calls):
     calls["prev_same_type"] = (calls.InitialCaseType == calls.prev_type).astype(int)
 
 
-def _add_combination_counts(calls):
-    """Add the cnt_* columns (COMBINATION_COUNTS) to ``calls`` in place, as floats; returns nothing.
-
-    Not used by the saved models.
-    """
-    for keys in COMBINATION_COUNTS:
-        k = keystr(calls, keys)
-        calls["cnt_" + "_".join(keys)] = k.map(k.value_counts()).astype(float)
-
-
 def _hourly_surprise(groups, call_hours, all_hours):
     """Return ``(last_hour, usual)`` for each call, as two float arrays.
 
@@ -518,22 +495,19 @@ def add_call_history(calls):
 
     1. ``_add_code_columns``: *_num copies, ct_* code parts and kw_* keyword flags.
     2. ``_add_clock_and_place_columns``: hour, dow, month, doy, day_of_month, mod,
-       weekend, hourband, tsec, regime_old, has_ll and llkey.
+       weekend, tsec, regime_old, has_ll and llkey.
     3. ``_add_recent_call_counts``: n_* counts of recent calls and s_prev_* gaps.
     4. ``_add_previous_call_columns``: prev_* columns about the previous call by
        PrimaryKey number.
-    5. ``_add_combination_counts``: cnt_* counts over the whole table.
-    6. ``_add_surprise_columns``: surprise_* columns, the last hour against earlier weeks.
+    5. ``_add_surprise_columns``: surprise_* columns, the last hour against earlier weeks.
 
-    The time-based features look only at earlier calls; only the cnt_* counts use the
-    whole table (training and test calls together). None reads Priority.
+    Every column uses only the call itself and earlier calls, and none reads Priority.
     """
     calls = calls.copy()
     _add_code_columns(calls)
     _add_clock_and_place_columns(calls)
     _add_recent_call_counts(calls)
     _add_previous_call_columns(calls)
-    _add_combination_counts(calls)
     _add_surprise_columns(calls)
     return calls
 
@@ -554,7 +528,6 @@ GIVEN_NUM = (["ct_num", "ct_is_alpha", "ct_suffixR"] + list(KEYWORDS) +
               "n_type_60m", "n_type_24h", "n_typezone_30m", "n_typegrid_30m", "n_group_ll_30m", "n_grid_10m", "n_grid_7d",
               "n_ll_10m", "n_ll_1h", "n_ll_30d", "n_ll_365d", "n_lltype_365d", "s_prev_ll", "s_prev_typegrid",
               "s_prev_grid", "s_prev_city", "prev_gap_s", "prev_seq_gap", "prev_same_place", "prev_same_type",
-              "cnt_InitialCaseType_HowReceived", "cnt_InitialCaseType_Zone", "cnt_InitialCaseType_hourband",
               "surprise_city", "surprise_city_ratio", "surprise_zone", "surprise_zone_ratio"])
 # Candidates the screening always keeps.
 CORE = {"InitialCaseType", "HowReceived", "InitialCaseTypeGroup", "ct_num", "ct_suffix", "hour", "regime_old", "has_ll"}

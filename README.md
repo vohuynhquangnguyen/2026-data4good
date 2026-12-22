@@ -34,7 +34,7 @@ The settings cell at the top of the notebook holds these switches. The defaults 
 | `SMOKE` | off | Run section 2 on a 3% sample without its downloads, to test the preparation code. The sample replaces `prepared/features.pkl`, so training (section 9) stops, and so does every later run until you delete `prepared/features.pkl`. |
 | `FETCH_EXTERNAL` | on | Download the section 2 weather, weather warnings and Tempe crashes, and the optional sources when `INCLUDE_OPTIONAL_EXTERNAL` is on. Leave it on: the models need the Open-Meteo temperature, so a preparation run with it off stops in section 9 with `KeyError: 'wx_temperature_2m'`, and later runs stop there too until you delete `prepared/features.pkl`. `SMOKE` turns it off by itself. |
 | `RUN_SCREENING` | `False` | Re-run the feature screening of notebook section 2.5 and save its scores in `prepared/feature_screening.csv`. No later step reads them, so the predictions do not change. |
-| `INCLUDE_OPTIONAL_EXTERNAL` | `False` | Also download CDC SVI, Tempe offenses and OpenStreetMap places, and try Census ACS (that step always fails and adds no columns). Needs `FETCH_EXTERNAL`. No saved model uses them. |
+| `INCLUDE_OPTIONAL_EXTERNAL` | `False` | Also download CDC SVI and OpenStreetMap places, and try Census ACS (that step always fails and adds no columns). Needs `FETCH_EXTERNAL`. No saved model uses them. |
 
 `SMOKE` and `FETCH_EXTERNAL` can also be set as environment variables (`SMOKE=1`, `FETCH_EXTERNAL=0`) before starting Jupyter, and `AUDIT_DOWNLOAD_CACHE` can name another folder for the section 4 downloads (the default is `downloads/`).
 
@@ -58,7 +58,7 @@ Sections 2 to 4 run only when `prepared/` lacks one of `features.pkl`, `features
 
 Sections 2 to 4 also write other files to `prepared/`, among them the download status in `prepared/external_status.json`, and keep their downloads (see Public data). Sections 7 and 9 write only when `RUN_TRAINING` is on.
 
-Features that use priorities (section 5) are computed only from the training calls of each fold, a split of the calls by date: folds 1 to 4 train on the calls before a quarter of 2024 and score that quarter, and fold 5 trains on all labelled calls and predicts the test calls. A validation or test call therefore never contributes its own priority.
+Features that use priorities (section 5) are computed only from the training calls of each fold, a split of the calls by date: folds 1 to 4 train on the calls before a quarter of 2024 and score that quarter, and fold 5 trains on all labelled calls and predicts the test calls. A validation or test call therefore never contributes its own priority, and `test.csv` has no priorities at all.
 
 ## Repository layout
 
@@ -76,7 +76,7 @@ utils/
   training_functions.py      sections 6 to 9: tuning, training and blending
 ```
 
-The repository tracks `results/final_decision.json` and `results/feature_importance_by_priority.csv`; `.gitignore` leaves out `submission*.csv`. The zip package contains all of `results/` from our run and the census and NCES files listed under Public data. A run fills in the rest of `prepared/` and `downloads/`, creates `trained_models/`, overwrites `results/`, and, when those options are on, writes `training_results/` and `historical_recall.csv`. In `config/`, the files `identity.json`, `locked.json` and `profiles.json` record the original experiments (environment, candidate input lists and the ensemble those experiments chose); the notebook does not read them. The submitted blend is in `ensemble_config.json`.
+The repository tracks `results/final_decision.json` and `results/feature_importance_by_priority.csv`; `.gitignore` leaves out `submission*.csv`. The zip package contains all of `results/` from our run and the census and NCES files listed under Public data. A run fills in the rest of `prepared/` and `downloads/`, creates `trained_models/`, overwrites `results/`, and, when those options are on, writes `training_results/` and `historical_recall.csv`. In `config/`, the files `identity.json`, `locked.json` and `profiles.json` record the original experiments (environment, candidate input lists and the ensemble those experiments chose); the notebook does not read them. The submitted blend is in `ensemble_config.json`. We chose its weights and multipliers by comparing the public leaderboard scores of our earlier submissions.
 
 The preparation code keeps the formulas the saved models were trained with. Changing a formula changes the features, so the models would need retraining.
 
@@ -93,7 +93,7 @@ The preparation code keeps the formulas the saved models were trained with. Chan
 | Tempe crash records | data.tempe.gov | `downloads/cr.csv` (section 2 also downloads them, without keeping a copy) | yes |
 | Tempe Fire Medical opioid-overdose incidents | data.tempe.gov | `downloads/ems.csv` | yes |
 | Tempe and Guadalupe tree inventory | services.arcgis.com | `downloads/trees*.json` | yes |
-| Optional: Census ACS, CDC SVI, Tempe offenses, OpenStreetMap | api.census.gov, svi.cdc.gov, data.tempe.gov, overpass-api.de (or overpass.kumi.systems) | not kept | no |
+| Optional: Census ACS, CDC SVI, OpenStreetMap | api.census.gov, svi.cdc.gov, overpass-api.de (or overpass.kumi.systems) | not kept | no |
 
 If a required source fails, the run stops. Open-Meteo fails more quietly: section 2 records the failure in `prepared/external_status.json` and saves the features without the temperature. The run then stops in the first cell that builds the model inputs (section 9 with the default settings) with `KeyError: 'wx_temperature_2m'`. Delete `prepared/features.pkl` before running again, or later runs skip sections 2 to 4 and stop there too. A failed source marked "no" only leaves its own columns out, and no saved model uses those columns. The weather warning flags are always 0, because the Mesonet file now writes times in a format the code does not read.
 

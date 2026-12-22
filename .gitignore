@@ -1,12 +1,7 @@
-# Raw inputs and prepared/downloaded data
-/data/Calls_for_Service_(NIBRS_Reporting_Period_2022_-_Present).csv
-/data/Calls for Serivce Data Dictionary (DD).xlsx
+# Prepared and downloaded data
 /prepared/
 /external_12/
 /downloads/
-/raw_downloads/
-/private_evaluation/
-labels_2025.csv
 
 # Submissions and predictions
 submission*.csv

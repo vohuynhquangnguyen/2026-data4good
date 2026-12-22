@@ -18,7 +18,6 @@ and ``call_preparation.save_prepared`` stores them in prepared/features.pkl. ``b
    * ``add_census_acs``: Census American Community Survey 2022 by tract -> acs_*
      (optional);
    * ``add_cdc_svi``: CDC Social Vulnerability Index 2022 by tract -> svi_* (optional);
-   * ``add_tempe_offenses``: Tempe General Offenses -> crime_* counts (optional);
    * ``add_tempe_crashes``: Tempe crash records -> crash_cell_365d;
    * ``add_openstreetmap``: OpenStreetMap points of interest -> osm_* (optional);
 
@@ -52,10 +51,6 @@ USED_BY_MODELS = ("is_holiday", "asu_in_session", "asu_home_game_day", "wx_tempe
 TEMPE_LAT, TEMPE_LON = 33.4255, -111.9400   # Tempe city centre: weather point and sun times
 BBOX = (33.31, -112.00, 33.46, -111.86)      # south, west, north, east (Tempe), for OpenStreetMap
 
-# Tempe calls-for-service map layer. Not used: the original setup cell defined it but
-# never requested it.
-CFS_LAYER = "https://services.arcgis.com/lQySeXwbBg53XWDi/ArcGIS/rest/services/Calls_For_Service/FeatureServer/0/query"
-OFFENSES_CSV = "https://data.tempe.gov/api/download/v1/items/1563be5b343b4f78b1163e97a9a503ad/csv?layers=0"  # Tempe General Offenses
 CRASHES_CSV = "https://data.tempe.gov/api/download/v1/items/0c333bd164d64d62aa0ee6f99b1ccf82/csv?layers=0"   # Tempe crash records
 WEATHER_URL = "https://archive-api.open-meteo.com/v1/archive"
 NWS_URL = "https://mesonet.agron.iastate.edu/cgi-bin/request/gis/watchwarn.py"
@@ -136,10 +131,7 @@ ACS_COLUMNS = ["pop", "med_income", "med_age", "poverty_rate", "renter_share", "
 # SVI percentile ranks: overall and the four themes (saved as svi_<lower-case name>).
 SVI_COLUMNS = ["RPL_THEMES", "RPL_THEME1", "RPL_THEME2", "RPL_THEME3", "RPL_THEME4"]
 
-HISTORY_DAYS = 365         # offense and crash records kept from this many days before the first call
-VIOLENT_OFFENSES = "ASSAULT|ROBBERY|HOMICIDE|MURDER|RAPE|SEX|WEAPON|KIDNAP|AGGRAVATED"
-OFFENSE_WINDOWS_DAYS = (90, 365)
-OFFENSES_EXPECTED_END = pd.Timestamp("2025-11-01", tz="UTC")  # warn when the offense records end before this
+HISTORY_DAYS = 365         # crash records kept from this many days before the first call
 CRASH_CELL_DEG = 0.005     # crash cells are 0.005 degrees (about 500 m) on each side
 CRASH_WINDOW_DAYS = 365
 
@@ -467,61 +459,6 @@ def add_cdc_svi(context, status, tracts, use_unused_external):
         status["cdc_svi"] = _failure(e)
 
 
-def add_tempe_offenses(calls, context, status, tracts, use_unused_external):
-    """Add counts of recent Tempe offenses near each call (crime_* columns) to ``context``; returns nothing.
-
-    Records "tempe_offenses" in ``status``: rows kept, the date and offense columns
-    used, and the time range. Optional: skipped unless ``use_unused_external`` is true.
-    Not used by the saved models. crime_<unit>_<kind>_<days>d counts the offenses in
-    the call's beat (unit "beat") or tract ("tract"), violent ones (VIOLENT_OFFENSES) or
-    all, in the 90 or 365 days before the call. Calls after the last offense record use
-    the counts as of that record. If the table has a PrimaryKey column, a call whose own
-    PrimaryKey appears in it gets a window ending one second earlier, to leave out its
-    own record. The columns are found by name pattern (find_col), because the export's
-    names are not fixed. Prints a WARNING when the records end before
-    OFFENSES_EXPECTED_END.
-    """
-    try:
-        if not use_unused_external:
-            raise SkipExternal("SKIPPED: Tempe offenses are not used by the final model manifests")
-        offenses = pd.read_csv(io.BytesIO(http_get(OFFENSES_CSV, as_json=False, timeout=600)), low_memory=False)
-        date_col = find_col(offenses, [r"^OccurrenceDatetime$", r"Occur.*Date", r"Report.*Date", r"Date"])
-        offense_col = find_col(offenses, [r"Offense.*Desc", r"Offense", r"NIBRS", r"Crime"])
-        beat_col = find_col(offenses, [r"ReportBeat", r"Beat"])
-        tract_col = find_col(offenses, [r"CensusTract"])
-        key_col = find_col(offenses, [r"PrimaryKey"])
-        offenses["t"] = pd.to_datetime(offenses[date_col], errors="coerce", utc=True)
-        offenses = offenses.dropna(subset=["t"])
-        offenses = offenses[(offenses.t >= calls.dt.min() - pd.Timedelta(days=HISTORY_DAYS)) & (offenses.t <= calls.dt.max())]
-        offenses["tsec"] = (offenses.t - TIME_ORIGIN).dt.total_seconds()
-        description = offenses[offense_col].astype(str).str.upper() if offense_col else pd.Series("", index=offenses.index)
-        offenses["violent"] = description.str.contains(VIOLENT_OFFENSES)
-        coverage_end = offenses.tsec.max()
-        # Windows end at the call, or at the last record for later calls (stale but consistent).
-        window_end = np.minimum(calls.tsec.values.astype(float), coverage_end)
-        if key_col:   # leave out the call's own record: end its window 1 s earlier if the record exists
-            own = set(offenses[key_col].astype(str))
-            window_end = np.where(calls.PrimaryKey.isin(own), np.minimum(window_end, calls.tsec.values - 1), window_end)
-        for unit, unit_col, call_units in [("beat", beat_col, calls.ReportBeat), ("tract", tract_col, tracts)]:
-            if unit_col is None:
-                continue
-            offense_units = normalize_tract(offenses[unit_col]) if unit == "tract" else offenses[unit_col].astype("string").str.strip()
-            if unit == "tract":
-                offense_units = offense_units   # does nothing; kept from the original
-            for kind, mask in [("violent", offenses.violent), ("all", pd.Series(True, index=offenses.index))]:
-                for days in OFFENSE_WINDOWS_DAYS:
-                    context[f"crime_{unit}_{kind}_{days}d"] = trailing_counts(call_units.values, window_end, offense_units[mask].values,
-                                                                               offenses.tsec[mask].values, days * DAY)
-        status["tempe_offenses"] = {"rows": len(offenses), "date_col": date_col, "offense_col": offense_col,
-                                    "coverage": [str(offenses.t.min()), str(offenses.t.max())]}
-        if offenses.t.max() < OFFENSES_EXPECTED_END:
-            print("WARNING: offenses data ends", offenses.t.max(), "- later calls use counts frozen at that date")
-    except SkipExternal as e:
-        status["tempe_offenses"] = str(e)
-    except Exception as e:
-        status["tempe_offenses"] = _failure(e)
-
-
 def _crash_cell(lat, lon):
     """Label "<row>_<column>" of the CRASH_CELL_DEG grid cell holding each point ("<NA>" parts when missing)."""
     return (np.round(lat / CRASH_CELL_DEG).astype("Int64").astype(str) + "_"
@@ -641,9 +578,9 @@ def build(calls, fetch_external=True, use_unused_external=False):
     ``(context, status)``. ``context`` has one row per call, with the same index as
     ``calls``. ``status`` has one entry per step, in this order: "calendars", then
     "weather_open_meteo", "nws_warnings_iem", "census_acs", "cdc_svi",
-    "tempe_offenses", "tempe_crashes" and "openstreetmap" when ``fetch_external`` is
-    true, or "downloads" when it is false. ``use_unused_external`` switches on the
-    optional sources (ACS, SVI, Tempe offenses and OpenStreetMap). In a SMOKE run the
+    "tempe_crashes" and "openstreetmap" when ``fetch_external`` is true, or
+    "downloads" when it is false. ``use_unused_external`` switches on the optional
+    sources (ACS, SVI and OpenStreetMap). In a SMOKE run the
     original setup cell turned the downloads off, so pass fetch_external=False then
     (the notebook does).
     """
@@ -652,11 +589,10 @@ def build(calls, fetch_external=True, use_unused_external=False):
     if fetch_external:
         add_weather(calls, context, status)
         add_nws_warnings(calls, context, status)
-        # 11-digit tract IDs, the join key for ACS, SVI and the offense counts.
+        # 11-digit tract IDs, the join key for ACS and SVI.
         tracts = normalize_tract(calls.CensusTractID)
         add_census_acs(context, status, tracts, use_unused_external)
         add_cdc_svi(context, status, tracts, use_unused_external)
-        add_tempe_offenses(calls, context, status, tracts, use_unused_external)
         add_tempe_crashes(calls, context, status)
         add_openstreetmap(calls, context, status, use_unused_external)
     else:
