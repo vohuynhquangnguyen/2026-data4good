@@ -111,8 +111,10 @@ SYNODIC_MONTH_DAYS = 29.530588853                       # mean length of the lun
 # =============================================================================
 # Download settings
 # =============================================================================
-# First day of weather and warnings: a week before the first call, so that the
-# trailing weather windows are filled from the first call on.
+# First day of the weather and warning downloads, a week before the first call
+# (2022-01-01 07:00 UTC). The 24-hour and 6-hour weather windows are full from the
+# first call on. The 336-hour window of temp_anom_14d is full only from 2022-01-07
+# 23:00 UTC: earlier calls get the mean of the 176 to 335 hours available.
 CONTEXT_START = "2021-12-25"
 # Hourly weather series requested from Open-Meteo, in wx_* column order.
 WEATHER_VARIABLES = ("temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,"
@@ -207,9 +209,10 @@ def sun_minutes(doy):
     dawn and dusk use TWILIGHT_ZENITH. Local time is UTC-7.
     """
     g = 2 * np.pi / 365 * (doy - 1)   # fractional year, radians
-    eqt = 229.18 * (0.000075 + 0.001868 * np.cos(g) - 0.032077 * np.sin(g) - 0.014615 * np.cos(2 * g) - 0.040849 * np.sin(2 * g))  # equation of time, minutes
+    # Equation of time (minutes) and solar declination (radians).
+    eqt = 229.18 * (0.000075 + 0.001868 * np.cos(g) - 0.032077 * np.sin(g) - 0.014615 * np.cos(2 * g) - 0.040849 * np.sin(2 * g))
     dec = (0.006918 - 0.399912 * np.cos(g) + 0.070257 * np.sin(g) - 0.006758 * np.cos(2 * g) + 0.000907 * np.sin(2 * g)
-           - 0.002697 * np.cos(3 * g) + 0.00148 * np.sin(3 * g))  # solar declination, radians
+           - 0.002697 * np.cos(3 * g) + 0.00148 * np.sin(3 * g))
     lat = np.radians(TEMPE_LAT)
 
     def hour_angle(zenith):
@@ -230,15 +233,16 @@ def trailing_counts(call_groups, call_t, evt_groups, evt_t, window, call_keys=No
     accepted but not used.
     """
     out = np.zeros(len(call_t), dtype=np.float32)
-    ev = pd.DataFrame({"g": np.asarray(evt_groups).astype(str), "t": evt_t}).dropna().sort_values("t")
-    by = {g: d.t.values for g, d in ev.groupby("g")}
-    cg = np.asarray(call_groups).astype(str)
-    for g, idx in pd.Series(np.arange(len(cg))).groupby(cg).indices.items():
-        ts = by.get(g)
-        if ts is None:
+    events = pd.DataFrame({"group": np.asarray(evt_groups).astype(str), "time": evt_t}).dropna().sort_values("time")
+    event_times = {group: rows["time"].values for group, rows in events.groupby("group")}   # sorted, per group
+    call_group_names = np.asarray(call_groups).astype(str)
+    for group, call_rows in pd.Series(np.arange(len(call_group_names))).groupby(call_group_names).indices.items():
+        times = event_times.get(group)
+        if times is None:
             continue
-        ct = call_t[idx]
-        out[idx] = np.searchsorted(ts, ct, side="left") - np.searchsorted(ts, ct - window, side="left")
+        window_ends = call_t[call_rows]
+        out[call_rows] = (np.searchsorted(times, window_ends, side="left")
+                          - np.searchsorted(times, window_ends - window, side="left"))
     return out
 
 
@@ -269,7 +273,8 @@ def calendars(calls):
     big_crowd_day, is_daylight, is_twilight, min_from_sunset, day_length_h, moon_illum
     (lit fraction of the moon, 0 to 1), the km_<landmark> distances,
     game_x_near_stadium, session_x_near_campus and late_weekend_near_mill.
-    Used by the saved models: is_holiday, asu_in_session and asu_home_game_day.
+    Used by the saved models: is_holiday, asu_in_session and asu_home_game_day; the
+    other columns are not used by the saved models.
     """
     cal = pd.DataFrame(index=calls.index)
     day = calls.dtl.dt.tz_localize(None).dt.normalize()   # local date, at midnight
@@ -332,44 +337,49 @@ def calendars(calls):
 # 2. Downloaded sources (each adds columns to ``context`` and one ``status`` entry)
 # =============================================================================
 def add_weather(calls, context, status):
-    """Add the weather of each call's UTC hour (wx_* columns) to ``context`` and the "weather_open_meteo" entry to ``status``; returns nothing.
+    """Add each call's hourly weather (wx_* columns) to ``context``; returns nothing.
 
-    Downloads Open-Meteo's ERA5 archive at TEMPE_LAT, TEMPE_LON from CONTEXT_START to a
-    day or two after the last call, in GMT to match the UTC timestamps. Columns, with
-    the wx_ prefix: the WEATHER_VARIABLES series, temp_max_24h (maximum over the last
-    24 hours), heat_110F_24h, rain_6h (precipitation over the last 6 hours) and
-    temp_anom_14d (temperature minus its mean over the last 14 days). Status: number of
-    hours and the share of calls with a temperature.
-    Used by the saved models: wx_temperature_2m only.
+    Records "weather_open_meteo" in ``status``: number of hours downloaded and the
+    share of calls with a temperature. Downloads Open-Meteo's ERA5 archive at TEMPE_LAT,
+    TEMPE_LON from CONTEXT_START to a day or two after the last call, in GMT to match the
+    UTC timestamps; each call gets the values of its UTC hour. Columns, with the wx_
+    prefix: the WEATHER_VARIABLES series, temp_max_24h (maximum over the last 24 hours),
+    heat_110F_24h, rain_6h (precipitation over the last 6 hours) and temp_anom_14d
+    (temperature minus its mean over the last 14 days; over fewer days for the calls of
+    the first week, see CONTEXT_START). Used by the saved models: wx_temperature_2m only.
     """
     try:
         weather_end = (calls.dt.max().ceil("D") + pd.Timedelta(days=1)).date().isoformat()
-        js = http_get(WEATHER_URL, params=dict(
+        payload = http_get(WEATHER_URL, params=dict(
             latitude=TEMPE_LAT, longitude=TEMPE_LON, start_date=CONTEXT_START, end_date=weather_end, timezone="GMT",
             models="era5", hourly=WEATHER_VARIABLES))
-        h = pd.DataFrame(js["hourly"])
-        h["time"] = pd.to_datetime(h["time"], utc=True)
-        h = h.sort_values("time")
-        h["temp_max_24h"] = h.temperature_2m.rolling(24, min_periods=1).max()
-        h["heat_110F_24h"] = (h.temp_max_24h >= HEAT_110F_C).astype(int)
-        h["rain_6h"] = h.precipitation.rolling(6, min_periods=1).sum()
-        h["temp_anom_14d"] = h.temperature_2m - h.temperature_2m.rolling(24 * 14, min_periods=24).mean()
-        by_call = h.set_index("time").reindex(pd.DatetimeIndex(calls.dt.dt.floor("h")))
+        hourly = pd.DataFrame(payload["hourly"])
+        hourly["time"] = pd.to_datetime(hourly["time"], utc=True)
+        hourly = hourly.sort_values("time")
+        hourly["temp_max_24h"] = hourly.temperature_2m.rolling(24, min_periods=1).max()
+        hourly["heat_110F_24h"] = (hourly.temp_max_24h >= HEAT_110F_C).astype(int)
+        hourly["rain_6h"] = hourly.precipitation.rolling(6, min_periods=1).sum()
+        hourly["temp_anom_14d"] = hourly.temperature_2m - hourly.temperature_2m.rolling(24 * 14, min_periods=24).mean()
+        by_call = hourly.set_index("time").reindex(pd.DatetimeIndex(calls.dt.dt.floor("h")))
         for c in by_call.columns:
             context["wx_" + c] = by_call[c].values
-        status["weather_open_meteo"] = {"hours": len(h), "matched": float(by_call.iloc[:, 0].notna().mean())}
+        status["weather_open_meteo"] = {"hours": len(hourly), "matched": float(by_call.iloc[:, 0].notna().mean())}
     except Exception as e:
         status["weather_open_meteo"] = _failure(e)
 
 
 def add_nws_warnings(calls, context, status):
-    """Add the nws_heat, nws_dust, nws_storm and nws_flood flags to ``context`` and the "nws_warnings_iem" entry to ``status``; returns nothing.
+    """Add the nws_heat, nws_dust, nws_storm and nws_flood flags to ``context``; returns nothing.
 
-    A flag is 1 when a warning of its NWS_PHENOMENA group from the Phoenix office (PSR)
-    was in force at the call's time: from issue (included) to expiry (excluded). The
-    warnings come from the Iowa Environmental Mesonet as CSV, from CONTEXT_START to a
-    day after the last call. Status: rows downloaded and each flag's share of calls.
-    Not used by the saved models.
+    Records "nws_warnings_iem" in ``status``: rows downloaded and each flag's share of
+    calls. A flag is 1 when a warning of its NWS_PHENOMENA group from the Phoenix
+    office (PSR) was in force at the call's time, from issue (included) to expiry
+    (excluded). The warnings come from the Iowa Environmental Mesonet as CSV, from
+    CONTEXT_START to a day after the last call. Not used by the saved models.
+    Note: the Mesonet's CSV now names its columns utc_issue, utc_expire and phenomena
+    and writes times such as "2023-09-13 13:41". find_col still finds the columns, but
+    NWS_TIME_FORMAT does not match those times, so every time becomes NaT and every
+    flag is 0 (an active share of 0.0 in the status). Kept as in the original.
     """
     try:
         nws_end = (calls.dt.max() + pd.Timedelta(days=1)).tz_convert("UTC")
@@ -377,52 +387,54 @@ def add_nws_warnings(calls, context, status):
             "year1": 2021, "month1": 12, "day1": 25, "hour1": 0, "minute1": 0,   # CONTEXT_START
             "year2": int(nws_end.year), "month2": int(nws_end.month), "day2": int(nws_end.day), "hour2": int(nws_end.hour), "minute2": int(nws_end.minute),
             "wfo[]": "PSR", "accept": "csv", "limitps": "no", "timeopt": "1"}, timeout=300)
-        wv = pd.read_csv(io.BytesIO(raw))
-        cI, cE, cP = find_col(wv, [r"^ISSUED$", r"ISSUE"]), find_col(wv, [r"^EXPIRED$", r"EXPIRE"]), find_col(wv, [r"PHENOM"])
-        wv["iss"] = pd.to_datetime(wv[cI].astype(str), format=NWS_TIME_FORMAT, utc=True, errors="coerce")
-        wv["exp"] = pd.to_datetime(wv[cE].astype(str), format=NWS_TIME_FORMAT, utc=True, errors="coerce")
+        alerts = pd.read_csv(io.BytesIO(raw))
+        issued_col = find_col(alerts, [r"^ISSUED$", r"ISSUE"])
+        expired_col = find_col(alerts, [r"^EXPIRED$", r"EXPIRE"])
+        phenomenon_col = find_col(alerts, [r"PHENOM"])
+        alerts["iss"] = pd.to_datetime(alerts[issued_col].astype(str), format=NWS_TIME_FORMAT, utc=True, errors="coerce")
+        alerts["exp"] = pd.to_datetime(alerts[expired_col].astype(str), format=NWS_TIME_FORMAT, utc=True, errors="coerce")
         call_times = calls.dt.values.astype("datetime64[ns]")   # sorted, as the calls are
         for name, phenomena in NWS_PHENOMENA.items():
-            sub = wv[wv[cP].isin(phenomena)].dropna(subset=["iss", "exp"])
-            intervals = sub[["iss", "exp"]].drop_duplicates().sort_values("iss")
+            matching = alerts[alerts[phenomenon_col].isin(phenomena)].dropna(subset=["iss", "exp"])
+            intervals = matching[["iss", "exp"]].drop_duplicates().sort_values("iss")
             flag = np.zeros(len(calls), np.int8)
-            for s, e in zip(intervals.iss.values.astype("datetime64[ns]"), intervals.exp.values.astype("datetime64[ns]")):
-                lo, hi = np.searchsorted(call_times, s), np.searchsorted(call_times, e)
+            for start, end in zip(intervals.iss.values.astype("datetime64[ns]"), intervals.exp.values.astype("datetime64[ns]")):
+                lo, hi = np.searchsorted(call_times, start), np.searchsorted(call_times, end)
                 flag[lo:hi] = 1
             context[name] = flag
-        status["nws_warnings_iem"] = {"rows": len(wv), "active_share": {k: float(context[k].mean()) for k in NWS_PHENOMENA}}
+        status["nws_warnings_iem"] = {"rows": len(alerts), "active_share": {k: float(context[k].mean()) for k in NWS_PHENOMENA}}
     except Exception as e:
         status["nws_warnings_iem"] = _failure(e)
 
 
 def add_census_acs(context, status, tracts, use_unused_external):
-    """Census ACS 5-year 2022 tract estimates for Maricopa County (acs_* columns); records "census_acs" in ``status``. Returns nothing.
+    """Add Census ACS 5-year 2022 estimates of each call's tract (acs_* columns) to ``context``; returns nothing.
 
-    Optional: skipped unless ``use_unused_external`` is true. Not used by the saved
-    models. ``tracts`` holds each call's 11-digit tract ID (normalize_tract). Note:
-    ``a.pop`` below is the DataFrame.pop method, not the "pop" column, so the
+    Records "census_acs" in ``status``. Optional: skipped unless
+    ``use_unused_external`` is true. Not used by the saved models. ``tracts`` holds each
+    call's 11-digit tract ID (normalize_tract); the estimates cover Maricopa County.
+    Note: ``acs.pop`` below is the DataFrame.pop method, not the "pop" column, so the
     student_share line raises TypeError. When enabled, this source therefore always
     ends as "FAILED: ..." without adding columns. The line is kept as in the original.
     """
     try:
         if not use_unused_external:
             raise SkipExternal("SKIPPED: ACS is not used by the final model manifests")
-        v = ACS_VARIABLES
-        rows = http_get(ACS_URL, params={"get": ",".join(v), "for": "tract:*",
+        rows = http_get(ACS_URL, params={"get": ",".join(ACS_VARIABLES), "for": "tract:*",
                         "in": "state:04 county:013"})   # 04 = Arizona, 013 = Maricopa County
-        a = pd.DataFrame(rows[1:], columns=rows[0]).rename(columns=v)
-        for c in v.values():
-            a[c] = pd.to_numeric(a[c], errors="coerce").where(lambda s: s > -1e8)
-        a["tract"] = a.state + a.county + a.tract
-        a["poverty_rate"] = a.pov_n / a.pov_univ
-        a["renter_share"] = a.renters / a.tenure
-        a["student_share"] = a.college / a.pop
-        a["unemp_rate"] = a.unemployed / a.labor
-        by_call = a.set_index("tract")[ACS_COLUMNS]
+        acs = pd.DataFrame(rows[1:], columns=rows[0]).rename(columns=ACS_VARIABLES)
+        for c in ACS_VARIABLES.values():
+            acs[c] = pd.to_numeric(acs[c], errors="coerce").where(lambda s: s > -1e8)
+        acs["tract"] = acs.state + acs.county + acs.tract
+        acs["poverty_rate"] = acs.pov_n / acs.pov_univ
+        acs["renter_share"] = acs.renters / acs.tenure
+        acs["student_share"] = acs.college / acs.pop
+        acs["unemp_rate"] = acs.unemployed / acs.labor
+        by_call = acs.set_index("tract")[ACS_COLUMNS]
         by_call = by_call.reindex(tracts.values)
         for c in by_call.columns:
             context["acs_" + c] = by_call[c].values
-        status["census_acs"] = {"tracts": len(a), "matched": float(by_call.iloc[:, 0].notna().mean())}
+        status["census_acs"] = {"tracts": len(acs), "matched": float(by_call.iloc[:, 0].notna().mean())}
     except SkipExternal as e:
         status["census_acs"] = str(e)
     except Exception as e:
@@ -430,20 +442,22 @@ def add_census_acs(context, status, tracts, use_unused_external):
 
 
 def add_cdc_svi(context, status, tracts, use_unused_external):
-    """Add the CDC/ATSDR Social Vulnerability Index 2022 ranks of each call's tract (svi_* columns) and record "cdc_svi" in ``status``; returns nothing.
+    """Add the CDC/ATSDR Social Vulnerability Index 2022 ranks of each call's tract (svi_* columns) to ``context``; returns nothing.
 
-    Optional: skipped unless ``use_unused_external`` is true. Not used by the saved
-    models. ``tracts`` holds each call's 11-digit tract ID; the value -999 means missing.
-    Status: share of calls matched to a tract.
+    Records "cdc_svi" in ``status``: "matched", the share of calls with a value in the
+    first of SVI_COLUMNS in the file (RPL_THEMES); a call whose tract is not in the
+    file, or has no value or -999 there, counts as unmatched. Optional: skipped unless
+    ``use_unused_external`` is true. Not used by the saved models. ``tracts`` holds
+    each call's 11-digit tract ID; the value -999 means missing.
     """
     try:
         if not use_unused_external:
             raise SkipExternal("SKIPPED: SVI is not used by the final model manifests")
         raw = http_get(SVI_URL, as_json=False, timeout=300)
-        s = pd.read_csv(io.BytesIO(raw), dtype={"FIPS": str})
-        s["FIPS"] = s["FIPS"].str.zfill(11)
-        keep = [c for c in SVI_COLUMNS if c in s.columns]
-        by_call = s.set_index("FIPS")[keep].replace(-999, np.nan).reindex(tracts.values)
+        svi = pd.read_csv(io.BytesIO(raw), dtype={"FIPS": str})
+        svi["FIPS"] = svi["FIPS"].str.zfill(11)
+        keep = [c for c in SVI_COLUMNS if c in svi.columns]
+        by_call = svi.set_index("FIPS")[keep].replace(-999, np.nan).reindex(tracts.values)
         for c in keep:
             context["svi_" + c.lower()] = by_call[c].values
         status["cdc_svi"] = {"matched": float(by_call.iloc[:, 0].notna().mean())}
@@ -454,49 +468,54 @@ def add_cdc_svi(context, status, tracts, use_unused_external):
 
 
 def add_tempe_offenses(calls, context, status, tracts, use_unused_external):
-    """Add recent Tempe offense counts around each call (crime_* columns) and record "tempe_offenses" in ``status``; returns nothing.
+    """Add counts of recent Tempe offenses near each call (crime_* columns) to ``context``; returns nothing.
 
-    Optional: skipped unless ``use_unused_external`` is true. Not used by the saved
-    models. crime_<unit>_<kind>_<days>d counts the offenses in the call's beat
-    (unit "beat") or tract ("tract"), violent ones (VIOLENT_OFFENSES) or all, in the 90
-    or 365 days before the call. Calls after the last offense record use the counts as
-    of that record. If the table has a PrimaryKey column, a call whose own PrimaryKey
-    appears in it gets a window ending one second earlier, to leave out its own record.
-    The column names are found by pattern (find_col), because the export's names are
-    not fixed. Prints a WARNING when the records end before OFFENSES_EXPECTED_END.
+    Records "tempe_offenses" in ``status``: rows kept, the date and offense columns
+    used, and the time range. Optional: skipped unless ``use_unused_external`` is true.
+    Not used by the saved models. crime_<unit>_<kind>_<days>d counts the offenses in
+    the call's beat (unit "beat") or tract ("tract"), violent ones (VIOLENT_OFFENSES) or
+    all, in the 90 or 365 days before the call. Calls after the last offense record use
+    the counts as of that record. If the table has a PrimaryKey column, a call whose own
+    PrimaryKey appears in it gets a window ending one second earlier, to leave out its
+    own record. The columns are found by name pattern (find_col), because the export's
+    names are not fixed. Prints a WARNING when the records end before
+    OFFENSES_EXPECTED_END.
     """
     try:
         if not use_unused_external:
             raise SkipExternal("SKIPPED: Tempe offenses are not used by the final model manifests")
-        g = pd.read_csv(io.BytesIO(http_get(OFFENSES_CSV, as_json=False, timeout=600)), low_memory=False)
-        cD = find_col(g, [r"^OccurrenceDatetime$", r"Occur.*Date", r"Report.*Date", r"Date"])
-        cO = find_col(g, [r"Offense.*Desc", r"Offense", r"NIBRS", r"Crime"])
-        cB, cT, cK = find_col(g, [r"ReportBeat", r"Beat"]), find_col(g, [r"CensusTract"]), find_col(g, [r"PrimaryKey"])
-        g["t"] = pd.to_datetime(g[cD], errors="coerce", utc=True)
-        g = g.dropna(subset=["t"])
-        g = g[(g.t >= calls.dt.min() - pd.Timedelta(days=HISTORY_DAYS)) & (g.t <= calls.dt.max())]
-        g["tsec"] = (g.t - TIME_ORIGIN).dt.total_seconds()
-        txt = g[cO].astype(str).str.upper() if cO else pd.Series("", index=g.index)
-        g["violent"] = txt.str.contains(VIOLENT_OFFENSES)
-        cov_end = g.tsec.max()
-        tref = np.minimum(calls.tsec.values.astype(float), cov_end)      # stale but consistent beyond coverage
-        if cK:   # exclude the same incident: shift reference back 1 s if the call's own record exists
-            own = set(g[cK].astype(str))
-            tref = np.where(calls.PrimaryKey.isin(own), np.minimum(tref, calls.tsec.values - 1), tref)
-        for unit, cu, ca in [("beat", cB, calls.ReportBeat), ("tract", cT, tracts)]:
-            if cu is None:
+        offenses = pd.read_csv(io.BytesIO(http_get(OFFENSES_CSV, as_json=False, timeout=600)), low_memory=False)
+        date_col = find_col(offenses, [r"^OccurrenceDatetime$", r"Occur.*Date", r"Report.*Date", r"Date"])
+        offense_col = find_col(offenses, [r"Offense.*Desc", r"Offense", r"NIBRS", r"Crime"])
+        beat_col = find_col(offenses, [r"ReportBeat", r"Beat"])
+        tract_col = find_col(offenses, [r"CensusTract"])
+        key_col = find_col(offenses, [r"PrimaryKey"])
+        offenses["t"] = pd.to_datetime(offenses[date_col], errors="coerce", utc=True)
+        offenses = offenses.dropna(subset=["t"])
+        offenses = offenses[(offenses.t >= calls.dt.min() - pd.Timedelta(days=HISTORY_DAYS)) & (offenses.t <= calls.dt.max())]
+        offenses["tsec"] = (offenses.t - TIME_ORIGIN).dt.total_seconds()
+        description = offenses[offense_col].astype(str).str.upper() if offense_col else pd.Series("", index=offenses.index)
+        offenses["violent"] = description.str.contains(VIOLENT_OFFENSES)
+        coverage_end = offenses.tsec.max()
+        # Windows end at the call, or at the last record for later calls (stale but consistent).
+        window_end = np.minimum(calls.tsec.values.astype(float), coverage_end)
+        if key_col:   # leave out the call's own record: end its window 1 s earlier if the record exists
+            own = set(offenses[key_col].astype(str))
+            window_end = np.where(calls.PrimaryKey.isin(own), np.minimum(window_end, calls.tsec.values - 1), window_end)
+        for unit, unit_col, call_units in [("beat", beat_col, calls.ReportBeat), ("tract", tract_col, tracts)]:
+            if unit_col is None:
                 continue
-            gu = normalize_tract(g[cu]) if unit == "tract" else g[cu].astype("string").str.strip()
+            offense_units = normalize_tract(offenses[unit_col]) if unit == "tract" else offenses[unit_col].astype("string").str.strip()
             if unit == "tract":
-                gu = gu   # does nothing; kept from the original
-            for lab_, mask in [("violent", g.violent), ("all", pd.Series(True, index=g.index))]:
+                offense_units = offense_units   # does nothing; kept from the original
+            for kind, mask in [("violent", offenses.violent), ("all", pd.Series(True, index=offenses.index))]:
                 for days in OFFENSE_WINDOWS_DAYS:
-                    context[f"crime_{unit}_{lab_}_{days}d"] = trailing_counts(ca.values, tref, gu[mask].values,
-                                                                               g.tsec[mask].values, days * DAY)
-        status["tempe_offenses"] = {"rows": len(g), "date_col": cD, "offense_col": cO,
-                                    "coverage": [str(g.t.min()), str(g.t.max())]}
-        if g.t.max() < OFFENSES_EXPECTED_END:
-            print("WARNING: offenses data ends", g.t.max(), "- later calls use counts frozen at that date")
+                    context[f"crime_{unit}_{kind}_{days}d"] = trailing_counts(call_units.values, window_end, offense_units[mask].values,
+                                                                               offenses.tsec[mask].values, days * DAY)
+        status["tempe_offenses"] = {"rows": len(offenses), "date_col": date_col, "offense_col": offense_col,
+                                    "coverage": [str(offenses.t.min()), str(offenses.t.max())]}
+        if offenses.t.max() < OFFENSES_EXPECTED_END:
+            print("WARNING: offenses data ends", offenses.t.max(), "- later calls use counts frozen at that date")
     except SkipExternal as e:
         status["tempe_offenses"] = str(e)
     except Exception as e:
@@ -510,41 +529,47 @@ def _crash_cell(lat, lon):
 
 
 def add_tempe_crashes(calls, context, status):
-    """Add crash_cell_365d, the recent crashes in each call's cell, to ``context`` and record "tempe_crashes" in ``status``; returns nothing.
+    """Add crash_cell_365d, the number of recent crashes in each call's cell, to ``context``; returns nothing.
 
+    Records "tempe_crashes" in ``status``: rows kept and their time range.
     crash_cell_365d counts the Tempe crashes in the call's grid cell (about 500 m, see
     _crash_cell) during the 365 days that end 24 hours before the call; calls after the
     last crash record use the window that ends 24 hours before that record. Calls
     without coordinates get 0. Crash times without a time zone are read as Arizona
-    time. Status: rows kept and their time range. Not used by the saved models.
+    time. Not used by the saved models.
     """
     try:
-        c = pd.read_csv(io.BytesIO(http_get(CRASHES_CSV, as_json=False, timeout=600)), low_memory=False)
-        cD = find_col(c, [r"DateTime", r"Date"]); cLa = find_col(c, [r"^Latitude$", r"Lat"]); cLo = find_col(c, [r"^Longitude$", r"Lon"])
-        c["t"] = pd.to_datetime(c[cD], errors="coerce")
-        c["t"] = c["t"].dt.tz_localize(LOCAL_TIMEZONE, ambiguous="NaT", nonexistent="NaT") if c["t"].dt.tz is None else c["t"]
-        c = c.dropna(subset=["t", cLa, cLo])
-        c = c[(c.t >= calls.dt.min() - pd.Timedelta(days=HISTORY_DAYS)) & (c.t <= calls.dt.max())]
-        c["tsec"] = (c.t.dt.tz_convert("UTC") - TIME_ORIGIN).dt.total_seconds()
-        crash_cells = _crash_cell(c[cLa].astype(float), c[cLo].astype(float))
+        crashes = pd.read_csv(io.BytesIO(http_get(CRASHES_CSV, as_json=False, timeout=600)), low_memory=False)
+        date_col = find_col(crashes, [r"DateTime", r"Date"])
+        lat_col = find_col(crashes, [r"^Latitude$", r"Lat"])
+        lon_col = find_col(crashes, [r"^Longitude$", r"Lon"])
+        crashes["t"] = pd.to_datetime(crashes[date_col], errors="coerce")
+        crashes["t"] = (crashes["t"].dt.tz_localize(LOCAL_TIMEZONE, ambiguous="NaT", nonexistent="NaT")
+                        if crashes["t"].dt.tz is None else crashes["t"])
+        crashes = crashes.dropna(subset=["t", lat_col, lon_col])
+        crashes = crashes[(crashes.t >= calls.dt.min() - pd.Timedelta(days=HISTORY_DAYS)) & (crashes.t <= calls.dt.max())]
+        crashes["tsec"] = (crashes.t.dt.tz_convert("UTC") - TIME_ORIGIN).dt.total_seconds()
+        crash_cells = _crash_cell(crashes[lat_col].astype(float), crashes[lon_col].astype(float))
         call_cells = _crash_cell(calls.Latitude, calls.Longitude).where(calls.has_ll == 1, "none")
-        tref = np.minimum(calls.tsec.values.astype(float), c.tsec.max()) - DAY   # window ends 24 hours before the call
-        context["crash_cell_365d"] = trailing_counts(call_cells.values, tref, crash_cells.values, c.tsec.values, CRASH_WINDOW_DAYS * DAY)
-        status["tempe_crashes"] = {"rows": len(c), "coverage": [str(c.t.min()), str(c.t.max())]}
+        window_end = np.minimum(calls.tsec.values.astype(float), crashes.tsec.max()) - DAY   # 24 hours before the call
+        context["crash_cell_365d"] = trailing_counts(call_cells.values, window_end, crash_cells.values, crashes.tsec.values,
+                                                     CRASH_WINDOW_DAYS * DAY)
+        status["tempe_crashes"] = {"rows": len(crashes), "coverage": [str(crashes.t.min()), str(crashes.t.max())]}
     except Exception as e:
         status["tempe_crashes"] = _failure(e)
 
 
 def poi_kind(row):
     """The kind of an OpenStreetMap point from its tags: "bar", "liquor_conv", "school", "hospital", "social", "rail", "park", or None."""
-    a, sh, rw, le = str(row.get("amenity", "")), str(row.get("shop", "")), str(row.get("railway", "")), str(row.get("leisure", ""))
-    if a in ("bar", "pub", "nightclub"): return "bar"
-    if sh in ("alcohol", "convenience"): return "liquor_conv"
-    if a in ("school", "college", "university"): return "school"
-    if a in ("hospital", "clinic"): return "hospital"
-    if a == "social_facility": return "social"
-    if rw in ("tram_stop", "station"): return "rail"
-    if le == "park": return "park"
+    amenity, shop = str(row.get("amenity", "")), str(row.get("shop", ""))
+    railway, leisure = str(row.get("railway", "")), str(row.get("leisure", ""))
+    if amenity in ("bar", "pub", "nightclub"): return "bar"
+    if shop in ("alcohol", "convenience"): return "liquor_conv"
+    if amenity in ("school", "college", "university"): return "school"
+    if amenity in ("hospital", "clinic"): return "hospital"
+    if amenity == "social_facility": return "social"
+    if railway in ("tram_stop", "station"): return "rail"
+    if leisure == "park": return "park"
     return None
 
 
@@ -554,14 +579,14 @@ def _local_km(lat, lon):
 
 
 def add_openstreetmap(calls, context, status, use_unused_external):
-    """Add distances to and counts of nearby OpenStreetMap points of interest (osm_* columns) and record "openstreetmap" in ``status``; returns nothing.
+    """Add the distance to and count of nearby OpenStreetMap points of interest (osm_* columns) to ``context``; returns nothing.
 
-    Optional: skipped unless ``use_unused_external`` is true. Not used by the saved
-    models. For every kind (poi_kind): osm_km_<kind> is the distance in km to the
-    nearest point and osm_n250m_<kind> the number of points within POI_RADIUS_KM;
-    calls without coordinates get NaN. The points are today's snapshot from the
-    Overpass API; each of OVERPASS_ENDPOINTS is tried until one returns elements.
-    Status: number of points per kind.
+    Records "openstreetmap" in ``status``: the number of points per kind. Optional:
+    skipped unless ``use_unused_external`` is true. Not used by the saved models. For
+    every kind (poi_kind): osm_km_<kind> is the distance in km to the nearest point and
+    osm_n250m_<kind> the number of points within POI_RADIUS_KM; calls without
+    coordinates get NaN. The points are the current snapshot from the Overpass API;
+    each of OVERPASS_ENDPOINTS is tried until one returns elements.
     """
     try:
         if not use_unused_external:
@@ -590,15 +615,15 @@ def add_openstreetmap(calls, context, status, use_unused_external):
         points = points.dropna(subset=["kind"])
         located = calls.has_ll.values == 1
         call_xy = _local_km(calls.Latitude.values[located], calls.Longitude.values[located])
-        for kind, d in points.groupby("kind"):
-            tree = cKDTree(_local_km(d.lat.values, d.lon.values))
+        for kind, kind_points in points.groupby("kind"):
+            tree = cKDTree(_local_km(kind_points.lat.values, kind_points.lon.values))
             dist, _ = tree.query(call_xy, k=1)
-            cnt = np.array([len(v) for v in tree.query_ball_point(call_xy, r=POI_RADIUS_KM)])
-            a1 = np.full(len(calls), np.nan)
-            a2 = np.full(len(calls), np.nan)
-            a1[located], a2[located] = dist, cnt
-            context[f"osm_km_{kind}"] = a1
-            context[f"osm_n250m_{kind}"] = a2
+            nearby = np.array([len(v) for v in tree.query_ball_point(call_xy, r=POI_RADIUS_KM)])
+            nearest_km = np.full(len(calls), np.nan)
+            count = np.full(len(calls), np.nan)
+            nearest_km[located], count[located] = dist, nearby
+            context[f"osm_km_{kind}"] = nearest_km
+            context[f"osm_n250m_{kind}"] = count
         status["openstreetmap"] = points.kind.value_counts().to_dict()
     except SkipExternal as e:
         status["openstreetmap"] = str(e)
@@ -618,7 +643,9 @@ def build(calls, fetch_external=True, use_unused_external=False):
     "weather_open_meteo", "nws_warnings_iem", "census_acs", "cdc_svi",
     "tempe_offenses", "tempe_crashes" and "openstreetmap" when ``fetch_external`` is
     true, or "downloads" when it is false. ``use_unused_external`` switches on the
-    optional sources (ACS, SVI, Tempe offenses and OpenStreetMap).
+    optional sources (ACS, SVI, Tempe offenses and OpenStreetMap). In a SMOKE run the
+    original setup cell turned the downloads off, so pass fetch_external=False then
+    (the notebook does).
     """
     context = calendars(calls)
     status = {"calendars": "built in"}

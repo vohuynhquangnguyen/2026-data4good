@@ -2,13 +2,14 @@
 
 Role in the pipeline
 --------------------
-The notebook (section 2) calls these functions once, in this order:
+The notebook (section 2) first creates the prepared/ folder, then calls these functions
+once, in this order:
 
 1. ``read_calls`` reads data/train.csv and data/test.csv as published.
 2. ``combine_calls`` cleans both tables (``clean``), checks their years and stacks them
    into one table of calls in time order. Test calls get Priority -1.
-3. ``audit_columns`` gives every raw column a keep / derive / drop decision and a
-   reason (column_audit.csv).
+3. ``audit_columns`` gives every raw column a decision (keep, derive or drop; "target"
+   for Priority) with a reason, and writes prepared/column_audit.csv.
 4. ``add_call_history`` adds features computed from the calls alone: parts of the
    call-type code, keyword flags from the call-type description, local clock fields,
    counts of earlier calls close in time and place, the previous call by PrimaryKey
@@ -16,8 +17,15 @@ The notebook (section 2) calls these functions once, in this order:
 5. ``open_world.build`` (a separate module) computes calendar and downloaded context
    columns, which the notebook joins to the calls.
 6. ``select_features`` turns the text columns into categories and lists the candidate
-   features, optionally screening them first (``screen_features``).
-7. ``save_prepared`` writes prepared/features.pkl and its companion files.
+   features. With screening on, it also screens them (``screen_features``) and writes
+   prepared/feature_screening.csv.
+7. ``save_prepared`` writes prepared/features.pkl and the other prepared files.
+
+Each file is written as soon as its step is done, in the same order as in the original
+notebook cells, so a step that fails leaves the same files in prepared/ as the original
+cells did. The notebook passes its switches as arguments (smoke and run_screening here,
+fetch_external and use_unused_external in open_world): none of the functions it calls
+reads an environment variable.
 
 feature_pipeline.build_matrix later reads features.pkl and matches its rows to the
 calls by PrimaryKey. Of the columns made in this module, the saved models read only
@@ -26,7 +34,7 @@ n_group_ll_30m, and the four s_prev_* gaps. Every other column is computed but n
 by the saved models. Keep every formula and constant as it is: the trained models
 depend on these values, so a change here means retraining.
 
-No feature reads the Priority labels. Only the optional screening uses them, to rank
+No feature reads the Priority labels. Only the optional screening uses them, to screen
 features. lightgbm and scikit-learn are imported inside ``screen_features``, so the
 notebook can run ``from utils import call_preparation`` before they are installed.
 """
@@ -56,7 +64,7 @@ def library_status():
 
 
 def project_root():
-    """Return the project folder. Locates it when this code runs outside the notebook.
+    """Return the project folder; locates it when this code runs outside the notebook.
 
     The notebook passes its folders directly and does not call this. Order of search:
     the PROJECT_ROOT environment variable; else the nearest folder, from the working
@@ -74,7 +82,7 @@ def project_root():
 
 
 def find_data_dir(root, explicit=None):
-    """Return the folder that holds train.csv and test.csv. Locates it when this code runs outside the notebook.
+    """Return the folder with train.csv and test.csv; locates it when this code runs outside the notebook.
 
     The notebook passes its data folder directly and does not call this. Candidates, in
     order: ``explicit`` (default: the DATA_DIR environment variable), /kaggle/input,
@@ -103,6 +111,13 @@ def find_data_dir(root, explicit=None):
             if hits:
                 return hits[0].parent
     raise FileNotFoundError("train.csv / test.csv not found. Set DATA_DIR or place them under Data4Camp/data/")
+
+
+def _save_csv(frame, out_dir, file_name):
+    """Write ``frame`` without its index to out_dir/file_name, creating out_dir if needed; returns nothing."""
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    frame.to_csv(out_dir / file_name, index=False)
 
 
 # =============================================================================
@@ -158,8 +173,10 @@ def combine_calls(train_raw, test_raw, smoke=False):
 
     * ``calls``: every training and test call, sorted by time and then by the PrimaryKey
       number, with is_test (0 or 1), test_order (row number in test.csv; -1 for training
-      calls), Priority (-1 for test calls) and row_id (position in this order). With
-      ``smoke`` a random 3% of the calls is kept.
+      calls), Priority (-1 for test calls) and row_id (position in this order; not used
+      by the saved models or by any later step). With ``smoke`` a random 3% of the
+      calls is kept. The original setup cell also turned the downloads off in a SMOKE
+      run, so pass fetch_external=False to open_world.build as well.
     * ``labelled``: the training calls of 2024 and earlier, a slice of ``calls``.
     * ``timeline``: the year checks below, saved under "timeline" in external_status.json.
 
@@ -200,7 +217,7 @@ def combine_calls(train_raw, test_raw, smoke=False):
     calls = pd.concat([train, test[train.columns]], ignore_index=True).sort_values(["dt", "seq"]).reset_index(drop=True)
     if smoke:
         calls = calls.sample(frac=SMOKE_FRACTION, random_state=0).sort_values(["dt", "seq"]).reset_index(drop=True)
-    calls["row_id"] = np.arange(len(calls))  # position in the time-ordered stream (used by sequence models)
+    calls["row_id"] = np.arange(len(calls))  # position in time order. Not used by the saved models or by any later step.
     labelled = calls[(calls.is_test == 0) & (calls.data_year <= max(TRAIN_YEARS))]
     return calls, labelled, timeline
 
@@ -246,14 +263,16 @@ def one_to_one(frame, a, b):
     return x[a].is_unique and x[b].is_unique
 
 
-def audit_columns(train_raw, labelled):
+def audit_columns(train_raw, labelled, out_dir=None):
     """Return ``(audit, decisions)`` for the raw training columns.
 
     ``decisions`` is a copy of COLUMN_DECISIONS in which each DUPLICATE_CHECKS column
     that duplicates its partner in ``labelled`` is marked "drop". ``audit`` has one row
     per column of ``train_raw``: column, missing_% (rounded to 2 decimals), levels
     (number of distinct values), decision and reason ("keep" and "" for unlisted
-    columns). save_prepared writes it to column_audit.csv.
+    columns). With ``out_dir`` (the notebook passes prepared/), ``audit`` is also
+    written to out_dir/column_audit.csv at once, as the original cell did, so the file
+    is there even if a later step fails.
     """
     decisions = dict(COLUMN_DECISIONS)
     for a, b in DUPLICATE_CHECKS:
@@ -264,7 +283,10 @@ def audit_columns(train_raw, labelled):
         d, why = decisions.get(c, ("keep", ""))
         rows.append({"column": c, "missing_%": round(100 * train_raw[c].isna().mean(), 2), "levels": train_raw[c].nunique(),
                      "decision": d, "reason": why})
-    return pd.DataFrame(rows), decisions
+    audit = pd.DataFrame(rows)
+    if out_dir is not None:
+        _save_csv(audit, out_dir, "column_audit.csv")
+    return audit, decisions
 
 
 # =============================================================================
@@ -329,10 +351,11 @@ def _add_code_columns(calls):
 
     PostalCode and CensusTractID become whole-number strings ("0" when missing) and
     Grid, CensusTractID and PostalCode get numeric copies (*_num). The call-type code
-    InitialCaseType, such as "239F", is split into ct_num (239), ct_suffix ("F"; "#"
-    when the code is not digits plus letters), ct_is_alpha (code starts with a letter)
-    and ct_suffixR (suffix "R"). The kw_* flags come from KEYWORDS.
-    Used by the saved models: ct_is_alpha, ct_suffixR and the kw_* flags.
+    InitialCaseType, such as "239F", is split into ct_num (239), ct_suffix ("F"; "" for
+    a code of digits only; "#" for any other code, such as "XPAT"), ct_is_alpha (code
+    starts with a letter) and ct_suffixR (suffix "R"). The kw_* flags come from KEYWORDS.
+    Used by the saved models: ct_is_alpha, ct_suffixR and the kw_* flags; the other
+    columns are not used by the saved models.
     """
     calls["PostalCode"] = calls["PostalCode"].fillna(0).astype(int).astype(str)
     calls["CensusTractID"] = calls["CensusTractID"].fillna(0).astype("int64").astype(str)
@@ -356,6 +379,11 @@ def _add_clock_and_place_columns(calls):
     seconds since TIME_ORIGIN. llkey identifies the place: the coordinates rounded to
     PLACE_DECIMALS, or a key unique to the row when they are missing, so calls without
     coordinates never share a place. Used by the saved models: doy, weekend, has_ll.
+    The other columns are not used by the saved models, but later steps compute with
+    some of them: tsec (the counts, gaps and prev_gap_s here, and the offense and crash
+    windows in open_world), llkey (the counts at the same place), hourband
+    (cnt_InitialCaseType_hourband), hour, dow and mod (open_world.calendars, with doy)
+    and has_ll (the crash cells and OpenStreetMap distances in open_world).
     """
     local = calls["dtl"]
     calls["hour"] = local.dt.hour
@@ -454,14 +482,14 @@ def _hourly_surprise(groups, call_hours, all_hours):
     from the hour before the first call to the last call.
     """
     groups = pd.Series(np.asarray(groups), index=call_hours.index)
-    cnt = pd.crosstab(call_hours, groups).reindex(all_hours, fill_value=0)
-    base = sum(cnt.shift(168 * k) for k in range(1, 9)) / 8.0
-    r = cnt.index.get_indexer(call_hours - pd.Timedelta(hours=1))
-    c = cnt.columns.get_indexer(groups.values)
-    a = cnt.values[r, c].astype(float)
-    b = base.values[r, c].astype(float)
-    a[(r < 0) | (c < 0)] = np.nan
-    return a, b
+    counts = pd.crosstab(call_hours, groups).reindex(all_hours, fill_value=0)   # one row per hour, one column per group
+    usual_counts = sum(counts.shift(168 * k) for k in range(1, 9)) / 8.0        # mean of the same hour 1 to 8 weeks earlier
+    hour_rows = counts.index.get_indexer(call_hours - pd.Timedelta(hours=1))    # the hour before each call's hour
+    group_cols = counts.columns.get_indexer(groups.values)
+    last_hour = counts.values[hour_rows, group_cols].astype(float)
+    usual = usual_counts.values[hour_rows, group_cols].astype(float)
+    last_hour[(hour_rows < 0) | (group_cols < 0)] = np.nan
+    return last_hour, usual
 
 
 def _add_surprise_columns(calls):
@@ -470,16 +498,17 @@ def _add_surprise_columns(calls):
     They compare the last complete hour's calls with the usual count for that weekday
     and hour (``_hourly_surprise``) for the whole city and for the call's zone: the
     difference (surprise_city, surprise_zone) and the ratio with one added to each side
-    (surprise_*_ratio). Not used by the saved models.
+    (surprise_*_ratio). The call's own hour is skipped because it is still in progress
+    when the call arrives. Not used by the saved models.
     """
     call_hours = calls["dt"].dt.floor("h")
     all_hours = pd.date_range(call_hours.min() - pd.Timedelta(hours=1), call_hours.max(), freq="h", tz="UTC")
-    a, b = _hourly_surprise(pd.Series("city", index=calls.index), call_hours, all_hours)
-    calls["surprise_city"] = a - b
-    calls["surprise_city_ratio"] = (a + 1) / (b + 1)
-    a, b = _hourly_surprise(calls["Zone"], call_hours, all_hours)
-    calls["surprise_zone"] = a - b
-    calls["surprise_zone_ratio"] = (a + 1) / (b + 1)
+    last_hour, usual = _hourly_surprise(pd.Series("city", index=calls.index), call_hours, all_hours)
+    calls["surprise_city"] = last_hour - usual
+    calls["surprise_city_ratio"] = (last_hour + 1) / (usual + 1)
+    last_hour, usual = _hourly_surprise(calls["Zone"], call_hours, all_hours)
+    calls["surprise_zone"] = last_hour - usual
+    calls["surprise_zone_ratio"] = (last_hour + 1) / (usual + 1)
 
 
 def add_call_history(calls):
@@ -535,7 +564,7 @@ CORE = {"InitialCaseType", "HowReceived", "InitialCaseTypeGroup", "ct_num", "ct_
 SCREEN_LAST_YEAR = 2023        # screen on the training calls of 2022-2023
 SCREEN_MAX_ROWS = 200_000      # random sample of at most this many calls
 MI_ROWS = 60000                # mutual information uses the first rows of the sample
-REDUNDANT_CORRELATION = 0.98   # above this rank correlation the later numeric candidate is redundant
+REDUNDANT_CORRELATION = 0.98   # limit on the absolute rank correlation between numeric candidates (see screen_features)
 MIN_MUTUAL_INFO = 0.002        # a candidate with at least this mutual information is kept
 PRIORITIES = [1, 2, 3, 4, 5, 6, 9]  # class index i <-> priority PRIORITIES[i]
 SCREEN_LGB_PARAMS = dict(objective="multiclass", num_class=7, learning_rate=0.1, num_leaves=31, min_data_in_leaf=100,
@@ -560,8 +589,11 @@ def screen_features(calls, given_cat, context_columns, smoke=False):
     "given" holds ``given_cat`` + GIVEN_NUM; "openworld" adds ``context_columns``. Each
     set is screened on a sample of the 2022-2023 training calls in three ways:
 
-    1. redundancy: a numeric candidate whose rank correlation with an earlier one
-       exceeds REDUNDANT_CORRELATION is redundant (unless it is in CORE);
+    1. redundancy: the numeric candidates are taken in order, and each one not already
+       marked redundant marks every later candidate outside CORE whose absolute rank
+       correlation with it exceeds REDUNDANT_CORRELATION. A candidate marked redundant
+       marks no others: if A and B, and B and C, correlate above the limit but A and C
+       do not, only B is redundant. Ranks are percentiles, with -1 for a missing value;
     2. mutual information with the priority, on the first MI_ROWS sampled calls;
     3. null importance: LightGBM gain with the true priorities against the median gain
        of NULL_MODELS models fitted on shuffled priorities.
@@ -580,50 +612,52 @@ def screen_features(calls, given_cat, context_columns, smoke=False):
     rounds = SMOKE_SCREEN_ROUNDS if smoke else SCREEN_ROUNDS
     rows, kept = [], {}
     feature_sets = [("given", given_cat + GIVEN_NUM), ("openworld", given_cat + GIVEN_NUM + context_columns)]
-    for fs, cand in _progress(feature_sets, desc="feature screening"):
-        cats = [c for c in cand if c in given_cat]
-        nums = [c for c in cand if c not in given_cat]
+    for feature_set, candidates in _progress(feature_sets, desc="feature screening"):
+        cats = [c for c in candidates if c in given_cat]
+        nums = [c for c in candidates if c not in given_cat]
         # 1) Redundancy among the numeric candidates (missing values ranked as -1).
-        R = sample[nums].rank(pct=True).fillna(-1).corr().abs().values
-        drop_red = set()
+        rank_corr = sample[nums].rank(pct=True).fillna(-1).corr().abs().values
+        redundant = set()
         for i in range(len(nums)):
-            if nums[i] in drop_red:
+            if nums[i] in redundant:
                 continue
             for j in range(i + 1, len(nums)):
-                if R[i, j] > REDUNDANT_CORRELATION and nums[j] not in CORE:
-                    drop_red.add(nums[j])
+                if rank_corr[i, j] > REDUNDANT_CORRELATION and nums[j] not in CORE:
+                    redundant.add(nums[j])
         # 2) Mutual information: categories as their codes, missing values as -999.
-        Z = sample[cand].copy()
-        for c in _progress(cats, desc=f"{fs}: mutual information", leave=False):
-            Z[c] = Z[c].cat.codes
-        Z = Z.fillna(-999)
-        mi = mutual_info_classif(Z.values[:MI_ROWS], y[:MI_ROWS], discrete_features=[c in cats for c in cand], random_state=0)
-        # 3) Null importance: gain with the true priorities against shuffled ones.
+        coded = sample[candidates].copy()
+        for c in _progress(cats, desc=f"{feature_set}: mutual information", leave=False):
+            coded[c] = coded[c].cat.codes
+        coded = coded.fillna(-999)
+        mi = mutual_info_classif(coded.values[:MI_ROWS], y[:MI_ROWS], discrete_features=[c in cats for c in candidates],
+                                 random_state=0)
+        # 3) Null importance: gain with the true priorities against gains with shuffled ones.
         params = dict(SCREEN_LGB_PARAMS)
-        real = lgb.train(params, lgb.Dataset(sample[cand], y, categorical_feature=cats), rounds).feature_importance("gain")
-        null = np.stack([lgb.train(dict(params, seed=k), lgb.Dataset(sample[cand], np.random.RandomState(k).permutation(y),
-                         categorical_feature=cats), rounds).feature_importance("gain") for k in range(NULL_MODELS)])
-        thr = np.median(null, axis=0)
+        real_gain = lgb.train(params, lgb.Dataset(sample[candidates], y, categorical_feature=cats),
+                              rounds).feature_importance("gain")
+        null_gains = np.stack([lgb.train(dict(params, seed=k), lgb.Dataset(sample[candidates], np.random.RandomState(k).permutation(y),
+                               categorical_feature=cats), rounds).feature_importance("gain") for k in range(NULL_MODELS)])
+        null_gain = np.median(null_gains, axis=0)
         keep = []
-        for k, c in enumerate(cand):
-            ok = (c in CORE) or (c not in drop_red and ((real[k] > thr[k] and real[k] > 0) or mi[k] >= MIN_MUTUAL_INFO))
-            rows.append({"feature_set": fs, "feature": c, "mutual_info": round(float(mi[k]), 5),
-                         "gain_real": float(real[k]), "gain_null_median": float(thr[k]),
-                         "redundant": c in drop_red, "keep": bool(ok)})
+        for k, c in enumerate(candidates):
+            ok = (c in CORE) or (c not in redundant and ((real_gain[k] > null_gain[k] and real_gain[k] > 0) or mi[k] >= MIN_MUTUAL_INFO))
+            rows.append({"feature_set": feature_set, "feature": c, "mutual_info": round(float(mi[k]), 5),
+                         "gain_real": float(real_gain[k]), "gain_null_median": float(null_gain[k]),
+                         "redundant": c in redundant, "keep": bool(ok)})
             if ok:
                 keep.append(c)
-        kept[fs] = keep
-        print(f"{fs}: kept {len(keep)} of {len(cand)} candidate features")
+        kept[feature_set] = keep
+        print(f"{feature_set}: kept {len(keep)} of {len(candidates)} candidate features")
     return pd.DataFrame(rows), kept
 
 
-def select_features(calls, decisions, context_columns, run_screening=False, smoke=False):
+def select_features(calls, decisions, context_columns, run_screening=False, smoke=False, out_dir=None):
     """Convert the text columns to categories and list the feature candidates.
 
     ``decisions`` comes from audit_columns and ``context_columns`` names the
     open_world.build columns, in order. The GIVEN_CAT, GIVEN_HICARD, prev_type and
     prev_how columns of ``calls`` become the pandas "category" dtype in place, as in
-    the original cell (which avoided copying the large table).
+    the original cell.
 
     Returns ``(calls, feature_lists, screening)``:
 
@@ -637,8 +671,11 @@ def select_features(calls, decisions, context_columns, run_screening=False, smok
 
     Screening runs only when ``run_screening`` is true and lightgbm and scikit-learn
     are installed; otherwise this prints "screening skipped: every candidate is kept".
-    Nothing downstream reads feature_lists.json: the saved models carry their own
-    column lists in config/.
+    ``run_screening`` defaults to False, the value the notebook always used (its setup
+    cell set RUN_SCREENING to 0). When screening runs and ``out_dir`` is given (the
+    notebook passes prepared/), the table is written to out_dir/feature_screening.csv
+    as soon as screening ends, as in the original cell. Nothing downstream reads
+    feature_lists.json: the saved models carry their own column lists in config/.
     """
     given_cat = [c for c in GIVEN_CAT_CANDIDATES if not (c in decisions and decisions[c][0] == "drop")]
     context_columns = list(context_columns)
@@ -652,6 +689,8 @@ def select_features(calls, decisions, context_columns, run_screening=False, smok
     if run_screening and have("lightgbm") and have("sklearn"):
         screening, kept = screen_features(calls, given_cat, context_columns, smoke)
         keep.update(kept)
+        if out_dir is not None:
+            _save_csv(screening, out_dir, "feature_screening.csv")
     else:
         print("screening skipped: every candidate is kept")
     feature_lists = {"GIVEN_CAT": given_cat, "GIVEN_HICARD": list(GIVEN_HICARD), "GIVEN_NUM": list(GIVEN_NUM),
@@ -667,25 +706,31 @@ def select_features(calls, decisions, context_columns, run_screening=False, smok
 DROPPED_COLUMNS = ["OccurrenceDatetime", "OccurrenceYear", "OccurrenceWeek", "OccurrenceDatePart", "OccurrenceWeekday"]
 
 
-def save_prepared(out_dir, calls, test_raw, feature_lists, status, audit, screening=None):
-    """Write the prepared files to ``out_dir`` (created if needed) and return the sorted names of all files in it.
+def save_prepared(out_dir, calls, test_raw, feature_lists, status, audit=None, screening=None):
+    """Write the prepared files to ``out_dir`` (created if needed) and return the sorted names of all entries in it.
 
-    Files, in the order written:
+    The names include folders and the files of other steps or earlier runs, such as
+    tiger/ from section 3. Files, in the order written:
 
-    * column_audit.csv: ``audit`` from audit_columns;
-    * feature_screening.csv: ``screening``, only when it is not None (an older copy
-      from an earlier run is otherwise left as it is);
+    * column_audit.csv: ``audit`` from audit_columns, only when it is given;
+    * feature_screening.csv: ``screening`` from select_features, only when it is given;
     * test_ids.csv: each test.csv PrimaryKey (stripped, upper-cased) with its row
-      number test_order, so predictions can be put back in test.csv order;
+      number test_order;
     * feature_lists.json: ``feature_lists`` from select_features;
     * external_status.json: ``status``, the timeline and context status entries;
     * features.pkl: ``calls`` without DROPPED_COLUMNS, read by feature_pipeline.
+
+    The notebook leaves out ``audit`` and ``screening``: given ``out_dir``,
+    audit_columns and select_features have already written those two files, as the
+    original cells did. Pass them only when those steps ran without ``out_dir``. A file
+    that is not written keeps its copy from an earlier run, if there is one.
     """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    audit.to_csv(out_dir / "column_audit.csv", index=False)
+    if audit is not None:
+        _save_csv(audit, out_dir, "column_audit.csv")
     if screening is not None:
-        screening.to_csv(out_dir / "feature_screening.csv", index=False)
+        _save_csv(screening, out_dir, "feature_screening.csv")
     pd.DataFrame({"PrimaryKey": test_raw["PrimaryKey"].astype("string").str.strip().str.upper(),
                   "test_order": np.arange(len(test_raw), dtype=np.int64)}).to_csv(out_dir / "test_ids.csv", index=False)
     with open(out_dir / "feature_lists.json", "w") as f:

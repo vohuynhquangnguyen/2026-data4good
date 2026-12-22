@@ -2,8 +2,10 @@
 
 Role in the pipeline
 --------------------
-When the notebook rebuilds its prepared files (RUN_PREPARATION), its crash, tree, land
-and EMS step calls ``build(PACKAGE, download_cache=DOWNLOADS)`` once. ``build``:
+When the notebook rebuilds its prepared files (RUN_PREPARATION), section 4 calls
+``build(PACKAGE)`` once. The notebook's settings set AUDIT_DOWNLOAD_CACHE to
+PACKAGE/downloads unless it is already set, so the downloads are normally kept in that
+folder. ``build``:
 
 1. downloads the public sources into the download cache, skipping any file already
    there, and records each file's URL and SHA-256: Tempe crash records, Tempe Fire
@@ -26,8 +28,9 @@ values written here, so every formula and constant below keeps the behaviour of 
 original notebook cell.
 
 No competition rows or labels are read: every input is a public download. The
-geospatial libraries (pyshp, shapely, h3) are imported inside the functions that use
-them, so the notebook can ``from utils import tract_context`` before they are installed.
+geospatial libraries (pyshp, shapely 2 and h3 4) are imported inside the functions that
+use them, so the notebook can ``from utils import tract_context`` before they are
+installed.
 """
 from pathlib import Path
 import hashlib, json, os, tempfile, urllib.request
@@ -82,30 +85,41 @@ MIN_CRASHES = 18000     # more than this many crashes dated 2020-2025
 # =============================================================================
 # 1. Download
 # =============================================================================
-def _cache_folder(download_cache):
-    """Return (folder, temporary): the folder for downloaded files and, when that folder is
-    temporary, the TemporaryDirectory that deletes it once released (otherwise None).
+# The temporary download folder (a TemporaryDirectory) of the last build that had no
+# cache folder, or None. Holding it here keeps its files on disk until the next such
+# build replaces it or Python exits, as the original cell did by keeping it in the
+# notebook variable ``temp``. This check keeps the current value when the module is
+# reloaded with importlib.reload (the notebook reloads its utils modules before using them).
+if "_temporary_folder" not in globals():
+    _temporary_folder = None
 
-    ``download_cache`` is used when given. Otherwise the AUDIT_DOWNLOAD_CACHE environment
-    variable names the folder, and when that is not set a new temporary folder is made.
+
+def _cache_folder(download_cache):
+    """Return the folder that keeps the downloaded files.
+
+    The folder is, in this order of preference: ``download_cache``; the folder named by
+    the AUDIT_DOWNLOAD_CACHE environment variable, if it is set and not empty; or a new
+    temporary folder. A named folder is created, with its parents, if it does not exist.
+    A temporary folder is kept in ``_temporary_folder``, and the one it replaces is deleted.
     """
+    global _temporary_folder
     if download_cache is not None:
         folder = Path(download_cache)
     elif os.getenv("AUDIT_DOWNLOAD_CACHE"):
         folder = Path(os.environ["AUDIT_DOWNLOAD_CACHE"])
     else:
-        temporary = tempfile.TemporaryDirectory()
-        return Path(temporary.name), temporary
+        _temporary_folder = tempfile.TemporaryDirectory()
+        return Path(_temporary_folder.name)
     folder.mkdir(parents=True, exist_ok=True)
-    return folder, None
+    return folder
 
 
 def _fetch(cache, name, url):
     """Return {"url": url, "sha256": <hash of the file>} for ``name``, downloading it into ``cache`` if missing.
 
     A file that already exists is used as it is, so files obtained elsewhere can be put in
-    the cache beforehand. For land.zip, the AREALM_FILE environment variable, when set,
-    names the file to use (or to download to) instead of cache/land.zip.
+    the cache beforehand. For land.zip, the AREALM_FILE environment variable, if it is set
+    and not empty, names the file to use (or to download to) instead of cache/land.zip.
     """
     file = Path(os.environ["AREALM_FILE"]) if name == "land.zip" and os.getenv("AREALM_FILE") else cache / name
     if not file.exists():
@@ -198,7 +212,9 @@ def _park_share(cache, polygons):
     import shapefile
     import shapely as sh
     from shapely.geometry import shape
-    # AREALM_FILE, when set, replaces cache/land.zip (see _fetch).
+    # AREALM_FILE, when set, replaces cache/land.zip (see _fetch). Unlike in _fetch, an
+    # empty value is not ignored here: it reaches the reader, which raises
+    # ShapefileException. Both rules are kept from the original cell.
     landmarks = shapefile.Reader(os.getenv("AREALM_FILE", str(cache / "land.zip")))
     parks = [shape(r.shape.__geo_interface__) for r in landmarks.iterShapeRecords()
              if r.record["MTFCC"].startswith(PARK_CLASS_PREFIX)]
@@ -279,8 +295,9 @@ def build(root, download_cache=None):
 
     ``root`` is the project folder as a pathlib.Path; root/prepared must already exist.
     ``download_cache`` is the folder that keeps the downloads. When it is None, the
-    AUDIT_DOWNLOAD_CACHE environment variable names the folder, or, if that is not set,
-    a temporary folder is used and deleted when ``build`` returns.
+    AUDIT_DOWNLOAD_CACHE environment variable names the folder if it is set and not
+    empty; otherwise a temporary folder is used, which stays on disk until a later build
+    makes another one or Python exits. A named folder is created if it does not exist.
 
     Returns a summary dict: trees (tree records), tree_points (those with a point),
     max_tree_id (the largest OBJECTID), tracts, crashes and ems_records (the numbers
@@ -292,11 +309,10 @@ def build(root, download_cache=None):
     if not (raw / "train.csv").exists():
         raw = root.parent / "2026-data-4-good-analytics-competition"
 
-    # ``temporary`` stays referenced so that a temporary folder lasts until build returns.
-    cache, temporary = _cache_folder(download_cache)
+    cache = _cache_folder(download_cache)
     fingerprints = {name: _fetch(cache, name, url) for name, url in SOURCES.items()}
     # As in the original cell, a missing geospatial package stops the run here: after the
-    # four downloads, before any file is read or any tree page is fetched.
+    # four downloads, before any downloaded file is parsed or any tree page is fetched.
     import shapefile, shapely, h3  # noqa: F401  (the helpers import what they use)
 
     tract_records, codes, polygons = _read_tracts(cache)
