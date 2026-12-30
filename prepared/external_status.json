@@ -1,0 +1,51 @@
+{
+ "timeline": {
+  "train_years": [
+   2022,
+   2023,
+   2024
+  ],
+  "test_years": [
+   2025
+  ],
+  "timestamp_train_years": [
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "timestamp_test_years": [
+   2025,
+   2026
+  ],
+  "excluded_train_years": [],
+  "year_boundary_mismatches": {
+   "train": 614,
+   "test": 194
+  }
+ },
+ "calendars": "built in",
+ "weather_open_meteo": {
+  "hours": 35304,
+  "matched": 1.0
+ },
+ "nws_warnings_iem": {
+  "rows": 10011,
+  "active_share": {
+   "nws_heat": 0.0,
+   "nws_dust": 0.0,
+   "nws_storm": 0.0,
+   "nws_flood": 0.0
+  }
+ },
+ "census_acs": "SKIPPED: ACS is not used by the final model manifests",
+ "cdc_svi": "SKIPPED: SVI is not used by the final model manifests",
+ "tempe_crashes": {
+  "rows": 18331,
+  "coverage": [
+   "2021-01-01 08:44:00+00:00",
+   "2026-01-01 04:02:00+00:00"
+  ]
+ },
+ "openstreetmap": "SKIPPED: OpenStreetMap POIs are not used by the final model manifests"
+}

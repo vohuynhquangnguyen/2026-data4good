@@ -1,8 +1,3 @@
-# Prepared and downloaded data
-/prepared/
-/external_12/
-/downloads/
-
 # Submissions and predictions
 submission*.csv
 **/submissions*/
@@ -14,12 +9,7 @@ submission*.csv
 /training_results/
 /analysis/
 /outputs*/
-/final_decision.json
-/historical_recall.csv
-/feature_importance_by_priority.csv
-feature_importance_by_priority_default.csv
-slurm-*.out
-*.log
+
 
 # Python and notebook artifacts
 __pycache__/

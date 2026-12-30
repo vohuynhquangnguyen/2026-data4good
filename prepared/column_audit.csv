@@ -1,0 +1,25 @@
+column,missing_%,levels,decision,reason
+PrimaryKey,0.0,386456,derive,"identifier; only its year + running number are used (creation order, gaps)"
+OccurrenceDatetime,0.0,385514,derive,"UTC timestamp -> local hour, weekday, month, day of year, day of month, minute"
+OccurrenceYear,0.0,3,drop,year itself invites drift; the Jan-May 2022 regime gets its own flag instead
+OccurrenceMonth,0.0,12,derive,recomputed from the local timestamp
+OccurrenceHour,0.0,24,derive,recomputed (checked identical)
+OccurrenceWeek,0.0,53,drop,redundant with day of year / month
+OccurrenceDatePart,0.0,31,derive,kept as day_of_month (screening decides)
+OccurrenceWeekday,0.0,7,derive,recomputed as dow
+InitialCaseType,0.03,192,keep,the call-type code: main driver; also split into number / suffix / flags
+Priority,0.0,7,target,
+Zone,0.0,25,keep,patrol zone
+Grid,0.38,421,keep,"fine grid (number for trees, category for CatBoost/NN)"
+HowReceived,0.0,13,keep,"channel: 911, non-emergency, officer-initiated, alarm, text..."
+Latitude,13.42,50173,keep,obscured to intersection; missing kept with a flag
+Longitude,13.42,50282,keep,as Latitude
+CharacterArea,2.03,8,keep,neighbourhood area
+ReportDistrict,2.52,2,keep,district
+ReportBeat,2.52,12,keep,beat
+PostalCode,1.38,8,keep,"ZIP (number for trees, category for CatBoost/NN)"
+CensusTractID,0.01,354,keep,tract; also the join key for Census / SVI
+CallReceivedType,0.0,13,drop,one-to-one duplicate of HowReceived
+CallReceivedGroup,0.0,2,keep,community vs officer initiated
+InitialCaseTypeTrans,0.03,92,derive,text label: coarser than the code; converted to keyword flags
+InitialCaseTypeGroup,0.0,15,keep,call-type family

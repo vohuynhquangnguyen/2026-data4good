@@ -1,0 +1,37 @@
+{
+  "inputs": {
+    "train.csv": "e9540e6721e67478ad6c6285a8c9ae3146ff87473751c6ec04052857acc89268",
+    "test.csv": "c7833eb9d8d999e76cdc344cbcf52c53ed5312f1d41601e50d57b03ee5753865"
+  },
+  "sources": {
+    "tiger/tl_2020_04_arealm.zip": {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2020/AREALM/tl_2020_04_arealm.zip",
+      "sha256": "a37e742939ec90b81d526aecc6911ca7df243a3fe188f8f57491456519822139"
+    },
+    "tiger/tl_2020_04_pointlm.zip": {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2020/POINTLM/tl_2020_04_pointlm.zip",
+      "sha256": "6143bd16dcdb8bb802106d07dbc5ef5dbfd87cb101ea3ebbbdb579ba2b748db4"
+    },
+    "tiger/tl_2020_04_prisecroads.zip": {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2020/PRISECROADS/tl_2020_04_prisecroads.zip",
+      "sha256": "f7016c4f31df82a8f372d9172c1f810f5c920df10868933b74443b6855077246"
+    },
+    "tiger/tl_2020_04013_areawater.zip": {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2020/AREAWATER/tl_2020_04013_areawater.zip",
+      "sha256": "7f6cafedd9aec64bcaae9129b7416c1beeba91d7766ef998ce09f7bf660149dc"
+    },
+    "tiger/tl_2020_04013_roads.zip": {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2020/ROADS/tl_2020_04013_roads.zip",
+      "sha256": "04248858c5da114d9ba80d666385857870b80bb8cae255cecca86f8b103f7a35"
+    },
+    "schools.json": {
+      "url": "https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PUBLICSCH_1920/MapServer/0/query?where=1%3D1&geometry=-112.12%2C33.25%2C-111.73%2C33.54&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&outSR=4326&f=json",
+      "sha256": "6899423a3c3a538f6c6ba52638106e10d02e5dbd93afd624eeb2153dd9de1f63"
+    },
+    "phx.csv": {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=PHX&data=vsby&data=gust&data=sknt&data=wxcodes&data=p01i&year1=2021&month1=12&day1=31&year2=2026&month2=1&day2=2&tz=Etc%2FUTC&format=onlycomma&latlon=no&elev=no&missing=M&trace=T&direct=no&report_type=3",
+      "sha256": "435c4f726ec2e94b6545eb0474c6a5eb76ea258979d0083ef3736d34aa7ea1bc"
+    }
+  },
+  "features": "aed0b3940fe9b829c6b5c1b71ab8486599e1fe286aa3e2de923cf431700ea687"
+}

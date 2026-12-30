@@ -1,0 +1,56 @@
+{
+  "highway": {
+    "objects": 59,
+    "unique_sites": 59869,
+    "sites_within_250m": 5767,
+    "median_m": 1106.5956252737988
+  },
+  "arterial": {
+    "objects": 29,
+    "unique_sites": 59869,
+    "sites_within_250m": 78,
+    "median_m": 5276.726831117136
+  },
+  "ramp": {
+    "objects": 691,
+    "unique_sites": 59869,
+    "sites_within_250m": 6019,
+    "median_m": 1087.2014853601668
+  },
+  "local_road": {
+    "objects": 29899,
+    "unique_sites": 59869,
+    "sites_within_250m": 59656,
+    "median_m": 21.398561277387557
+  },
+  "health": {
+    "objects": 25,
+    "unique_sites": 59869,
+    "sites_within_250m": 68,
+    "median_m": 4786.294684234434
+  },
+  "campus": {
+    "objects": 6,
+    "unique_sites": 59869,
+    "sites_within_250m": 2935,
+    "median_m": 2295.2042589310495
+  },
+  "parks": {
+    "objects": 48,
+    "unique_sites": 59869,
+    "sites_within_250m": 1833,
+    "median_m": 2332.5256396250043
+  },
+  "water": {
+    "objects": 232,
+    "unique_sites": 59869,
+    "sites_within_250m": 3582,
+    "median_m": 979.3534014576695
+  },
+  "school": {
+    "objects": 474,
+    "unique_sites": 59869,
+    "sites_within_250m": 6107,
+    "median_m": 615.6196131054045
+  }
+}
