@@ -1,0 +1,3587 @@
+comparison,clue,share
+All,Type,23.480605075917545
+All,Type + line,10.177994443231334
+All,Type + line + time,8.316739841210811
+All,Type + place,7.8437056232862155
+All,Type + zone,4.204525873376212
+All,Reporting channel itself,3.6870476770385583
+All,Type + line + repeat pattern,3.283725699271291
+All,City activity in past 6 hours,3.0136965380835927
+All,Same type in past day,2.0744905225989188
+All,Timestamp out of order,1.8839480087910045
+All,Day of year,1.3095788945470772
+All,channel_type_prior_7d,1.0241603692521084
+All,place_total_calls_before,0.9665615052611387
+All,channel_n,0.9209995085655716
+All,Time of day,0.8241872926297036
+All,CallReceivedGroup_id,0.8104188472654259
+All,legacy_s_prev_city,0.7850249435762882
+All,Time since similar call here,0.7554655011089259
+All,since_previous_incident_min,0.6986841760278867
+All,place_gap_min,0.640544526929804
+All,City activity in past hour,0.6347406095804087
+All,grid_type_gap_min,0.6157730754438743
+All,place_type_prev_entry_delay_min,0.6102912988955214
+All,CallReceivedType_id,0.5662896508471741
+All,place_prev_p6,0.5629446903725704
+All,group_prior_7d,0.5622004793964389
+All,legacy_s_prev_ll,0.5465859633077007
+All,legacy_s_prev_grid,0.5380123388117133
+All,legacy_n_ll_365d,0.5146041295312618
+All,legacy_s_prev_typegrid,0.499060214426448
+All,place_gap_since_emergency_min,0.4968826924469312
+All,place_prev_p5,0.4829443285771069
+All,Latitude,0.46521782312888227
+All,place_prev_p4,0.45421546257411316
+All,place_gap_since_phone_min,0.44652913503832103
+All,grid_type_prev_entry_delay_min,0.4316003171123118
+All,Longitude,0.4253710709185129
+All,prev_incident_p1,0.41569213729105636
+All,repeat_n,0.40059386675894726
+All,place_gap_since_officer_min,0.38223919119569205
+All,minute_of_week,0.3793698089298161
+All,place_type_history_n,0.37665017658165234
+All,place_gap_since_911_min,0.37285859892060824
+All,channel_count,0.3693091407406529
+All,shift_n,0.3652014497383993
+All,place_prev_entry_delay_min,0.36113976002806847
+All,legacy_n_lltype_365d,0.35819031952738356
+All,code_number,0.3322007585764831
+All,place_gap2_min,0.3088802347573989
+All,grid_n_7d,0.30699605112153994
+All,ems_city30,0.3024942067179423
+All,place_prev_p9,0.3023488410995951
+All,place_prev_type_code,0.2985618947886661
+All,place_prev_p2,0.2903001400941606
+All,place_prev_p1,0.29009868877217804
+All,place_prev_p3,0.2780050678247207
+All,code_family_code,0.2762150810779932
+All,grid_type_prev_channel_code,0.2761829375829381
+All,OccurrenceMonth,0.25890614693337916
+All,prev_incident_channel_code,0.2547892288618373
+All,hour,0.2490569298239134
+All,legacy_n_ll_30d,0.24573441650419622
+All,legacy_n_city_15m,0.24181692669983912
+All,Grid_id,0.23878620726378305
+All,place_prev_channel_code,0.23349285421173444
+All,legacy_n_city_60m,0.2305287602499249
+All,incident_number_gap,0.22473662845583756
+All,legacy_n_grid_7d,0.2047757945425223
+All,code_suffix_code,0.2010191772598911
+All,InitialCaseTypeGroup_code,0.19568185046884057
+All,zone_n,0.1893597925883379
+All,channel_gap,0.18391624995593264
+All,CensusTractID_id,0.18158061580978793
+All,InitialCaseTypeTrans_code,0.18104479428696602
+All,place_type_prev_channel_code,0.1747010238227196
+All,legacy_n_type_60m,0.161796956513224
+All,place_type_n_7d,0.1594182971256932
+All,grid_type_n_7d,0.1569179025674634
+All,legacy_kw_property,0.14231465291563022
+All,ems_local365,0.1371183795702173
+All,ems_trend,0.12801105645630953
+All,InitialCaseType_code,0.12761742552018485
+All,CharacterArea_id,0.11724978645103833
+All,land_km2,0.11481196143014656
+All,asu_in_session,0.11335780707523556
+All,ReportBeat_id,0.11209911515952156
+All,ems_local90,0.10466358869522367
+All,legacy_n_typezone_30m,0.10381609267557028
+All,prev_incident_same_place,0.09341208709963764
+All,legacy_kw_traffic,0.09325374226555908
+All,legacy_kw_alarm,0.09106706060091775
+All,legacy_n_zone_60m,0.09032983843169162
+All,ems_local30,0.08957861741287951
+All,PostalCode_id,0.08790111480555884
+All,air_gust,0.08491082882463047
+All,Zone_id,0.08466123706085191
+All,grid_n_24h,0.08362973025768174
+All,place_prev_same_type,0.08110669856767944
+All,air_prev_temp,0.07982427762833082
+All,place_n_7d,0.07009226848852748
+All,tree_density,0.06846039517148156
+All,place_prev2_same_type,0.06307501118314825
+All,phone_repeat,0.05453669324923926
+All,ReportDistrict_id,0.05336693916266731
+All,air_wind,0.049610117371089585
+All,place_n_24h,0.04921230648465102
+All,group_prior_1h,0.04545699810583107
+All,repeat_band,0.03473141593874168
+All,tree_wind,0.03463739012743095
+All,same_channel,0.03331704540289576
+All,grid_n_6h,0.03313619430969223
+All,calendar_school,0.030687084241515096
+All,grid_n_1h,0.02976937049141375
+All,day_of_week,0.026392148959479726
+All,ems_target,0.025914138953360016
+All,type_fraction,0.024831180488928354
+All,legacy_kw_juvenile,0.024315852178139176
+All,prev_incident_same_type,0.02368053091914872
+All,place_type_n_24h,0.02183717688024016
+All,legacy_kw_crisis,0.02133344010196407
+All,grid_type_n_24h,0.018531040904540906
+All,place_n_6h,0.018178283427701523
+All,legacy_kw_violent,0.01800697753596426
+All,air_rain6,0.014803138036056599
+All,legacy_kw_report,0.01424216135265206
+All,is_holiday,0.013929687197782712
+All,land_park_share,0.013490461441595087
+All,legacy_kw_weapon,0.01192443060045529
+All,legacy_kw_domestic,0.011912259468213362
+All,channel_type_prior_1h,0.010992151730793017
+All,place_n_1h,0.01052273356332765
+All,legacy_ct_is_alpha,0.010223781100482077
+All,legacy_ct_suffixR,0.010064509302445996
+All,legacy_n_grid_10m,0.009799176766155326
+All,grid_type_n_6h,0.008558717439511842
+All,place_type_n_6h,0.0070962856375247985
+All,prev_incident_same_grid,0.006975595965653293
+All,tree_heat,0.004795473171236175
+All,legacy_kw_injury,0.004563805801793148
+All,place_type_n_1h,0.004500482913016026
+All,asu_home_game_day,0.004422254266110325
+All,tree_rain,0.004178587783522888
+All,grid_type_n_1h,0.004007271335778843
+All,legacy_kw_fire,0.003693777296991456
+All,legacy_weekend,0.0032072221269707707
+All,ctx_wet,0.002704180541179518
+All,legacy_kw_progress,0.0015472782169857128
+All,calendar_holiday,0.0014139940902019846
+All,air_rain,0.0012781032943259849
+All,legacy_n_ll_1h,0.0011245467991243927
+All,land_park_after_dark,0.0009176647059393885
+All,legacy_n_typegrid_30m,0.0007733522415858325
+All,legacy_n_ll_10m,0.0006300743935762614
+All,air_visibility,0.0005248963576253446
+All,calendar_game,0.00027655725013266564
+All,air_storm,9.947650677539642e-05
+All,ctx_fire_wind,3.7578717711604825e-06
+All,legacy_has_ll,0.0
+All,air_dust,0.0
+All,air_rain_code,0.0
+All,ctx_visibility,0.0
+All,geo_missing,0.0
+All,geo_outside,0.0
+P1 vs P2,Type,33.108168972772546
+P1 vs P2,Type + line,15.15359820984304
+P1 vs P2,Type + line + time,9.376834882190451
+P1 vs P2,Type + place,6.048504899488762
+P1 vs P2,Type + zone,3.7010832923697308
+P1 vs P2,Same type in past day,3.410969827324152
+P1 vs P2,City activity in past 6 hours,3.2146441750228405
+P1 vs P2,channel_type_prior_7d,1.8123137801885605
+P1 vs P2,Type + line + repeat pattern,1.5288459716830403
+P1 vs P2,place_total_calls_before,1.381165450438857
+P1 vs P2,Day of year,1.3118193121626973
+P1 vs P2,group_prior_7d,1.1484098061919212
+P1 vs P2,channel_n,0.9576030988246202
+P1 vs P2,Timestamp out of order,0.7710270173847675
+P1 vs P2,Reporting channel itself,0.7192362952046096
+P1 vs P2,City activity in past hour,0.6987188165076077
+P1 vs P2,place_gap_since_emergency_min,0.6476737874327227
+P1 vs P2,legacy_n_ll_365d,0.5478149866685271
+P1 vs P2,Time of day,0.4641464347951114
+P1 vs P2,channel_count,0.4350159913301468
+P1 vs P2,since_previous_incident_min,0.41726246988400817
+P1 vs P2,legacy_n_lltype_365d,0.3918362248223275
+P1 vs P2,place_gap_since_phone_min,0.3885651985183358
+P1 vs P2,legacy_s_prev_grid,0.3813292970880866
+P1 vs P2,grid_type_gap_min,0.38126228377223015
+P1 vs P2,Longitude,0.3659143429249525
+P1 vs P2,legacy_s_prev_city,0.36107751564122736
+P1 vs P2,grid_type_prev_entry_delay_min,0.34768485627137125
+P1 vs P2,CallReceivedGroup_id,0.32168336247559637
+P1 vs P2,place_gap2_min,0.3073709299787879
+P1 vs P2,code_number,0.2972033573896624
+P1 vs P2,place_type_prev_entry_delay_min,0.2936407884117216
+P1 vs P2,OccurrenceMonth,0.28936057013925165
+P1 vs P2,Time since similar call here,0.273516324814409
+P1 vs P2,minute_of_week,0.25993605772964656
+P1 vs P2,legacy_n_city_60m,0.25700672750826925
+P1 vs P2,prev_incident_p1,0.25099836476147175
+P1 vs P2,legacy_s_prev_typegrid,0.24011441390030083
+P1 vs P2,place_gap_since_officer_min,0.23215139098465443
+P1 vs P2,zone_n,0.22461349796503782
+P1 vs P2,place_type_prev_channel_code,0.21962038124911487
+P1 vs P2,incident_number_gap,0.2153170551173389
+P1 vs P2,place_gap_since_911_min,0.20282101014163345
+P1 vs P2,ems_city30,0.20195239270105955
+P1 vs P2,channel_gap,0.1977194158826023
+P1 vs P2,Latitude,0.19502238137647507
+P1 vs P2,InitialCaseTypeTrans_code,0.19034947699401528
+P1 vs P2,Grid_id,0.1827015777816996
+P1 vs P2,CallReceivedType_id,0.18131947447545826
+P1 vs P2,place_prev_p6,0.18121173372492191
+P1 vs P2,hour,0.18009068467654288
+P1 vs P2,shift_n,0.17298185778781772
+P1 vs P2,grid_n_7d,0.17167333234101534
+P1 vs P2,legacy_n_grid_7d,0.17032957053743303
+P1 vs P2,place_prev_entry_delay_min,0.16941115935333073
+P1 vs P2,prev_incident_channel_code,0.1646307046758011
+P1 vs P2,place_prev_p1,0.1580355258192867
+P1 vs P2,legacy_n_ll_30d,0.15721869465778582
+P1 vs P2,InitialCaseTypeGroup_code,0.15646130614914
+P1 vs P2,place_prev_p2,0.14942283229902387
+P1 vs P2,grid_type_n_7d,0.14922803462832232
+P1 vs P2,code_family_code,0.14801406560582106
+P1 vs P2,place_prev_p5,0.14343243255279955
+P1 vs P2,place_prev_type_code,0.13893979298882184
+P1 vs P2,place_prev_p4,0.12278112722560763
+P1 vs P2,legacy_n_city_15m,0.11970773094799368
+P1 vs P2,legacy_n_type_60m,0.11949914088472724
+P1 vs P2,place_prev_p3,0.11225544440094382
+P1 vs P2,ems_local90,0.11192489718087016
+P1 vs P2,ems_local365,0.10787042323499917
+P1 vs P2,place_prev_p9,0.1074359203921631
+P1 vs P2,legacy_s_prev_ll,0.0936214771354571
+P1 vs P2,place_type_history_n,0.09280723263509572
+P1 vs P2,CharacterArea_id,0.09137074748286977
+P1 vs P2,place_gap_min,0.08786247379612176
+P1 vs P2,code_suffix_code,0.08024988282704726
+P1 vs P2,ems_local30,0.07559597282670437
+P1 vs P2,legacy_kw_alarm,0.0718909343413543
+P1 vs P2,prev_incident_same_place,0.06739709223620592
+P1 vs P2,CensusTractID_id,0.06378794647753239
+P1 vs P2,place_type_n_7d,0.06164486144552938
+P1 vs P2,land_km2,0.05962356948293745
+P1 vs P2,InitialCaseType_code,0.05877708992920816
+P1 vs P2,grid_type_prev_channel_code,0.0570579991908744
+P1 vs P2,place_n_7d,0.056739882653346285
+P1 vs P2,air_prev_temp,0.05567626445554197
+P1 vs P2,Zone_id,0.055048259207978845
+P1 vs P2,ReportBeat_id,0.054940582951530814
+P1 vs P2,legacy_kw_weapon,0.0532543448425713
+P1 vs P2,grid_n_24h,0.052160645311232656
+P1 vs P2,legacy_n_zone_60m,0.051827751158270985
+P1 vs P2,ems_trend,0.05158315866719931
+P1 vs P2,place_prev_channel_code,0.05070243086083792
+P1 vs P2,repeat_n,0.04650768329156563
+P1 vs P2,legacy_n_typezone_30m,0.0449239137378754
+P1 vs P2,legacy_kw_traffic,0.043089202943519915
+P1 vs P2,asu_in_session,0.03914683910988969
+P1 vs P2,place_n_24h,0.03897655726177618
+P1 vs P2,group_prior_1h,0.03802955138962716
+P1 vs P2,legacy_kw_crisis,0.0367988517973572
+P1 vs P2,tree_density,0.03561808133963495
+P1 vs P2,legacy_kw_property,0.03260985490123858
+P1 vs P2,legacy_kw_fire,0.02626043499185471
+P1 vs P2,type_fraction,0.02537562508950941
+P1 vs P2,PostalCode_id,0.023838992419769053
+P1 vs P2,ems_target,0.023577922256663438
+P1 vs P2,air_rain6,0.022585936007089913
+P1 vs P2,place_prev_same_type,0.020769802096765485
+P1 vs P2,tree_wind,0.020644229196477678
+P1 vs P2,day_of_week,0.0189858970043133
+P1 vs P2,place_n_6h,0.01793747619376518
+P1 vs P2,grid_n_6h,0.017908764020830855
+P1 vs P2,grid_n_1h,0.017481262308137954
+P1 vs P2,legacy_kw_juvenile,0.01671614528277132
+P1 vs P2,air_wind,0.01566973380977288
+P1 vs P2,place_prev2_same_type,0.014108911411312874
+P1 vs P2,same_channel,0.014087570205447262
+P1 vs P2,air_gust,0.013660093070939183
+P1 vs P2,ReportDistrict_id,0.013539440449676476
+P1 vs P2,legacy_n_grid_10m,0.01194557211420033
+P1 vs P2,phone_repeat,0.011019676996511407
+P1 vs P2,legacy_kw_injury,0.009484279328262346
+P1 vs P2,place_n_1h,0.008972823738986335
+P1 vs P2,calendar_school,0.008653166660224088
+P1 vs P2,repeat_band,0.00849219742531204
+P1 vs P2,legacy_kw_violent,0.008419323436100967
+P1 vs P2,channel_type_prior_1h,0.007670106104342267
+P1 vs P2,grid_type_n_24h,0.006243014391657198
+P1 vs P2,grid_type_n_6h,0.006067728470952716
+P1 vs P2,ctx_wet,0.005883691686904058
+P1 vs P2,legacy_kw_report,0.005777799151474027
+P1 vs P2,tree_heat,0.005535896547371521
+P1 vs P2,prev_incident_same_type,0.005142212648934219
+P1 vs P2,place_type_n_24h,0.005046120695624267
+P1 vs P2,asu_home_game_day,0.004527547222096472
+P1 vs P2,legacy_kw_domestic,0.004109512858121888
+P1 vs P2,place_type_n_1h,0.00372514593800588
+P1 vs P2,tree_rain,0.0034775170424836683
+P1 vs P2,is_holiday,0.003133274884021375
+P1 vs P2,land_park_share,0.0030869013280607756
+P1 vs P2,legacy_ct_suffixR,0.0030623580387327816
+P1 vs P2,legacy_kw_progress,0.002954702960778377
+P1 vs P2,legacy_weekend,0.002292667984875152
+P1 vs P2,legacy_ct_is_alpha,0.0021263982141590527
+P1 vs P2,prev_incident_same_grid,0.0019072011903915607
+P1 vs P2,land_park_after_dark,0.0018846041639335451
+P1 vs P2,calendar_holiday,0.0018396582527202552
+P1 vs P2,legacy_n_ll_1h,0.0012248785241126825
+P1 vs P2,calendar_game,0.0011379929183021886
+P1 vs P2,place_type_n_6h,0.0009522056834612157
+P1 vs P2,air_rain,0.000849008014483843
+P1 vs P2,grid_type_n_1h,0.0005164510774875452
+P1 vs P2,legacy_n_ll_10m,0.00033508147316751996
+P1 vs P2,legacy_n_typegrid_30m,0.00030178827569216077
+P1 vs P2,air_storm,0.0002250854558951687
+P1 vs P2,legacy_has_ll,0.0
+P1 vs P2,air_visibility,0.0
+P1 vs P2,air_dust,0.0
+P1 vs P2,air_rain_code,0.0
+P1 vs P2,ctx_visibility,0.0
+P1 vs P2,ctx_fire_wind,0.0
+P1 vs P2,geo_missing,0.0
+P1 vs P2,geo_outside,0.0
+P1 vs P3,Type,35.64744471226004
+P1 vs P3,Type + line,17.197138202376664
+P1 vs P3,Type + line + time,8.791912006330676
+P1 vs P3,Type + place,6.42219297029078
+P1 vs P3,Type + zone,3.470835666928906
+P1 vs P3,City activity in past 6 hours,3.187046568840742
+P1 vs P3,Reporting channel itself,2.1615208173170686
+P1 vs P3,Same type in past day,1.6857639364898203
+P1 vs P3,Timestamp out of order,1.2662988798692822
+P1 vs P3,Type + line + repeat pattern,1.060516344878124
+P1 vs P3,Day of year,0.9930766355246305
+P1 vs P3,City activity in past hour,0.7191827530041337
+P1 vs P3,place_total_calls_before,0.7144714929163456
+P1 vs P3,channel_type_prior_7d,0.6908739879727364
+P1 vs P3,group_prior_7d,0.6093898471444845
+P1 vs P3,channel_n,0.6049074647016823
+P1 vs P3,place_gap_since_emergency_min,0.5849406337365508
+P1 vs P3,CallReceivedGroup_id,0.5831060840282589
+P1 vs P3,since_previous_incident_min,0.5744920689612627
+P1 vs P3,legacy_s_prev_city,0.5145775023847818
+P1 vs P3,place_gap_since_phone_min,0.4446981023065746
+P1 vs P3,grid_type_gap_min,0.4357168269343674
+P1 vs P3,Time of day,0.4156019128859043
+P1 vs P3,legacy_s_prev_grid,0.3871351054403931
+P1 vs P3,grid_type_prev_entry_delay_min,0.3795761759392917
+P1 vs P3,code_number,0.3098018255550414
+P1 vs P3,place_type_prev_channel_code,0.3056714201811701
+P1 vs P3,Longitude,0.3028463032096624
+P1 vs P3,place_prev_p3,0.29041628818959
+P1 vs P3,prev_incident_p1,0.2868189993314445
+P1 vs P3,legacy_n_city_60m,0.27438520232681185
+P1 vs P3,prev_incident_channel_code,0.262676163809374
+P1 vs P3,OccurrenceMonth,0.24519469944061711
+P1 vs P3,incident_number_gap,0.24452047189697623
+P1 vs P3,place_gap2_min,0.24429414980113506
+P1 vs P3,zone_n,0.2309521264396608
+P1 vs P3,legacy_n_city_15m,0.2255056642461568
+P1 vs P3,hour,0.20327464619185776
+P1 vs P3,InitialCaseTypeTrans_code,0.20286820153705773
+P1 vs P3,minute_of_week,0.2003311637090519
+P1 vs P3,Latitude,0.1923820567317307
+P1 vs P3,place_prev_p2,0.19175737944897264
+P1 vs P3,place_gap_since_911_min,0.18518643686547875
+P1 vs P3,legacy_n_ll_365d,0.1801126905484125
+P1 vs P3,legacy_s_prev_typegrid,0.17209956981241703
+P1 vs P3,grid_n_7d,0.1714110211469233
+P1 vs P3,place_type_prev_entry_delay_min,0.16661872225813568
+P1 vs P3,legacy_n_grid_7d,0.16200740134809166
+P1 vs P3,place_prev_entry_delay_min,0.15614304866176096
+P1 vs P3,place_gap_since_officer_min,0.1549638648284599
+P1 vs P3,channel_gap,0.1514995654579252
+P1 vs P3,place_prev_type_code,0.15119150618556884
+P1 vs P3,ems_city30,0.14725387096405027
+P1 vs P3,place_prev_p6,0.14035535661969334
+P1 vs P3,grid_type_prev_channel_code,0.1396944795269519
+P1 vs P3,place_prev_p1,0.136299553909339
+P1 vs P3,channel_count,0.13505620532669127
+P1 vs P3,place_prev_p5,0.1330487335799262
+P1 vs P3,place_prev_p9,0.13178056303877383
+P1 vs P3,legacy_n_ll_30d,0.13157021207734942
+P1 vs P3,Time since similar call here,0.12923193781170994
+P1 vs P3,legacy_n_lltype_365d,0.1261598646524362
+P1 vs P3,Grid_id,0.12343629403039813
+P1 vs P3,place_gap_min,0.12248160172021015
+P1 vs P3,legacy_kw_alarm,0.12110866876901126
+P1 vs P3,code_suffix_code,0.11694965120113919
+P1 vs P3,shift_n,0.11192963365465403
+P1 vs P3,CallReceivedType_id,0.10366816958412528
+P1 vs P3,legacy_s_prev_ll,0.10305840242654085
+P1 vs P3,InitialCaseTypeGroup_code,0.10090466076508164
+P1 vs P3,CensusTractID_id,0.09728259325493127
+P1 vs P3,code_family_code,0.09587773936800657
+P1 vs P3,legacy_kw_traffic,0.0875379943390726
+P1 vs P3,legacy_n_type_60m,0.08669417409691958
+P1 vs P3,asu_in_session,0.08515716099645942
+P1 vs P3,prev_incident_same_place,0.08406148530775681
+P1 vs P3,place_prev_p4,0.08136409072903916
+P1 vs P3,tree_wind,0.07910575577989219
+P1 vs P3,ems_local90,0.07719911448657511
+P1 vs P3,ReportBeat_id,0.07259530149167404
+P1 vs P3,ems_trend,0.06723740696907042
+P1 vs P3,CharacterArea_id,0.0669275936379563
+P1 vs P3,legacy_kw_weapon,0.06684486383164767
+P1 vs P3,place_type_history_n,0.06060394470114261
+P1 vs P3,place_n_7d,0.057589120435295627
+P1 vs P3,legacy_kw_property,0.05119143675256054
+P1 vs P3,Zone_id,0.050166245753644034
+P1 vs P3,land_km2,0.0485224233707413
+P1 vs P3,InitialCaseType_code,0.047530859359540045
+P1 vs P3,grid_n_24h,0.04683469914016313
+P1 vs P3,ems_local30,0.04672718478832393
+P1 vs P3,air_prev_temp,0.04571446334011853
+P1 vs P3,ReportDistrict_id,0.04530862206593156
+P1 vs P3,place_n_24h,0.044606649957131594
+P1 vs P3,ems_local365,0.0431618591537699
+P1 vs P3,place_type_n_7d,0.04240417917026207
+P1 vs P3,grid_type_n_7d,0.039463744218664935
+P1 vs P3,place_prev_channel_code,0.037632955762092024
+P1 vs P3,legacy_n_zone_60m,0.035679627617355436
+P1 vs P3,tree_density,0.034917015349492424
+P1 vs P3,repeat_n,0.033089075586758554
+P1 vs P3,group_prior_1h,0.03012509609106928
+P1 vs P3,PostalCode_id,0.026923116442048922
+P1 vs P3,legacy_kw_fire,0.024688551675353665
+P1 vs P3,ems_target,0.023645988374482837
+P1 vs P3,tree_heat,0.022865114384330806
+P1 vs P3,air_rain6,0.02062946918886155
+P1 vs P3,legacy_n_typezone_30m,0.019897839272744022
+P1 vs P3,type_fraction,0.019845394272124395
+P1 vs P3,grid_n_6h,0.019146341182931792
+P1 vs P3,air_wind,0.01863187237177044
+P1 vs P3,day_of_week,0.018490670045139268
+P1 vs P3,place_n_6h,0.017469130390963983
+P1 vs P3,legacy_kw_crisis,0.017239767956198193
+P1 vs P3,place_prev_same_type,0.015684438341850182
+P1 vs P3,legacy_kw_juvenile,0.015445587598577502
+P1 vs P3,legacy_n_grid_10m,0.014698184095323086
+P1 vs P3,air_gust,0.013458861911203712
+P1 vs P3,phone_repeat,0.012752818132867105
+P1 vs P3,grid_n_1h,0.011910735465789912
+P1 vs P3,same_channel,0.01069142458436545
+P1 vs P3,legacy_ct_suffixR,0.009708153578685597
+P1 vs P3,place_prev2_same_type,0.008059855714236619
+P1 vs P3,legacy_kw_violent,0.0075976456325861355
+P1 vs P3,place_n_1h,0.007532162344887183
+P1 vs P3,calendar_school,0.0071597070163988965
+P1 vs P3,legacy_kw_domestic,0.006040775655947072
+P1 vs P3,repeat_band,0.005645830504818149
+P1 vs P3,legacy_kw_report,0.004880132997186592
+P1 vs P3,channel_type_prior_1h,0.0047502046945737675
+P1 vs P3,land_park_share,0.004560211295029148
+P1 vs P3,place_type_n_24h,0.0043821451836265615
+P1 vs P3,place_type_n_1h,0.004310744981921743
+P1 vs P3,legacy_ct_is_alpha,0.0035302603500895193
+P1 vs P3,is_holiday,0.003152982305437035
+P1 vs P3,land_park_after_dark,0.0024204811488743867
+P1 vs P3,prev_incident_same_grid,0.002399279603196191
+P1 vs P3,legacy_weekend,0.0023904965673864353
+P1 vs P3,prev_incident_same_type,0.0023322699107666263
+P1 vs P3,asu_home_game_day,0.0022173963570821793
+P1 vs P3,grid_type_n_24h,0.0021792275033476467
+P1 vs P3,air_rain,0.0020688679433078505
+P1 vs P3,grid_type_n_6h,0.0014277137887575007
+P1 vs P3,calendar_holiday,0.0014274894492700694
+P1 vs P3,legacy_kw_progress,0.0013045754253653286
+P1 vs P3,place_type_n_6h,0.0006939649474588804
+P1 vs P3,legacy_n_ll_1h,0.0006141265261874196
+P1 vs P3,calendar_game,0.0005424616201707977
+P1 vs P3,tree_rain,0.0004412918806337984
+P1 vs P3,legacy_n_ll_10m,0.00040729313604970224
+P1 vs P3,grid_type_n_1h,0.00039789882509921876
+P1 vs P3,legacy_kw_injury,0.0003855047108345388
+P1 vs P3,ctx_wet,0.00029767923388135387
+P1 vs P3,legacy_n_typegrid_30m,0.00010359639964008237
+P1 vs P3,air_visibility,3.078409156387352e-05
+P1 vs P3,legacy_has_ll,0.0
+P1 vs P3,air_dust,0.0
+P1 vs P3,air_storm,0.0
+P1 vs P3,air_rain_code,0.0
+P1 vs P3,ctx_visibility,0.0
+P1 vs P3,ctx_fire_wind,0.0
+P1 vs P3,geo_missing,0.0
+P1 vs P3,geo_outside,0.0
+P1 vs P4,Type,43.89807500434108
+P1 vs P4,Type + line,12.58095271536149
+P1 vs P4,Type + place,6.210935244569555
+P1 vs P4,Type + zone,5.171140796155669
+P1 vs P4,Type + line + time,4.8780619378667325
+P1 vs P4,City activity in past 6 hours,2.7726465314626694
+P1 vs P4,Reporting channel itself,1.7265294529497621
+P1 vs P4,Same type in past day,1.1804758990183473
+P1 vs P4,Type + line + repeat pattern,1.1345852239755914
+P1 vs P4,Timestamp out of order,0.9346885466948152
+P1 vs P4,Day of year,0.9238846874795854
+P1 vs P4,channel_n,0.7158999005332589
+P1 vs P4,channel_type_prior_7d,0.695969570428133
+P1 vs P4,City activity in past hour,0.6954470628406852
+P1 vs P4,place_total_calls_before,0.6187781277112663
+P1 vs P4,CallReceivedType_id,0.6121437102556229
+P1 vs P4,since_previous_incident_min,0.5370923192240298
+P1 vs P4,Time of day,0.531710010021925
+P1 vs P4,CallReceivedGroup_id,0.5261811353266239
+P1 vs P4,place_gap_since_emergency_min,0.4621114874025807
+P1 vs P4,place_prev_p4,0.42447760328650475
+P1 vs P4,grid_type_gap_min,0.3922633142210543
+P1 vs P4,grid_type_prev_entry_delay_min,0.37954389536753297
+P1 vs P4,group_prior_7d,0.3617036249488592
+P1 vs P4,place_gap_since_phone_min,0.31918895267881453
+P1 vs P4,prev_incident_p1,0.3101022879127413
+P1 vs P4,place_gap_since_911_min,0.29537859279662365
+P1 vs P4,place_gap2_min,0.2952643297612667
+P1 vs P4,legacy_n_city_60m,0.2933479508210439
+P1 vs P4,place_type_prev_channel_code,0.28418990783393383
+P1 vs P4,grid_n_7d,0.27376448863651603
+P1 vs P4,grid_type_prev_channel_code,0.27366083138622344
+P1 vs P4,code_number,0.2727341246791184
+P1 vs P4,legacy_s_prev_grid,0.27125829248689115
+P1 vs P4,place_gap_since_officer_min,0.2644709977321327
+P1 vs P4,Longitude,0.2542020824039355
+P1 vs P4,InitialCaseTypeTrans_code,0.2523014147300273
+P1 vs P4,OccurrenceMonth,0.24703622653032653
+P1 vs P4,legacy_s_prev_city,0.23150236054789275
+P1 vs P4,incident_number_gap,0.2312201684108004
+P1 vs P4,place_prev_entry_delay_min,0.2246208603028208
+P1 vs P4,channel_count,0.19808506011031568
+P1 vs P4,hour,0.19485699746292084
+P1 vs P4,place_gap_min,0.19091502542141825
+P1 vs P4,zone_n,0.1899638178292662
+P1 vs P4,place_prev_p2,0.18583849491551518
+P1 vs P4,legacy_n_ll_365d,0.17821398901287466
+P1 vs P4,shift_n,0.17749480390921235
+P1 vs P4,place_type_prev_entry_delay_min,0.17722380347549913
+P1 vs P4,channel_gap,0.16534854681231081
+P1 vs P4,place_prev_p5,0.16529472777619958
+P1 vs P4,legacy_s_prev_typegrid,0.1643280294956639
+P1 vs P4,legacy_n_city_15m,0.15305829350836575
+P1 vs P4,prev_incident_channel_code,0.1509611333021894
+P1 vs P4,Time since similar call here,0.1502780593000352
+P1 vs P4,place_prev_p1,0.14935598184820265
+P1 vs P4,InitialCaseTypeGroup_code,0.14326776660163887
+P1 vs P4,legacy_n_grid_7d,0.14238030288834125
+P1 vs P4,minute_of_week,0.1399171369848773
+P1 vs P4,place_prev_p6,0.13974157522898167
+P1 vs P4,place_prev_type_code,0.1384325276012532
+P1 vs P4,legacy_n_zone_60m,0.13111433177255094
+P1 vs P4,Latitude,0.12670337944291532
+P1 vs P4,code_family_code,0.12337600259343161
+P1 vs P4,repeat_n,0.12204579240642488
+P1 vs P4,place_prev_p3,0.11651815462391824
+P1 vs P4,legacy_s_prev_ll,0.11527241230942309
+P1 vs P4,legacy_kw_traffic,0.11314370663603766
+P1 vs P4,place_prev_p9,0.11135985172586516
+P1 vs P4,legacy_n_lltype_365d,0.10997735126875341
+P1 vs P4,ems_city30,0.10939847491681574
+P1 vs P4,ems_trend,0.10848903609439729
+P1 vs P4,legacy_n_ll_30d,0.10774305619997904
+P1 vs P4,place_type_history_n,0.10451495519373565
+P1 vs P4,air_prev_temp,0.09330509416759014
+P1 vs P4,legacy_kw_alarm,0.09250669894390738
+P1 vs P4,Grid_id,0.08749555959366262
+P1 vs P4,legacy_kw_weapon,0.08362123597180471
+P1 vs P4,place_type_n_7d,0.0782821208704263
+P1 vs P4,ReportBeat_id,0.07720937137492001
+P1 vs P4,land_km2,0.07698203483596443
+P1 vs P4,CensusTractID_id,0.07688097655773163
+P1 vs P4,code_suffix_code,0.07599101823871024
+P1 vs P4,ems_local30,0.0725946221500635
+P1 vs P4,legacy_kw_property,0.07193286942492705
+P1 vs P4,ems_local365,0.06939048599451779
+P1 vs P4,tree_density,0.0655442599672824
+P1 vs P4,Zone_id,0.06532059877645224
+P1 vs P4,legacy_n_type_60m,0.0644139973737765
+P1 vs P4,ems_local90,0.06229953025467693
+P1 vs P4,CharacterArea_id,0.05917099109501578
+P1 vs P4,prev_incident_same_place,0.054158703424036496
+P1 vs P4,ems_target,0.050883986637927585
+P1 vs P4,grid_type_n_7d,0.04595891562348697
+P1 vs P4,grid_n_24h,0.04510282518458552
+P1 vs P4,place_prev_channel_code,0.04435214019031264
+P1 vs P4,place_n_7d,0.043338362680515274
+P1 vs P4,asu_in_session,0.041439171778620214
+P1 vs P4,tree_wind,0.039467602386139326
+P1 vs P4,place_n_24h,0.036834289188846014
+P1 vs P4,InitialCaseType_code,0.03606131998822093
+P1 vs P4,legacy_kw_report,0.03598662110744044
+P1 vs P4,grid_n_6h,0.03318104961363133
+P1 vs P4,legacy_n_typezone_30m,0.03268751758150756
+P1 vs P4,group_prior_1h,0.032683182042092085
+P1 vs P4,air_gust,0.031129118870012462
+P1 vs P4,air_wind,0.03028160473331809
+P1 vs P4,legacy_kw_fire,0.023365652034044615
+P1 vs P4,place_n_6h,0.02284195593892946
+P1 vs P4,same_channel,0.02213634215877391
+P1 vs P4,day_of_week,0.019434216163062956
+P1 vs P4,type_fraction,0.01919033846934326
+P1 vs P4,place_prev_same_type,0.018815674417055558
+P1 vs P4,grid_n_1h,0.018260229859151877
+P1 vs P4,PostalCode_id,0.01770834821218159
+P1 vs P4,phone_repeat,0.012534767389297484
+P1 vs P4,legacy_kw_crisis,0.01222111323295394
+P1 vs P4,place_n_1h,0.011637237308377735
+P1 vs P4,legacy_n_grid_10m,0.011108143895398824
+P1 vs P4,prev_incident_same_grid,0.010334697959478943
+P1 vs P4,ReportDistrict_id,0.010189293607254511
+P1 vs P4,calendar_school,0.009762007961398922
+P1 vs P4,land_park_share,0.009717065840959547
+P1 vs P4,place_prev2_same_type,0.008453250822640255
+P1 vs P4,asu_home_game_day,0.007901924495854471
+P1 vs P4,legacy_kw_juvenile,0.007874770410126075
+P1 vs P4,legacy_ct_suffixR,0.007644864308531396
+P1 vs P4,air_rain6,0.007335036818403751
+P1 vs P4,repeat_band,0.006683469307063205
+P1 vs P4,is_holiday,0.006538006891787517
+P1 vs P4,place_type_n_24h,0.0035630891798064113
+P1 vs P4,grid_type_n_24h,0.002875582189290071
+P1 vs P4,grid_type_n_1h,0.0027074613753939043
+P1 vs P4,channel_type_prior_1h,0.002393301467236597
+P1 vs P4,legacy_kw_violent,0.002309246765435091
+P1 vs P4,legacy_kw_domestic,0.0021596062049411553
+P1 vs P4,legacy_ct_is_alpha,0.002122099862390314
+P1 vs P4,air_visibility,0.002106579609971959
+P1 vs P4,tree_rain,0.002027607704803813
+P1 vs P4,grid_type_n_6h,0.0019468874465928818
+P1 vs P4,calendar_holiday,0.0019120602622137992
+P1 vs P4,legacy_weekend,0.0018795893338392486
+P1 vs P4,place_type_n_1h,0.0018744335930023224
+P1 vs P4,air_rain,0.0016541500808671117
+P1 vs P4,prev_incident_same_type,0.0014876626980822036
+P1 vs P4,legacy_kw_progress,0.0011192956399099785
+P1 vs P4,tree_heat,0.0006942242252989671
+P1 vs P4,legacy_n_ll_1h,0.0006918600183780654
+P1 vs P4,place_type_n_6h,0.0005386581970014959
+P1 vs P4,land_park_after_dark,0.0005136236832186113
+P1 vs P4,legacy_n_ll_10m,0.0003831636504401103
+P1 vs P4,calendar_game,0.0003684923722175881
+P1 vs P4,legacy_kw_injury,0.00027282964219921263
+P1 vs P4,legacy_n_typegrid_30m,6.999672723395632e-05
+P1 vs P4,legacy_has_ll,0.0
+P1 vs P4,air_dust,0.0
+P1 vs P4,air_storm,0.0
+P1 vs P4,air_rain_code,0.0
+P1 vs P4,ctx_visibility,0.0
+P1 vs P4,ctx_wet,0.0
+P1 vs P4,ctx_fire_wind,0.0
+P1 vs P4,geo_missing,0.0
+P1 vs P4,geo_outside,0.0
+P1 vs P5,Type,41.27845568978228
+P1 vs P5,Type + line,11.507454617414623
+P1 vs P5,Type + line + time,8.126716758590192
+P1 vs P5,Type + place,6.563403154723346
+P1 vs P5,Type + zone,5.215652584680356
+P1 vs P5,City activity in past 6 hours,1.9722273163497448
+P1 vs P5,Reporting channel itself,1.5731441718526182
+P1 vs P5,Type + line + repeat pattern,1.4420051331399009
+P1 vs P5,place_total_calls_before,1.312456370331347
+P1 vs P5,place_prev_p5,0.9499807870015502
+P1 vs P5,Same type in past day,0.9270310683641582
+P1 vs P5,Timestamp out of order,0.7849660250358284
+P1 vs P5,Day of year,0.7799454042688012
+P1 vs P5,place_prev_p6,0.726211161352694
+P1 vs P5,place_gap_since_emergency_min,0.5916953268460929
+P1 vs P5,City activity in past hour,0.5684354335535318
+P1 vs P5,legacy_s_prev_ll,0.5390673414804041
+P1 vs P5,channel_n,0.5317608979530632
+P1 vs P5,group_prior_7d,0.487167214974761
+P1 vs P5,place_gap_min,0.4702417333610356
+P1 vs P5,Time of day,0.4307477930560708
+P1 vs P5,Longitude,0.4255986986681819
+P1 vs P5,place_prev_p4,0.407355931121856
+P1 vs P5,since_previous_incident_min,0.40504658408463
+P1 vs P5,grid_type_gap_min,0.37395547050982714
+P1 vs P5,code_suffix_code,0.3716057463316247
+P1 vs P5,grid_type_prev_entry_delay_min,0.3705541475210339
+P1 vs P5,legacy_s_prev_grid,0.35243603168055415
+P1 vs P5,code_number,0.3443115757545456
+P1 vs P5,place_gap_since_phone_min,0.31915529561229045
+P1 vs P5,place_prev_p2,0.30598090123385185
+P1 vs P5,prev_incident_p1,0.30382973584346473
+P1 vs P5,legacy_n_ll_365d,0.2968258298933506
+P1 vs P5,place_type_prev_entry_delay_min,0.27639615605585277
+P1 vs P5,channel_type_prior_7d,0.25068227760493755
+P1 vs P5,legacy_s_prev_city,0.24467238294892013
+P1 vs P5,place_prev_p3,0.2404673385899514
+P1 vs P5,place_gap_since_911_min,0.22867772658355534
+P1 vs P5,shift_n,0.22126614861190316
+P1 vs P5,prev_incident_channel_code,0.21282795281149447
+P1 vs P5,legacy_n_city_60m,0.21268340735696256
+P1 vs P5,place_prev_p1,0.21250382787548003
+P1 vs P5,InitialCaseTypeTrans_code,0.21125093998853114
+P1 vs P5,OccurrenceMonth,0.20943472173530608
+P1 vs P5,place_prev_entry_delay_min,0.20914514735341072
+P1 vs P5,CallReceivedGroup_id,0.2079604734899476
+P1 vs P5,place_gap_since_officer_min,0.1900155283510685
+P1 vs P5,place_prev_p9,0.1882039166521281
+P1 vs P5,Time since similar call here,0.18787585280369967
+P1 vs P5,incident_number_gap,0.18670693633612245
+P1 vs P5,channel_count,0.18422859464772046
+P1 vs P5,grid_n_7d,0.18109248555265367
+P1 vs P5,place_type_prev_channel_code,0.17670389264822006
+P1 vs P5,place_type_history_n,0.17537396913394332
+P1 vs P5,code_family_code,0.17352063304861073
+P1 vs P5,zone_n,0.16946855804417282
+P1 vs P5,place_prev_type_code,0.1627322643762454
+P1 vs P5,place_gap2_min,0.16074373642913997
+P1 vs P5,hour,0.15345600096043197
+P1 vs P5,legacy_n_ll_30d,0.14809953019721434
+P1 vs P5,channel_gap,0.14726312761195004
+P1 vs P5,Latitude,0.14715318009257317
+P1 vs P5,legacy_s_prev_typegrid,0.1463426435366273
+P1 vs P5,legacy_n_city_15m,0.14240541215986013
+P1 vs P5,minute_of_week,0.14140004303772002
+P1 vs P5,legacy_n_grid_7d,0.13979009015019983
+P1 vs P5,legacy_kw_property,0.13141069169796538
+P1 vs P5,Grid_id,0.1303236448438838
+P1 vs P5,place_prev_channel_code,0.123611991526559
+P1 vs P5,InitialCaseTypeGroup_code,0.10396705588209441
+P1 vs P5,CharacterArea_id,0.10396268707700072
+P1 vs P5,ems_city30,0.0971544061321765
+P1 vs P5,legacy_n_lltype_365d,0.08757081226212902
+P1 vs P5,prev_incident_same_place,0.08479436574270947
+P1 vs P5,PostalCode_id,0.08102809352567418
+P1 vs P5,Zone_id,0.0780237510916777
+P1 vs P5,CensusTractID_id,0.0750565902562812
+P1 vs P5,legacy_kw_alarm,0.074708108586492
+P1 vs P5,legacy_kw_weapon,0.07100782533962047
+P1 vs P5,air_gust,0.0625702477991581
+P1 vs P5,ems_trend,0.06164301792159676
+P1 vs P5,InitialCaseType_code,0.06141454185126349
+P1 vs P5,tree_wind,0.06126982998102903
+P1 vs P5,repeat_n,0.057975852163508534
+P1 vs P5,grid_type_prev_channel_code,0.05691041497630067
+P1 vs P5,ReportBeat_id,0.05436367844231427
+P1 vs P5,asu_in_session,0.05346709059085696
+P1 vs P5,ems_local30,0.05229557154234498
+P1 vs P5,grid_n_24h,0.05140656593721359
+P1 vs P5,ems_local365,0.05051491747144609
+P1 vs P5,place_n_7d,0.047315327858086675
+P1 vs P5,place_n_24h,0.046779620432062075
+P1 vs P5,legacy_kw_traffic,0.04421086957154329
+P1 vs P5,land_km2,0.04139900358859449
+P1 vs P5,legacy_n_zone_60m,0.039713023928925395
+P1 vs P5,legacy_n_type_60m,0.039298869291087606
+P1 vs P5,air_prev_temp,0.03600925288628787
+P1 vs P5,tree_density,0.033674404839985066
+P1 vs P5,ems_local90,0.031206388142891225
+P1 vs P5,group_prior_1h,0.02937845850829035
+P1 vs P5,place_type_n_7d,0.02494454818952363
+P1 vs P5,legacy_kw_fire,0.024772389653662685
+P1 vs P5,legacy_n_typezone_30m,0.024269911082228646
+P1 vs P5,CallReceivedType_id,0.024027108709560704
+P1 vs P5,is_holiday,0.02284371477435343
+P1 vs P5,ems_target,0.021994427486788478
+P1 vs P5,legacy_n_grid_10m,0.020958202017936856
+P1 vs P5,day_of_week,0.019524785682733636
+P1 vs P5,land_park_share,0.017346777487546202
+P1 vs P5,grid_n_1h,0.017180169161292724
+P1 vs P5,grid_n_6h,0.0160958647611551
+P1 vs P5,type_fraction,0.015768579876748845
+P1 vs P5,place_n_6h,0.01450306943297619
+P1 vs P5,legacy_kw_violent,0.013296811677719232
+P1 vs P5,ReportDistrict_id,0.012740190912154503
+P1 vs P5,legacy_kw_crisis,0.01254041649372084
+P1 vs P5,grid_type_n_7d,0.012425315177097216
+P1 vs P5,air_wind,0.012309891579207033
+P1 vs P5,place_prev2_same_type,0.010898557215114124
+P1 vs P5,air_rain6,0.010049903998151422
+P1 vs P5,place_prev_same_type,0.009131385897489963
+P1 vs P5,place_n_1h,0.007821783332133236
+P1 vs P5,calendar_school,0.007818126637175737
+P1 vs P5,legacy_kw_report,0.007469027035767794
+P1 vs P5,same_channel,0.007189085816207807
+P1 vs P5,phone_repeat,0.0070280117506626985
+P1 vs P5,repeat_band,0.006917151393281528
+P1 vs P5,prev_incident_same_type,0.0058386693883676335
+P1 vs P5,prev_incident_same_grid,0.005637248352286405
+P1 vs P5,legacy_ct_suffixR,0.004243911698722513
+P1 vs P5,legacy_kw_juvenile,0.0036453442153288047
+P1 vs P5,legacy_kw_domestic,0.0034236022606819456
+P1 vs P5,legacy_ct_is_alpha,0.0031435635328307394
+P1 vs P5,place_type_n_24h,0.002940151385701028
+P1 vs P5,tree_rain,0.00222578045213595
+P1 vs P5,place_type_n_1h,0.0020875959771728954
+P1 vs P5,grid_type_n_24h,0.0016157991763634525
+P1 vs P5,legacy_weekend,0.0015987599545042028
+P1 vs P5,calendar_holiday,0.0015542637120233847
+P1 vs P5,tree_heat,0.0012753433693433178
+P1 vs P5,grid_type_n_6h,0.0012482977590480002
+P1 vs P5,legacy_kw_progress,0.0011238629426770785
+P1 vs P5,channel_type_prior_1h,0.0009978244925150648
+P1 vs P5,legacy_n_ll_10m,0.0008366524008067698
+P1 vs P5,asu_home_game_day,0.0007445980772899928
+P1 vs P5,land_park_after_dark,0.0006767536706320242
+P1 vs P5,legacy_n_ll_1h,0.00040148959806174384
+P1 vs P5,grid_type_n_1h,0.0004000117205578135
+P1 vs P5,place_type_n_6h,0.0003540198608789069
+P1 vs P5,calendar_game,0.00029663600707863225
+P1 vs P5,legacy_kw_injury,0.00021967953443891017
+P1 vs P5,air_visibility,0.00014405577394427382
+P1 vs P5,legacy_n_typegrid_30m,5.394851916662446e-05
+P1 vs P5,ctx_fire_wind,5.906859001925113e-06
+P1 vs P5,legacy_has_ll,0.0
+P1 vs P5,air_rain,0.0
+P1 vs P5,air_dust,0.0
+P1 vs P5,air_storm,0.0
+P1 vs P5,air_rain_code,0.0
+P1 vs P5,ctx_visibility,0.0
+P1 vs P5,ctx_wet,0.0
+P1 vs P5,geo_missing,0.0
+P1 vs P5,geo_outside,0.0
+P1 vs P6,Type,23.785598392772954
+P1 vs P6,Type + line,10.775726799387485
+P1 vs P6,Reporting channel itself,7.713665898889303
+P1 vs P6,Type + place,7.517164782737382
+P1 vs P6,Type + line + repeat pattern,4.733277467195876
+P1 vs P6,Type + line + time,3.767739574657753
+P1 vs P6,Type + zone,2.613212919095531
+P1 vs P6,City activity in past 6 hours,2.2589426897466183
+P1 vs P6,Time since similar call here,2.1437543546780944
+P1 vs P6,Timestamp out of order,2.0308334790170193
+P1 vs P6,repeat_n,1.7664108909666538
+P1 vs P6,CallReceivedType_id,1.487660575658083
+P1 vs P6,Same type in past day,1.4827761286869645
+P1 vs P6,Day of year,1.3834816506132483
+P1 vs P6,grid_type_gap_min,1.1240156516432762
+P1 vs P6,legacy_s_prev_city,1.1140028908848763
+P1 vs P6,place_gap_min,1.0101323574781418
+P1 vs P6,legacy_s_prev_typegrid,0.9360313313081859
+P1 vs P6,shift_n,0.7403730666264892
+P1 vs P6,legacy_s_prev_ll,0.7310602464713156
+P1 vs P6,place_total_calls_before,0.7264129729010165
+P1 vs P6,Time of day,0.6940410342067479
+P1 vs P6,place_gap_since_emergency_min,0.6378683932125568
+P1 vs P6,City activity in past hour,0.6234413580968976
+P1 vs P6,since_previous_incident_min,0.5353522794321179
+P1 vs P6,place_gap_since_phone_min,0.534112831344828
+P1 vs P6,legacy_n_ll_30d,0.5107907867059112
+P1 vs P6,group_prior_7d,0.4761185981333256
+P1 vs P6,CallReceivedGroup_id,0.475981532363221
+P1 vs P6,Latitude,0.47229743050411344
+P1 vs P6,channel_n,0.4439253658056259
+P1 vs P6,place_type_prev_entry_delay_min,0.44334285100921983
+P1 vs P6,place_gap_since_officer_min,0.4286326663568616
+P1 vs P6,place_prev_p6,0.38591743633151054
+P1 vs P6,channel_type_prior_7d,0.38495523668825626
+P1 vs P6,place_prev_entry_delay_min,0.3796788202598691
+P1 vs P6,place_type_history_n,0.3759902704041451
+P1 vs P6,legacy_s_prev_grid,0.37230832362547517
+P1 vs P6,prev_incident_channel_code,0.37097617448307574
+P1 vs P6,grid_type_prev_entry_delay_min,0.34820971195586026
+P1 vs P6,phone_repeat,0.3452330869622528
+P1 vs P6,prev_incident_p1,0.3375900045502931
+P1 vs P6,place_type_n_7d,0.32534605637192726
+P1 vs P6,place_prev_p1,0.32001210399903357
+P1 vs P6,Longitude,0.3164990963414311
+P1 vs P6,place_prev_channel_code,0.31491124141030014
+P1 vs P6,grid_type_prev_channel_code,0.3147428765660152
+P1 vs P6,zone_n,0.2983433254994452
+P1 vs P6,legacy_n_ll_365d,0.2741478271782398
+P1 vs P6,place_type_prev_channel_code,0.2732064591255039
+P1 vs P6,minute_of_week,0.26924363686703146
+P1 vs P6,code_number,0.2653451696969569
+P1 vs P6,place_prev_p5,0.26423008437268436
+P1 vs P6,place_gap2_min,0.26261068717576563
+P1 vs P6,place_prev_p9,0.2582572546089068
+P1 vs P6,OccurrenceMonth,0.2576961769373156
+P1 vs P6,place_gap_since_911_min,0.2519670887850225
+P1 vs P6,ems_city30,0.24870810844004151
+P1 vs P6,legacy_n_city_60m,0.2306422931724228
+P1 vs P6,Grid_id,0.22725642344448715
+P1 vs P6,hour,0.22128473024349657
+P1 vs P6,legacy_n_lltype_365d,0.22096846578642723
+P1 vs P6,grid_n_7d,0.21861743659246713
+P1 vs P6,place_prev_p3,0.2140482417307794
+P1 vs P6,InitialCaseTypeTrans_code,0.19169847771991044
+P1 vs P6,legacy_n_city_15m,0.18125870637595654
+P1 vs P6,legacy_kw_alarm,0.16820284083951262
+P1 vs P6,InitialCaseTypeGroup_code,0.16323002200806513
+P1 vs P6,legacy_n_typezone_30m,0.15637984470231459
+P1 vs P6,code_family_code,0.1557901855558157
+P1 vs P6,incident_number_gap,0.15273484168574214
+P1 vs P6,place_prev_same_type,0.14920209257979877
+P1 vs P6,legacy_n_grid_7d,0.14786580461077392
+P1 vs P6,code_suffix_code,0.13669444568222386
+P1 vs P6,place_prev_type_code,0.13664592115674168
+P1 vs P6,place_prev_p4,0.13153133052401245
+P1 vs P6,legacy_kw_property,0.13140670483699068
+P1 vs P6,InitialCaseType_code,0.1264841875527054
+P1 vs P6,CensusTractID_id,0.1214148853905499
+P1 vs P6,place_prev2_same_type,0.11795267404522747
+P1 vs P6,channel_gap,0.11367543134838343
+P1 vs P6,place_prev_p2,0.1066675292677246
+P1 vs P6,channel_count,0.09317772038048133
+P1 vs P6,asu_in_session,0.09253522322978824
+P1 vs P6,air_gust,0.08590351324528456
+P1 vs P6,air_prev_temp,0.08584749000146985
+P1 vs P6,land_km2,0.08376300218515097
+P1 vs P6,ReportBeat_id,0.07925834687193854
+P1 vs P6,CharacterArea_id,0.0717320988769643
+P1 vs P6,ems_trend,0.06878162315115331
+P1 vs P6,legacy_n_type_60m,0.06877028342569247
+P1 vs P6,prev_incident_same_place,0.06815826483943964
+P1 vs P6,Zone_id,0.06563360471045598
+P1 vs P6,legacy_n_zone_60m,0.0646645927336067
+P1 vs P6,legacy_kw_traffic,0.0643624119402375
+P1 vs P6,ems_local30,0.06033970951102673
+P1 vs P6,place_n_24h,0.05852509901160374
+P1 vs P6,grid_type_n_7d,0.057110510591883205
+P1 vs P6,repeat_band,0.05420192360179498
+P1 vs P6,ems_local365,0.05407886230386793
+P1 vs P6,place_n_7d,0.05310455325525254
+P1 vs P6,legacy_kw_weapon,0.05272773872275138
+P1 vs P6,grid_n_24h,0.051315280987182625
+P1 vs P6,ems_local90,0.050142722087912255
+P1 vs P6,place_type_n_24h,0.04663745203288272
+P1 vs P6,legacy_kw_juvenile,0.04465803371112997
+P1 vs P6,tree_density,0.037746322806924575
+P1 vs P6,ReportDistrict_id,0.037600256415316835
+P1 vs P6,air_wind,0.033809401793405414
+P1 vs P6,place_n_6h,0.03206956289795926
+P1 vs P6,legacy_ct_suffixR,0.028309594519669187
+P1 vs P6,grid_n_6h,0.027821891388157383
+P1 vs P6,PostalCode_id,0.026656211470253766
+P1 vs P6,calendar_school,0.02380288223503157
+P1 vs P6,group_prior_1h,0.023608374875038862
+P1 vs P6,prev_incident_same_type,0.02314384937199065
+P1 vs P6,legacy_kw_fire,0.022989270222751657
+P1 vs P6,place_type_n_6h,0.020939826477842868
+P1 vs P6,day_of_week,0.019882667507772567
+P1 vs P6,same_channel,0.019106532388832417
+P1 vs P6,tree_wind,0.0176429848652333
+P1 vs P6,ems_target,0.01719697733642533
+P1 vs P6,type_fraction,0.016519480443093926
+P1 vs P6,legacy_kw_violent,0.0164972364436835
+P1 vs P6,legacy_kw_crisis,0.013117118571244646
+P1 vs P6,air_rain6,0.012973808334209025
+P1 vs P6,grid_n_1h,0.011205967399291694
+P1 vs P6,legacy_ct_is_alpha,0.010856035696633626
+P1 vs P6,legacy_n_grid_10m,0.010826083984284196
+P1 vs P6,grid_type_n_24h,0.0096297002673964
+P1 vs P6,is_holiday,0.00812823603337165
+P1 vs P6,grid_type_n_6h,0.008004682929822591
+P1 vs P6,place_n_1h,0.007775823507927271
+P1 vs P6,land_park_share,0.004946035769535228
+P1 vs P6,legacy_kw_report,0.004931823853439709
+P1 vs P6,place_type_n_1h,0.0041282272741227635
+P1 vs P6,land_park_after_dark,0.0026593415605020705
+P1 vs P6,legacy_weekend,0.0025550824648234993
+P1 vs P6,asu_home_game_day,0.001912339423142839
+P1 vs P6,prev_incident_same_grid,0.0016850071592671154
+P1 vs P6,legacy_kw_progress,0.0013844151771991164
+P1 vs P6,legacy_kw_domestic,0.0011920781614662699
+P1 vs P6,grid_type_n_1h,0.0011552772011782506
+P1 vs P6,calendar_game,0.0010057902472908609
+P1 vs P6,channel_type_prior_1h,0.0008425120067840908
+P1 vs P6,legacy_n_ll_10m,0.000636687726000673
+P1 vs P6,tree_heat,0.0005455496157082961
+P1 vs P6,legacy_n_typegrid_30m,0.00048704961182011164
+P1 vs P6,legacy_n_ll_1h,0.00034443618346813304
+P1 vs P6,calendar_holiday,0.00028362496595946135
+P1 vs P6,legacy_kw_injury,5.307308185820147e-05
+P1 vs P6,legacy_has_ll,0.0
+P1 vs P6,tree_rain,0.0
+P1 vs P6,air_visibility,0.0
+P1 vs P6,air_rain,0.0
+P1 vs P6,air_dust,0.0
+P1 vs P6,air_storm,0.0
+P1 vs P6,air_rain_code,0.0
+P1 vs P6,ctx_visibility,0.0
+P1 vs P6,ctx_wet,0.0
+P1 vs P6,ctx_fire_wind,0.0
+P1 vs P6,geo_missing,0.0
+P1 vs P6,geo_outside,0.0
+P1 vs P9,Type,43.52039025555132
+P1 vs P9,Type + place,8.195043465238996
+P1 vs P9,Type + line,7.802974694874138
+P1 vs P9,Type + line + time,6.7356567467795685
+P1 vs P9,Type + zone,3.0506763801677153
+P1 vs P9,channel_n,2.542489890009165
+P1 vs P9,City activity in past 6 hours,2.049669631756842
+P1 vs P9,place_total_calls_before,1.1956447195261717
+P1 vs P9,group_prior_7d,1.1033731028437614
+P1 vs P9,Reporting channel itself,0.9564530267380177
+P1 vs P9,Day of year,0.9495267574675381
+P1 vs P9,code_number,0.9443433880805968
+P1 vs P9,place_prev_p6,0.8052790891379118
+P1 vs P9,Type + line + repeat pattern,0.6938608281197958
+P1 vs P9,place_gap_since_emergency_min,0.6259904415346682
+P1 vs P9,place_prev_p9,0.5966470227576792
+P1 vs P9,legacy_n_lltype_365d,0.5905806724913417
+P1 vs P9,grid_type_n_7d,0.5755094859050586
+P1 vs P9,Same type in past day,0.5461771598784252
+P1 vs P9,City activity in past hour,0.5314671462401748
+P1 vs P9,Timestamp out of order,0.4921361026354134
+P1 vs P9,channel_count,0.48907202808186406
+P1 vs P9,channel_type_prior_7d,0.43510825373232365
+P1 vs P9,Time of day,0.43319645593874156
+P1 vs P9,legacy_s_prev_city,0.42170726181939244
+P1 vs P9,legacy_n_ll_365d,0.40364122833125293
+P1 vs P9,Latitude,0.3629760534968227
+P1 vs P9,legacy_s_prev_grid,0.3486870820634067
+P1 vs P9,place_gap_since_phone_min,0.3424652891699224
+P1 vs P9,OccurrenceMonth,0.3401674985070713
+P1 vs P9,minute_of_week,0.3345533828251064
+P1 vs P9,prev_incident_p1,0.3318459226284176
+P1 vs P9,Longitude,0.3204562065657228
+P1 vs P9,grid_type_prev_entry_delay_min,0.3160422444343567
+P1 vs P9,since_previous_incident_min,0.29992290399968624
+P1 vs P9,place_gap2_min,0.29635216435417533
+P1 vs P9,place_prev_type_code,0.2946641376474872
+P1 vs P9,code_family_code,0.29177979659289116
+P1 vs P9,place_prev_p1,0.2719179168343544
+P1 vs P9,place_type_prev_entry_delay_min,0.2694825436919927
+P1 vs P9,shift_n,0.2668363209813833
+P1 vs P9,zone_n,0.2563067500013858
+P1 vs P9,place_prev_p4,0.2452755414415151
+P1 vs P9,grid_type_gap_min,0.24185439408756793
+P1 vs P9,CallReceivedGroup_id,0.2340610784012824
+P1 vs P9,place_prev_p2,0.22951081744395194
+P1 vs P9,grid_n_7d,0.21882959292270243
+P1 vs P9,place_type_history_n,0.21593520086025816
+P1 vs P9,legacy_n_city_60m,0.21367970277788118
+P1 vs P9,incident_number_gap,0.21305212785955518
+P1 vs P9,InitialCaseTypeGroup_code,0.21114454034250227
+P1 vs P9,place_type_n_7d,0.2081608850858174
+P1 vs P9,place_gap_since_911_min,0.20434585143812
+P1 vs P9,InitialCaseType_code,0.20284270844422278
+P1 vs P9,place_gap_min,0.19674863014370203
+P1 vs P9,code_suffix_code,0.1938986975001171
+P1 vs P9,place_gap_since_officer_min,0.19143334752880034
+P1 vs P9,legacy_n_ll_30d,0.18273493624292314
+P1 vs P9,ems_local365,0.16664180485531685
+P1 vs P9,place_prev_p5,0.16477578377816826
+P1 vs P9,CensusTractID_id,0.16211110132280737
+P1 vs P9,place_prev_entry_delay_min,0.16110084624961019
+P1 vs P9,hour,0.15276761876884848
+P1 vs P9,place_prev_p3,0.14535065030213445
+P1 vs P9,place_type_prev_channel_code,0.14090950484387577
+P1 vs P9,InitialCaseTypeTrans_code,0.13913594058249146
+P1 vs P9,CharacterArea_id,0.1374654276878573
+P1 vs P9,Grid_id,0.1370700392872095
+P1 vs P9,legacy_s_prev_typegrid,0.13096686685457826
+P1 vs P9,Time since similar call here,0.12960554845631123
+P1 vs P9,legacy_n_grid_7d,0.12724533467553556
+P1 vs P9,ems_city30,0.12713484792038796
+P1 vs P9,PostalCode_id,0.12317004433134568
+P1 vs P9,ReportBeat_id,0.12004706752486526
+P1 vs P9,prev_incident_channel_code,0.11830337799619883
+P1 vs P9,legacy_s_prev_ll,0.11584462417522443
+P1 vs P9,ReportDistrict_id,0.11442635450839587
+P1 vs P9,legacy_n_city_15m,0.11188032827340066
+P1 vs P9,grid_n_24h,0.11094063706696032
+P1 vs P9,place_n_24h,0.10985021345550194
+P1 vs P9,ems_local90,0.10709549277089535
+P1 vs P9,legacy_kw_alarm,0.09741884481627493
+P1 vs P9,place_n_7d,0.096538340090774
+P1 vs P9,legacy_kw_property,0.0928898496495094
+P1 vs P9,ems_local30,0.09002262051217257
+P1 vs P9,land_km2,0.08536644768901168
+P1 vs P9,legacy_kw_traffic,0.06787652416096533
+P1 vs P9,ems_trend,0.06740349484607576
+P1 vs P9,Zone_id,0.06613598257536069
+P1 vs P9,grid_type_n_24h,0.06551949177992354
+P1 vs P9,place_prev_channel_code,0.06522806751308963
+P1 vs P9,channel_gap,0.06414114823564887
+P1 vs P9,group_prior_1h,0.0640758394729346
+P1 vs P9,air_wind,0.06349642085842788
+P1 vs P9,tree_density,0.06336960126645862
+P1 vs P9,air_gust,0.05933342152275145
+P1 vs P9,legacy_kw_weapon,0.0525860320776701
+P1 vs P9,grid_type_prev_channel_code,0.04720843493123539
+P1 vs P9,prev_incident_same_place,0.045362209697486826
+P1 vs P9,legacy_n_typezone_30m,0.04150641165324487
+P1 vs P9,legacy_n_zone_60m,0.04026725637959316
+P1 vs P9,type_fraction,0.03993953071767464
+P1 vs P9,grid_n_1h,0.035661301080835976
+P1 vs P9,repeat_n,0.03419524320634082
+P1 vs P9,air_prev_temp,0.03363098111003637
+P1 vs P9,grid_n_6h,0.028643111800192855
+P1 vs P9,tree_wind,0.028283655410632488
+P1 vs P9,legacy_n_type_60m,0.02704299346078187
+P1 vs P9,CallReceivedType_id,0.026239426864776757
+P1 vs P9,place_n_1h,0.025408780051179747
+P1 vs P9,place_n_6h,0.023527250188635662
+P1 vs P9,day_of_week,0.022950613383727614
+P1 vs P9,calendar_school,0.022657071589492258
+P1 vs P9,legacy_kw_fire,0.019433128749369644
+P1 vs P9,asu_in_session,0.018165107001550496
+P1 vs P9,legacy_n_grid_10m,0.0159387582243653
+P1 vs P9,ems_target,0.013864458655007182
+P1 vs P9,repeat_band,0.012512992550909983
+P1 vs P9,same_channel,0.011940506971768626
+P1 vs P9,legacy_ct_is_alpha,0.011077246905188076
+P1 vs P9,air_rain6,0.010537610098253936
+P1 vs P9,place_type_n_24h,0.010368751813075503
+P1 vs P9,place_prev2_same_type,0.01026628160616383
+P1 vs P9,legacy_kw_crisis,0.01010507485625567
+P1 vs P9,place_prev_same_type,0.009230305266100913
+P1 vs P9,legacy_kw_juvenile,0.008573494968004523
+P1 vs P9,phone_repeat,0.008425044448813424
+P1 vs P9,land_park_share,0.007302762009203433
+P1 vs P9,legacy_kw_report,0.0070070413257781175
+P1 vs P9,legacy_weekend,0.005699114517483395
+P1 vs P9,channel_type_prior_1h,0.004971576694515534
+P1 vs P9,prev_incident_same_type,0.004360633005489944
+P1 vs P9,asu_home_game_day,0.0034876278004958294
+P1 vs P9,grid_type_n_6h,0.003363511823408771
+P1 vs P9,legacy_kw_violent,0.0031588306956109586
+P1 vs P9,is_holiday,0.0030623209822806525
+P1 vs P9,prev_incident_same_grid,0.003050514625556388
+P1 vs P9,place_type_n_1h,0.0028822386630054093
+P1 vs P9,legacy_ct_suffixR,0.0017418963693671683
+P1 vs P9,place_type_n_6h,0.0015875265107752055
+P1 vs P9,tree_heat,0.0012168555113021282
+P1 vs P9,legacy_kw_domestic,0.0010249713322991736
+P1 vs P9,legacy_kw_progress,0.0009639619042900449
+P1 vs P9,grid_type_n_1h,0.00047401561459992076
+P1 vs P9,land_park_after_dark,0.000412904359109234
+P1 vs P9,legacy_n_ll_10m,0.00039608609313290794
+P1 vs P9,legacy_n_ll_1h,0.00036949396371710463
+P1 vs P9,calendar_game,0.0002348320094824885
+P1 vs P9,calendar_holiday,0.00021648133906637665
+P1 vs P9,legacy_kw_injury,0.000124506728070628
+P1 vs P9,legacy_n_typegrid_30m,0.0001075350103292294
+P1 vs P9,legacy_has_ll,0.0
+P1 vs P9,tree_rain,0.0
+P1 vs P9,air_visibility,0.0
+P1 vs P9,air_rain,0.0
+P1 vs P9,air_dust,0.0
+P1 vs P9,air_storm,0.0
+P1 vs P9,air_rain_code,0.0
+P1 vs P9,ctx_visibility,0.0
+P1 vs P9,ctx_wet,0.0
+P1 vs P9,ctx_fire_wind,0.0
+P1 vs P9,geo_missing,0.0
+P1 vs P9,geo_outside,0.0
+P2 vs P3,Type + line,21.41646209382452
+P2 vs P3,Type,17.926979166804813
+P2 vs P3,Type + line + time,17.605492112692446
+P2 vs P3,Type + place,8.468738461146131
+P2 vs P3,Type + zone,3.9375575337326154
+P2 vs P3,Reporting channel itself,2.932076500728726
+P2 vs P3,Type + line + repeat pattern,2.705452011548914
+P2 vs P3,City activity in past 6 hours,2.427083173766732
+P2 vs P3,CallReceivedGroup_id,1.3087465902790427
+P2 vs P3,place_total_calls_before,1.1690273405984044
+P2 vs P3,channel_n,1.1541650611907244
+P2 vs P3,channel_type_prior_7d,1.1102378033101559
+P2 vs P3,Timestamp out of order,0.9520564936101437
+P2 vs P3,group_prior_7d,0.8975729048252106
+P2 vs P3,Time of day,0.7831032136455178
+P2 vs P3,Day of year,0.7799476007930934
+P2 vs P3,legacy_n_ll_365d,0.7711786511354148
+P2 vs P3,legacy_s_prev_grid,0.48871968127787113
+P2 vs P3,Same type in past day,0.4518881225958466
+P2 vs P3,place_prev_p2,0.3941310534719378
+P2 vs P3,place_gap_since_phone_min,0.38522343058139086
+P2 vs P3,City activity in past hour,0.3670041459845379
+P2 vs P3,CallReceivedType_id,0.36637866077944636
+P2 vs P3,channel_count,0.36248640064150095
+P2 vs P3,hour,0.3373100666794926
+P2 vs P3,since_previous_incident_min,0.3315432488452643
+P2 vs P3,place_type_prev_entry_delay_min,0.32038978883065283
+P2 vs P3,place_gap_since_emergency_min,0.3176232173573226
+P2 vs P3,code_number,0.3139141683932393
+P2 vs P3,Time since similar call here,0.2962460615672171
+P2 vs P3,minute_of_week,0.29036855418235064
+P2 vs P3,place_prev_p3,0.2677103851456195
+P2 vs P3,place_prev_entry_delay_min,0.26649933657608926
+P2 vs P3,place_gap_since_911_min,0.24950147396884859
+P2 vs P3,place_gap_since_officer_min,0.24637160100974143
+P2 vs P3,incident_number_gap,0.24251528654713184
+P2 vs P3,prev_incident_channel_code,0.23885332862846553
+P2 vs P3,legacy_n_lltype_365d,0.2361920162802562
+P2 vs P3,legacy_s_prev_city,0.22546635253820568
+P2 vs P3,grid_type_gap_min,0.21433582063764334
+P2 vs P3,InitialCaseTypeGroup_code,0.1953139848774299
+P2 vs P3,Grid_id,0.19190413737669587
+P2 vs P3,grid_type_prev_entry_delay_min,0.1892424093093723
+P2 vs P3,legacy_n_type_60m,0.18860871670767665
+P2 vs P3,Longitude,0.1818694177782163
+P2 vs P3,place_gap2_min,0.1727377790957689
+P2 vs P3,CensusTractID_id,0.16771052544936538
+P2 vs P3,grid_type_prev_channel_code,0.16368373960722238
+P2 vs P3,code_suffix_code,0.16216046331101094
+P2 vs P3,place_prev_p4,0.15570419817231596
+P2 vs P3,place_gap_min,0.15190762816928324
+P2 vs P3,Latitude,0.1508557798806578
+P2 vs P3,ems_city30,0.14892599871382114
+P2 vs P3,OccurrenceMonth,0.14320304815191776
+P2 vs P3,legacy_n_city_60m,0.14135423785774037
+P2 vs P3,place_type_prev_channel_code,0.13031692465301603
+P2 vs P3,legacy_s_prev_typegrid,0.12767223524861035
+P2 vs P3,legacy_n_city_15m,0.12723789492156357
+P2 vs P3,shift_n,0.1270222538150847
+P2 vs P3,ReportBeat_id,0.12659214297309518
+P2 vs P3,grid_type_n_7d,0.12391634681262075
+P2 vs P3,code_family_code,0.12376927313744089
+P2 vs P3,channel_gap,0.11224330577533692
+P2 vs P3,asu_in_session,0.1098285933258012
+P2 vs P3,place_type_history_n,0.10856031242292374
+P2 vs P3,place_prev_p5,0.10725415148772299
+P2 vs P3,legacy_s_prev_ll,0.10642497532535343
+P2 vs P3,ems_local365,0.10225794534198938
+P2 vs P3,grid_n_7d,0.10221674718195572
+P2 vs P3,repeat_n,0.1016344262752682
+P2 vs P3,place_prev_p9,0.10129119432531297
+P2 vs P3,place_prev_p6,0.09574671543668954
+P2 vs P3,InitialCaseTypeTrans_code,0.09132032503839581
+P2 vs P3,prev_incident_p1,0.08418670098762958
+P2 vs P3,legacy_kw_alarm,0.08302265107340644
+P2 vs P3,place_prev_type_code,0.08214994723675773
+P2 vs P3,prev_incident_same_place,0.07762906537391245
+P2 vs P3,place_type_n_7d,0.07489029347198084
+P2 vs P3,ReportDistrict_id,0.07313741050893441
+P2 vs P3,legacy_kw_traffic,0.07052659498003777
+P2 vs P3,CharacterArea_id,0.07044356799451634
+P2 vs P3,zone_n,0.06734592060092837
+P2 vs P3,place_prev_p1,0.0669608931057155
+P2 vs P3,place_n_7d,0.06519543618196622
+P2 vs P3,legacy_n_grid_7d,0.06274843541905284
+P2 vs P3,InitialCaseType_code,0.05707364541012793
+P2 vs P3,legacy_n_ll_30d,0.05553545255679637
+P2 vs P3,legacy_kw_property,0.050098476407583796
+P2 vs P3,place_prev_channel_code,0.04819884533935692
+P2 vs P3,air_prev_temp,0.04283722140826285
+P2 vs P3,group_prior_1h,0.04021100839599967
+P2 vs P3,land_km2,0.03661191451828926
+P2 vs P3,legacy_n_zone_60m,0.0354443161340896
+P2 vs P3,ems_trend,0.03210804180707782
+P2 vs P3,ems_local30,0.031116254511289295
+P2 vs P3,PostalCode_id,0.030741107620997354
+P2 vs P3,tree_wind,0.028235190606210377
+P2 vs P3,Zone_id,0.027547217760002237
+P2 vs P3,place_prev2_same_type,0.027489898304338567
+P2 vs P3,tree_density,0.02672612410970032
+P2 vs P3,grid_n_24h,0.02628609260136727
+P2 vs P3,channel_type_prior_1h,0.025650235824286938
+P2 vs P3,legacy_kw_violent,0.02433887507231702
+P2 vs P3,legacy_kw_domestic,0.02420944218192744
+P2 vs P3,place_n_24h,0.02390054280112963
+P2 vs P3,ems_local90,0.022944726573769
+P2 vs P3,grid_n_6h,0.020059942413354293
+P2 vs P3,air_rain6,0.018294294190127403
+P2 vs P3,air_wind,0.01668967172736302
+P2 vs P3,same_channel,0.016626962344162166
+P2 vs P3,legacy_kw_injury,0.01551695893795113
+P2 vs P3,air_gust,0.01521871198201552
+P2 vs P3,day_of_week,0.014648536776803665
+P2 vs P3,place_prev_same_type,0.014611272385081973
+P2 vs P3,ems_target,0.013945157930720596
+P2 vs P3,tree_heat,0.013920684985350816
+P2 vs P3,type_fraction,0.012766449304763226
+P2 vs P3,phone_repeat,0.011712199383509867
+P2 vs P3,ctx_wet,0.011502023495268077
+P2 vs P3,repeat_band,0.008931768265028948
+P2 vs P3,legacy_ct_is_alpha,0.0078091863488793925
+P2 vs P3,grid_type_n_6h,0.007157947293308098
+P2 vs P3,grid_type_n_24h,0.006570210749487159
+P2 vs P3,prev_incident_same_type,0.006542280414578271
+P2 vs P3,legacy_ct_suffixR,0.006359539789627887
+P2 vs P3,place_n_6h,0.005850247474882053
+P2 vs P3,air_rain,0.005484164255904034
+P2 vs P3,legacy_kw_juvenile,0.0053706405769844414
+P2 vs P3,land_park_share,0.005242619998170993
+P2 vs P3,tree_rain,0.005206440619076601
+P2 vs P3,legacy_n_grid_10m,0.004972326178176445
+P2 vs P3,place_type_n_1h,0.004897049362625694
+P2 vs P3,legacy_n_typezone_30m,0.004678633031289792
+P2 vs P3,place_type_n_24h,0.00446013877808582
+P2 vs P3,calendar_school,0.004087971363333054
+P2 vs P3,grid_n_1h,0.003860388427710859
+P2 vs P3,asu_home_game_day,0.0032762974840352395
+P2 vs P3,legacy_kw_crisis,0.0032573023290751735
+P2 vs P3,prev_incident_same_grid,0.0029871962578909
+P2 vs P3,legacy_weekend,0.0018806839743774617
+P2 vs P3,legacy_kw_report,0.001864275698608253
+P2 vs P3,legacy_kw_weapon,0.0016894784419037021
+P2 vs P3,place_type_n_6h,0.0016601507195446172
+P2 vs P3,legacy_kw_fire,0.0011005989454133667
+P2 vs P3,is_holiday,0.0009946484019565105
+P2 vs P3,grid_type_n_1h,0.0008635699333581214
+P2 vs P3,legacy_n_typegrid_30m,0.0007674511675759276
+P2 vs P3,air_storm,0.0007469935189874377
+P2 vs P3,legacy_n_ll_1h,0.0007297412396383151
+P2 vs P3,legacy_kw_progress,0.0006290553865255787
+P2 vs P3,place_n_1h,0.0005994518296574823
+P2 vs P3,legacy_n_ll_10m,0.0005667610384989529
+P2 vs P3,land_park_after_dark,0.0002788293477351544
+P2 vs P3,calendar_holiday,0.00024165076501958535
+P2 vs P3,calendar_game,0.00023086464716470798
+P2 vs P3,air_visibility,6.119628460510285e-05
+P2 vs P3,legacy_has_ll,0.0
+P2 vs P3,air_dust,0.0
+P2 vs P3,air_rain_code,0.0
+P2 vs P3,ctx_visibility,0.0
+P2 vs P3,ctx_fire_wind,0.0
+P2 vs P3,geo_missing,0.0
+P2 vs P3,geo_outside,0.0
+P2 vs P4,Type,31.57695867799339
+P2 vs P4,Type + line,13.440954801393673
+P2 vs P4,Type + line + time,10.877484953554813
+P2 vs P4,Type + place,7.018490587885026
+P2 vs P4,Type + zone,5.900968298956286
+P2 vs P4,City activity in past 6 hours,2.6308673713356256
+P2 vs P4,Type + line + repeat pattern,2.359525790263433
+P2 vs P4,Same type in past day,2.2501823902130127
+P2 vs P4,channel_n,1.5942130628973246
+P2 vs P4,channel_type_prior_7d,1.4234751909971237
+P2 vs P4,Reporting channel itself,1.4166094837710261
+P2 vs P4,Day of year,1.2854706970974803
+P2 vs P4,CallReceivedGroup_id,1.0037254388444126
+P2 vs P4,CallReceivedType_id,0.9408897329121828
+P2 vs P4,place_total_calls_before,0.818311314098537
+P2 vs P4,Time of day,0.7026355541311204
+P2 vs P4,legacy_n_ll_365d,0.6447195610962808
+P2 vs P4,group_prior_7d,0.6195167452096939
+P2 vs P4,place_prev_p4,0.599926071241498
+P2 vs P4,City activity in past hour,0.5800306885503232
+P2 vs P4,Timestamp out of order,0.43454518518410623
+P2 vs P4,legacy_s_prev_grid,0.4045633727218956
+P2 vs P4,place_gap_since_911_min,0.37242196779698133
+P2 vs P4,place_prev_entry_delay_min,0.3506570919416845
+P2 vs P4,place_prev_p2,0.32858053036034107
+P2 vs P4,place_type_prev_entry_delay_min,0.29316982021555305
+P2 vs P4,Longitude,0.28341524745337665
+P2 vs P4,place_gap_since_officer_min,0.28263237583450973
+P2 vs P4,grid_n_7d,0.2718554047169164
+P2 vs P4,OccurrenceMonth,0.2621836988255381
+P2 vs P4,incident_number_gap,0.261392334359698
+P2 vs P4,place_gap_since_phone_min,0.2578110306058079
+P2 vs P4,since_previous_incident_min,0.2569556056987494
+P2 vs P4,place_gap_min,0.25063068396411836
+P2 vs P4,legacy_n_city_60m,0.24457978323334828
+P2 vs P4,grid_type_prev_entry_delay_min,0.2323853785637766
+P2 vs P4,hour,0.23048314708285034
+P2 vs P4,prev_incident_p1,0.22340859309770164
+P2 vs P4,place_gap_since_emergency_min,0.21330023324117064
+P2 vs P4,channel_count,0.21243079332634807
+P2 vs P4,place_type_history_n,0.21037906769197431
+P2 vs P4,grid_type_prev_channel_code,0.20844217436388135
+P2 vs P4,legacy_s_prev_city,0.20825529168359933
+P2 vs P4,minute_of_week,0.20328981976490468
+P2 vs P4,shift_n,0.19107886916026473
+P2 vs P4,legacy_s_prev_ll,0.1870170155307278
+P2 vs P4,place_prev_p5,0.1868705772794783
+P2 vs P4,place_prev_p9,0.1851534021552652
+P2 vs P4,legacy_n_grid_7d,0.1812477750936523
+P2 vs P4,Time since similar call here,0.17152400594204661
+P2 vs P4,ems_city30,0.16820265818387267
+P2 vs P4,code_number,0.16219458763953298
+P2 vs P4,legacy_n_lltype_365d,0.1616020197980106
+P2 vs P4,repeat_n,0.16144049703143537
+P2 vs P4,InitialCaseTypeGroup_code,0.15450056130066514
+P2 vs P4,legacy_n_city_15m,0.14453890488948673
+P2 vs P4,legacy_n_zone_60m,0.13504423113772643
+P2 vs P4,Latitude,0.13320320134516805
+P2 vs P4,place_type_prev_channel_code,0.12457130395341662
+P2 vs P4,place_gap2_min,0.12107889004983008
+P2 vs P4,legacy_n_type_60m,0.11276337603339925
+P2 vs P4,code_family_code,0.11251572308538015
+P2 vs P4,Grid_id,0.1093854921637103
+P2 vs P4,place_prev_p3,0.10673348919954151
+P2 vs P4,grid_type_gap_min,0.1041541036684066
+P2 vs P4,legacy_s_prev_typegrid,0.10373805585550144
+P2 vs P4,place_prev_p6,0.09928515274077654
+P2 vs P4,grid_type_n_7d,0.09275337809231131
+P2 vs P4,CharacterArea_id,0.09271331201307474
+P2 vs P4,tree_density,0.09244421659968792
+P2 vs P4,air_prev_temp,0.08901080349460244
+P2 vs P4,InitialCaseTypeTrans_code,0.08879372122464702
+P2 vs P4,place_prev_p1,0.08332894934574142
+P2 vs P4,code_suffix_code,0.08286360633792356
+P2 vs P4,legacy_kw_traffic,0.08158729049318934
+P2 vs P4,place_prev_type_code,0.08128360065165907
+P2 vs P4,prev_incident_same_place,0.07991267234319821
+P2 vs P4,ReportBeat_id,0.07381672144401819
+P2 vs P4,zone_n,0.07321918930392712
+P2 vs P4,CensusTractID_id,0.07258501899195835
+P2 vs P4,place_prev_channel_code,0.0705047457013279
+P2 vs P4,place_type_n_7d,0.06889130704803392
+P2 vs P4,channel_gap,0.06882728240452707
+P2 vs P4,ems_trend,0.06849507801234721
+P2 vs P4,legacy_kw_property,0.06068562251311959
+P2 vs P4,place_n_7d,0.04926358332158998
+P2 vs P4,Zone_id,0.04820433253189549
+P2 vs P4,grid_n_24h,0.045250640105223276
+P2 vs P4,prev_incident_channel_code,0.042840419395361096
+P2 vs P4,InitialCaseType_code,0.041764896479435265
+P2 vs P4,grid_n_6h,0.041676834342069924
+P2 vs P4,legacy_kw_report,0.040557079075369984
+P2 vs P4,legacy_n_ll_30d,0.0388422732357867
+P2 vs P4,land_km2,0.03843667660839855
+P2 vs P4,legacy_kw_alarm,0.03740278774421312
+P2 vs P4,ems_target,0.03666856791824102
+P2 vs P4,ems_local30,0.03570364043116569
+P2 vs P4,air_wind,0.03315340471453965
+P2 vs P4,ems_local365,0.03274607367347925
+P2 vs P4,legacy_kw_juvenile,0.031881220114883035
+P2 vs P4,tree_wind,0.03104851418174803
+P2 vs P4,ems_local90,0.028075910522602495
+P2 vs P4,air_rain6,0.02620936813764274
+P2 vs P4,air_gust,0.02535993733908981
+P2 vs P4,place_prev2_same_type,0.022929443963221274
+P2 vs P4,group_prior_1h,0.020456299767829478
+P2 vs P4,PostalCode_id,0.019557483377866444
+P2 vs P4,type_fraction,0.019323618820635602
+P2 vs P4,asu_in_session,0.017664775616140105
+P2 vs P4,same_channel,0.016656468898872845
+P2 vs P4,prev_incident_same_type,0.015743261628813343
+P2 vs P4,place_prev_same_type,0.014047359456526463
+P2 vs P4,ReportDistrict_id,0.013742403694777748
+P2 vs P4,day_of_week,0.01214686698949663
+P2 vs P4,land_park_share,0.01194110172218643
+P2 vs P4,place_n_24h,0.010804444114910439
+P2 vs P4,legacy_kw_injury,0.010051629747977131
+P2 vs P4,tree_rain,0.009654273948399348
+P2 vs P4,prev_incident_same_grid,0.009048408888475022
+P2 vs P4,legacy_kw_domestic,0.00878751011987333
+P2 vs P4,ctx_wet,0.00850961438845843
+P2 vs P4,place_n_6h,0.008362689091882201
+P2 vs P4,grid_type_n_1h,0.00805749919163645
+P2 vs P4,repeat_band,0.007539788388612577
+P2 vs P4,calendar_school,0.007491843673051335
+P2 vs P4,legacy_kw_violent,0.007480834350644726
+P2 vs P4,legacy_kw_crisis,0.007250079681398347
+P2 vs P4,place_n_1h,0.007139109159652435
+P2 vs P4,phone_repeat,0.00712286273119389
+P2 vs P4,grid_type_n_24h,0.007099969803675775
+P2 vs P4,legacy_n_typezone_30m,0.00661567009956343
+P2 vs P4,legacy_ct_suffixR,0.006441895653551909
+P2 vs P4,grid_type_n_6h,0.0063941191729099955
+P2 vs P4,channel_type_prior_1h,0.006317746534477919
+P2 vs P4,grid_n_1h,0.005765360954683273
+P2 vs P4,place_type_n_24h,0.004602474857165361
+P2 vs P4,tree_heat,0.0040301520784851155
+P2 vs P4,is_holiday,0.003712633355462458
+P2 vs P4,legacy_kw_weapon,0.003546778029431152
+P2 vs P4,asu_home_game_day,0.003319688828014477
+P2 vs P4,air_visibility,0.0022630897801718675
+P2 vs P4,legacy_ct_is_alpha,0.001470237936075591
+P2 vs P4,legacy_n_grid_10m,0.0011511347024963923
+P2 vs P4,legacy_kw_fire,0.001120268076419961
+P2 vs P4,place_type_n_1h,0.001015445829807504
+P2 vs P4,place_type_n_6h,0.0009383330252603627
+P2 vs P4,legacy_weekend,0.0008871861364241339
+P2 vs P4,air_rain,0.0007987378121470101
+P2 vs P4,legacy_n_ll_1h,0.0006997170142994945
+P2 vs P4,land_park_after_dark,0.000584621368034277
+P2 vs P4,legacy_n_ll_10m,0.0005183892862987703
+P2 vs P4,calendar_game,0.0004891516482530278
+P2 vs P4,legacy_n_typegrid_30m,0.0004117460528050287
+P2 vs P4,legacy_kw_progress,0.00037076623539178394
+P2 vs P4,air_storm,0.00032750703576311935
+P2 vs P4,calendar_holiday,0.00022015511609652091
+P2 vs P4,legacy_has_ll,0.0
+P2 vs P4,air_dust,0.0
+P2 vs P4,air_rain_code,0.0
+P2 vs P4,ctx_visibility,0.0
+P2 vs P4,ctx_fire_wind,0.0
+P2 vs P4,geo_missing,0.0
+P2 vs P4,geo_outside,0.0
+P2 vs P5,Type,30.555067461391445
+P2 vs P5,Type + line + time,14.482506119878963
+P2 vs P5,Type + line,13.65063439309597
+P2 vs P5,Type + place,7.259954944893252
+P2 vs P5,Type + zone,6.0674980212934315
+P2 vs P5,Type + line + repeat pattern,2.1803673215326853
+P2 vs P5,City activity in past 6 hours,1.9045898132026196
+P2 vs P5,channel_type_prior_7d,1.260118257254362
+P2 vs P5,Reporting channel itself,1.1931183636188507
+P2 vs P5,Same type in past day,1.1418007262982428
+P2 vs P5,place_prev_p5,1.0014552343636751
+P2 vs P5,Day of year,0.9009339050389826
+P2 vs P5,place_total_calls_before,0.863504889421165
+P2 vs P5,place_prev_p6,0.6953305536881089
+P2 vs P5,legacy_s_prev_ll,0.6387965902686119
+P2 vs P5,Time of day,0.604051879607141
+P2 vs P5,legacy_s_prev_grid,0.5766880190931261
+P2 vs P5,place_gap_min,0.5687981201335788
+P2 vs P5,channel_n,0.5683254152536392
+P2 vs P5,place_prev_p2,0.43124756682664156
+P2 vs P5,place_gap_since_emergency_min,0.42820768733508885
+P2 vs P5,City activity in past hour,0.41686916281469166
+P2 vs P5,place_gap_since_phone_min,0.4152425220236182
+P2 vs P5,group_prior_7d,0.4132201708853245
+P2 vs P5,place_prev_p4,0.38777352403849363
+P2 vs P5,place_gap_since_911_min,0.37709608930163085
+P2 vs P5,place_type_history_n,0.35111965402029455
+P2 vs P5,Longitude,0.3294503556098789
+P2 vs P5,grid_type_prev_entry_delay_min,0.32275785808451474
+P2 vs P5,place_type_prev_entry_delay_min,0.3198572474066168
+P2 vs P5,Time since similar call here,0.30848001316189766
+P2 vs P5,code_suffix_code,0.30182515853084624
+P2 vs P5,CallReceivedGroup_id,0.28724934335332364
+P2 vs P5,legacy_n_ll_365d,0.28176386072300375
+P2 vs P5,legacy_n_lltype_365d,0.27968322113156313
+P2 vs P5,Timestamp out of order,0.2788503060583025
+P2 vs P5,place_prev_p3,0.2773169132415205
+P2 vs P5,place_gap_since_officer_min,0.23746802750974894
+P2 vs P5,channel_count,0.23559211799874902
+P2 vs P5,prev_incident_p1,0.22948966990225017
+P2 vs P5,minute_of_week,0.21512343129143116
+P2 vs P5,OccurrenceMonth,0.20295441342750564
+P2 vs P5,place_gap2_min,0.20274248206987977
+P2 vs P5,code_number,0.20007096929475662
+P2 vs P5,place_prev_entry_delay_min,0.19692580483388156
+P2 vs P5,Latitude,0.19437355617992577
+P2 vs P5,incident_number_gap,0.19133941282052547
+P2 vs P5,place_prev_channel_code,0.1894294733647257
+P2 vs P5,place_prev_p1,0.18358326761517674
+P2 vs P5,hour,0.1799714353401214
+P2 vs P5,grid_n_7d,0.17577118705958128
+P2 vs P5,Grid_id,0.17398319684434682
+P2 vs P5,legacy_n_city_15m,0.1736847434658557
+P2 vs P5,since_previous_incident_min,0.1703839972615242
+P2 vs P5,grid_type_gap_min,0.165035555139184
+P2 vs P5,legacy_n_city_60m,0.15848878977703862
+P2 vs P5,ems_city30,0.15262660244479773
+P2 vs P5,place_prev_p9,0.15210647915955633
+P2 vs P5,InitialCaseTypeGroup_code,0.14782724576070905
+P2 vs P5,prev_incident_same_place,0.14561757270712405
+P2 vs P5,code_family_code,0.142178519628942
+P2 vs P5,legacy_s_prev_city,0.13288313907105473
+P2 vs P5,legacy_n_grid_7d,0.1284325869055465
+P2 vs P5,legacy_s_prev_typegrid,0.12449097831267862
+P2 vs P5,place_prev_type_code,0.11999334720894694
+P2 vs P5,CallReceivedType_id,0.11249467579182237
+P2 vs P5,CensusTractID_id,0.11110058857593685
+P2 vs P5,PostalCode_id,0.10939409828279167
+P2 vs P5,legacy_n_ll_30d,0.10562759538879618
+P2 vs P5,shift_n,0.1045061220647767
+P2 vs P5,legacy_kw_property,0.10411784706229808
+P2 vs P5,grid_type_n_7d,0.09707025581155902
+P2 vs P5,CharacterArea_id,0.09294725971994922
+P2 vs P5,zone_n,0.08771224436350167
+P2 vs P5,repeat_n,0.08749620092567056
+P2 vs P5,legacy_n_type_60m,0.08457311801612377
+P2 vs P5,InitialCaseTypeTrans_code,0.08326231309911236
+P2 vs P5,grid_type_prev_channel_code,0.08198348729638383
+P2 vs P5,land_km2,0.08018376724794506
+P2 vs P5,Zone_id,0.07434937608195469
+P2 vs P5,InitialCaseType_code,0.07240644516423345
+P2 vs P5,prev_incident_channel_code,0.07046406995505093
+P2 vs P5,channel_gap,0.06556601048214361
+P2 vs P5,ems_local90,0.06342966784723102
+P2 vs P5,air_gust,0.06325919483788311
+P2 vs P5,ems_trend,0.054366133292205625
+P2 vs P5,ems_local365,0.05334399873390793
+P2 vs P5,grid_n_24h,0.05231702275341377
+P2 vs P5,ReportBeat_id,0.05084096756763756
+P2 vs P5,tree_wind,0.044922547298483544
+P2 vs P5,place_n_7d,0.04452524904627353
+P2 vs P5,air_prev_temp,0.04346036142669618
+P2 vs P5,tree_density,0.034927356173284345
+P2 vs P5,legacy_n_zone_60m,0.031806600381969474
+P2 vs P5,asu_in_session,0.030488149379380044
+P2 vs P5,place_type_n_7d,0.027936095793847922
+P2 vs P5,place_type_prev_channel_code,0.02720699498604517
+P2 vs P5,ems_local30,0.02586989174596965
+P2 vs P5,place_n_24h,0.024094971362501383
+P2 vs P5,place_prev2_same_type,0.023344339773757383
+P2 vs P5,type_fraction,0.022244932886678725
+P2 vs P5,is_holiday,0.021377526674768887
+P2 vs P5,legacy_kw_violent,0.020314626627623508
+P2 vs P5,same_channel,0.019549355114577338
+P2 vs P5,legacy_kw_alarm,0.01947099713470379
+P2 vs P5,legacy_kw_traffic,0.01926108526458847
+P2 vs P5,legacy_kw_report,0.018979841279360695
+P2 vs P5,land_park_share,0.018870973726734516
+P2 vs P5,grid_n_6h,0.018814767041476443
+P2 vs P5,day_of_week,0.01785670396930072
+P2 vs P5,group_prior_1h,0.01716790208593011
+P2 vs P5,legacy_kw_crisis,0.01452661207440542
+P2 vs P5,ReportDistrict_id,0.013835737059707753
+P2 vs P5,place_prev_same_type,0.01351758926784896
+P2 vs P5,grid_n_1h,0.013031651586061344
+P2 vs P5,legacy_kw_domestic,0.011383734342416572
+P2 vs P5,calendar_school,0.009487101109698413
+P2 vs P5,legacy_n_grid_10m,0.009386026176798623
+P2 vs P5,legacy_kw_juvenile,0.008978641705880362
+P2 vs P5,legacy_kw_injury,0.008791189066869265
+P2 vs P5,air_wind,0.008756946277571842
+P2 vs P5,legacy_n_typezone_30m,0.007068423993587202
+P2 vs P5,prev_incident_same_type,0.007066105057674576
+P2 vs P5,prev_incident_same_grid,0.007054924638794089
+P2 vs P5,ems_target,0.006716294577927328
+P2 vs P5,phone_repeat,0.006706522533022507
+P2 vs P5,air_rain6,0.006621418870054185
+P2 vs P5,channel_type_prior_1h,0.005964144424069673
+P2 vs P5,place_n_6h,0.005804611893836409
+P2 vs P5,repeat_band,0.0056762238582450655
+P2 vs P5,grid_type_n_24h,0.00565126813853567
+P2 vs P5,ctx_wet,0.005276949639664963
+P2 vs P5,grid_type_n_6h,0.004687846228989656
+P2 vs P5,tree_rain,0.003970514255343004
+P2 vs P5,place_n_1h,0.003548534406945691
+P2 vs P5,asu_home_game_day,0.0032454728643642734
+P2 vs P5,calendar_holiday,0.0032190124838962215
+P2 vs P5,legacy_kw_weapon,0.002812076756072201
+P2 vs P5,place_type_n_24h,0.002780924184207833
+P2 vs P5,legacy_ct_suffixR,0.0025737506621226203
+P2 vs P5,legacy_ct_is_alpha,0.0024971927341539413
+P2 vs P5,legacy_kw_fire,0.0019946811707995944
+P2 vs P5,place_type_n_1h,0.0010542266290940459
+P2 vs P5,tree_heat,0.0010197681622230446
+P2 vs P5,legacy_weekend,0.0008830319839034927
+P2 vs P5,air_rain,0.0007722668233327568
+P2 vs P5,grid_type_n_1h,0.0007295607290984661
+P2 vs P5,place_type_n_6h,0.0007013699105300474
+P2 vs P5,land_park_after_dark,0.0005828337525599635
+P2 vs P5,legacy_kw_progress,0.0005162296729395165
+P2 vs P5,legacy_n_ll_10m,0.0005097736010384324
+P2 vs P5,legacy_n_ll_1h,0.00039072153515462554
+P2 vs P5,legacy_n_typegrid_30m,0.0002496582014828163
+P2 vs P5,calendar_game,0.00019007193259312769
+P2 vs P5,air_storm,0.00018982192978000967
+P2 vs P5,air_visibility,0.00015056790152812027
+P2 vs P5,ctx_fire_wind,7.32124334490436e-06
+P2 vs P5,legacy_has_ll,0.0
+P2 vs P5,air_dust,0.0
+P2 vs P5,air_rain_code,0.0
+P2 vs P5,ctx_visibility,0.0
+P2 vs P5,geo_missing,0.0
+P2 vs P5,geo_outside,0.0
+P2 vs P6,Type + line,11.65071228472516
+P2 vs P6,Reporting channel itself,9.006756655871868
+P2 vs P6,Type + line + time,8.248269699048251
+P2 vs P6,Type + place,7.430817758897319
+P2 vs P6,Type,7.348343157616909
+P2 vs P6,Type + line + repeat pattern,7.283285854849964
+P2 vs P6,Timestamp out of order,3.625058513134718
+P2 vs P6,Type + zone,3.0855287914164364
+P2 vs P6,Time since similar call here,2.78805910050869
+P2 vs P6,repeat_n,2.3939400538802147
+P2 vs P6,legacy_s_prev_city,1.9754954557865858
+P2 vs P6,Time of day,1.1869165506213903
+P2 vs P6,place_gap_min,1.161624207161367
+P2 vs P6,grid_type_gap_min,1.116452637128532
+P2 vs P6,since_previous_incident_min,1.1091473884880543
+P2 vs P6,CallReceivedType_id,0.990901056677103
+P2 vs P6,legacy_s_prev_ll,0.946778540033847
+P2 vs P6,City activity in past 6 hours,0.9444288089871407
+P2 vs P6,legacy_s_prev_typegrid,0.9133407119661568
+P2 vs P6,channel_type_prior_7d,0.9076751209795475
+P2 vs P6,shift_n,0.8921238230541348
+P2 vs P6,Day of year,0.8715534778311849
+P2 vs P6,Latitude,0.757106808014214
+P2 vs P6,CallReceivedGroup_id,0.7382180306594818
+P2 vs P6,place_type_prev_entry_delay_min,0.655920583056286
+P2 vs P6,legacy_n_ll_30d,0.6216237456537783
+P2 vs P6,place_gap_since_officer_min,0.6095294982660562
+P2 vs P6,channel_n,0.586968039162457
+P2 vs P6,Same type in past day,0.576456292765215
+P2 vs P6,place_prev_p6,0.5632776215206832
+P2 vs P6,place_total_calls_before,0.5587342977523804
+P2 vs P6,channel_count,0.5400417493656278
+P2 vs P6,prev_incident_channel_code,0.5368496486917138
+P2 vs P6,place_type_history_n,0.5138417799025774
+P2 vs P6,grid_type_prev_channel_code,0.4937371949199587
+P2 vs P6,phone_repeat,0.47976969974115485
+P2 vs P6,Grid_id,0.4674818147905171
+P2 vs P6,place_type_n_7d,0.4658209267072379
+P2 vs P6,place_prev_entry_delay_min,0.46202233200892806
+P2 vs P6,place_prev_p1,0.43457669811323285
+P2 vs P6,Longitude,0.41945062577724457
+P2 vs P6,prev_incident_p1,0.41053924802690744
+P2 vs P6,place_prev_channel_code,0.4028789857402444
+P2 vs P6,minute_of_week,0.40074489428661764
+P2 vs P6,place_gap_since_emergency_min,0.3984230374917388
+P2 vs P6,legacy_n_ll_365d,0.3900729473680258
+P2 vs P6,hour,0.37954740854911506
+P2 vs P6,zone_n,0.3766931458376348
+P2 vs P6,place_gap_since_911_min,0.3603096161969006
+P2 vs P6,place_prev_p9,0.32936474843882024
+P2 vs P6,code_family_code,0.31711101217661053
+P2 vs P6,legacy_n_lltype_365d,0.3122257348150015
+P2 vs P6,group_prior_7d,0.3090788181871176
+P2 vs P6,place_gap_since_phone_min,0.30897169979289174
+P2 vs P6,legacy_s_prev_grid,0.3011509517673403
+P2 vs P6,grid_n_7d,0.29944406752474606
+P2 vs P6,code_number,0.29926078068092465
+P2 vs P6,City activity in past hour,0.29607811314053833
+P2 vs P6,legacy_n_city_15m,0.29092044522985816
+P2 vs P6,place_prev_p3,0.2782599024940282
+P2 vs P6,InitialCaseTypeGroup_code,0.26540438714437187
+P2 vs P6,legacy_n_typezone_30m,0.26423061586683616
+P2 vs P6,grid_type_prev_entry_delay_min,0.25409426423721015
+P2 vs P6,channel_gap,0.2535434318706393
+P2 vs P6,place_prev_type_code,0.25162106077186763
+P2 vs P6,place_prev_p5,0.24088928499259055
+P2 vs P6,place_prev_p2,0.23604614147916436
+P2 vs P6,place_prev_same_type,0.23463208889006634
+P2 vs P6,legacy_n_type_60m,0.23343355697579682
+P2 vs P6,place_gap2_min,0.23116148193366826
+P2 vs P6,legacy_n_grid_7d,0.22489495528861878
+P2 vs P6,ems_city30,0.2024897509254515
+P2 vs P6,place_prev_p4,0.1907393247820437
+P2 vs P6,place_prev2_same_type,0.18007305427454412
+P2 vs P6,asu_in_session,0.17427357099950314
+P2 vs P6,ems_local365,0.16366845509037373
+P2 vs P6,InitialCaseType_code,0.159965357510373
+P2 vs P6,place_type_prev_channel_code,0.15708717447705567
+P2 vs P6,legacy_kw_property,0.1512328960816376
+P2 vs P6,grid_type_n_7d,0.14684666937682778
+P2 vs P6,code_suffix_code,0.14454650529660285
+P2 vs P6,CensusTractID_id,0.14325379126239568
+P2 vs P6,InitialCaseTypeTrans_code,0.142302809166722
+P2 vs P6,legacy_kw_alarm,0.13845727688112672
+P2 vs P6,incident_number_gap,0.13714935223106295
+P2 vs P6,air_prev_temp,0.13245311798527837
+P2 vs P6,air_gust,0.12640190357342362
+P2 vs P6,land_km2,0.11660438496619462
+P2 vs P6,ems_trend,0.10720873880200087
+P2 vs P6,legacy_n_city_60m,0.10204051656182855
+P2 vs P6,OccurrenceMonth,0.08868323135538958
+P2 vs P6,ReportBeat_id,0.08587554591940715
+P2 vs P6,place_n_7d,0.08461741078644991
+P2 vs P6,CharacterArea_id,0.08115730679128319
+P2 vs P6,place_type_n_24h,0.08025484858080745
+P2 vs P6,legacy_n_zone_60m,0.08022550609894095
+P2 vs P6,ems_local30,0.07554096356034277
+P2 vs P6,repeat_band,0.06889211374800652
+P2 vs P6,Zone_id,0.06517398456344381
+P2 vs P6,grid_n_24h,0.05739705037558451
+P2 vs P6,air_wind,0.054083699360489845
+P2 vs P6,prev_incident_same_place,0.05396214383654296
+P2 vs P6,ems_local90,0.05080765089951455
+P2 vs P6,prev_incident_same_type,0.0455165844032308
+P2 vs P6,calendar_school,0.04488012887304648
+P2 vs P6,same_channel,0.04473929008236154
+P2 vs P6,tree_density,0.04458180314395576
+P2 vs P6,place_n_24h,0.04133936215657741
+P2 vs P6,ReportDistrict_id,0.04101276592700742
+P2 vs P6,PostalCode_id,0.03776925851707347
+P2 vs P6,legacy_kw_traffic,0.036914963267918204
+P2 vs P6,place_type_n_6h,0.03160494547046255
+P2 vs P6,grid_n_6h,0.031044097646372393
+P2 vs P6,legacy_ct_suffixR,0.026509557588724416
+P2 vs P6,day_of_week,0.025328470139356796
+P2 vs P6,group_prior_1h,0.02217764058150351
+P2 vs P6,legacy_kw_juvenile,0.021496944876162157
+P2 vs P6,legacy_kw_violent,0.0204419021247304
+P2 vs P6,place_n_6h,0.020102311646041926
+P2 vs P6,grid_type_n_6h,0.018831103581760544
+P2 vs P6,grid_type_n_24h,0.01790700329001993
+P2 vs P6,is_holiday,0.013943467725766821
+P2 vs P6,type_fraction,0.013364545091462786
+P2 vs P6,legacy_kw_injury,0.012804382289687055
+P2 vs P6,legacy_ct_is_alpha,0.011586001128307544
+P2 vs P6,legacy_kw_report,0.011468182847238493
+P2 vs P6,tree_wind,0.011320582241751252
+P2 vs P6,ems_target,0.010212336608674375
+P2 vs P6,land_park_share,0.009687156620202584
+P2 vs P6,channel_type_prior_1h,0.008082585060037673
+P2 vs P6,legacy_kw_crisis,0.007992477923835393
+P2 vs P6,air_rain6,0.007772835757350549
+P2 vs P6,ctx_wet,0.006901601096615195
+P2 vs P6,grid_n_1h,0.006794295344661803
+P2 vs P6,legacy_kw_domestic,0.006580866115655225
+P2 vs P6,place_type_n_1h,0.004329040932134375
+P2 vs P6,legacy_kw_weapon,0.004027884458537301
+P2 vs P6,legacy_n_grid_10m,0.003750796079998508
+P2 vs P6,tree_rain,0.0036243021750124167
+P2 vs P6,grid_type_n_1h,0.0031988425180315963
+P2 vs P6,prev_incident_same_grid,0.0024516346193195204
+P2 vs P6,legacy_weekend,0.00228276701818686
+P2 vs P6,asu_home_game_day,0.0019450182662694713
+P2 vs P6,tree_heat,0.001861514552729204
+P2 vs P6,calendar_holiday,0.0015336163523897992
+P2 vs P6,legacy_kw_fire,0.0015071128482304628
+P2 vs P6,legacy_n_typegrid_30m,0.0013238443607406223
+P2 vs P6,air_rain,0.0011424719559727237
+P2 vs P6,land_park_after_dark,0.0008258302932517835
+P2 vs P6,legacy_n_ll_1h,0.0005685421531325119
+P2 vs P6,place_n_1h,0.0005355984876587171
+P2 vs P6,calendar_game,0.0003976859447902825
+P2 vs P6,legacy_n_ll_10m,0.0003592298435250995
+P2 vs P6,legacy_kw_progress,0.0002616519913090087
+P2 vs P6,air_storm,0.00023436315586877754
+P2 vs P6,legacy_has_ll,0.0
+P2 vs P6,air_visibility,0.0
+P2 vs P6,air_dust,0.0
+P2 vs P6,air_rain_code,0.0
+P2 vs P6,ctx_visibility,0.0
+P2 vs P6,ctx_fire_wind,0.0
+P2 vs P6,geo_missing,0.0
+P2 vs P6,geo_outside,0.0
+P2 vs P9,Type,33.85903170326492
+P2 vs P9,Type + line + time,11.987086653942242
+P2 vs P9,Type + line,9.814987522549927
+P2 vs P9,Type + place,8.772401595953852
+P2 vs P9,Type + zone,3.908562386757694
+P2 vs P9,channel_n,3.6529490053653717
+P2 vs P9,City activity in past 6 hours,2.159176539629698
+P2 vs P9,Same type in past day,1.4896369054913519
+P2 vs P9,Type + line + repeat pattern,1.4516214164323173
+P2 vs P9,Day of year,1.0326626277528703
+P2 vs P9,place_total_calls_before,0.8206131644546986
+P2 vs P9,place_prev_p6,0.7707254961133003
+P2 vs P9,place_prev_p9,0.7501743054017425
+P2 vs P9,Reporting channel itself,0.7380851330235599
+P2 vs P9,channel_type_prior_7d,0.6700056865811348
+P2 vs P9,place_type_prev_entry_delay_min,0.5291358004324137
+P2 vs P9,Time of day,0.5200803533662111
+P2 vs P9,legacy_n_ll_365d,0.49918742477893824
+P2 vs P9,code_number,0.4959976352984085
+P2 vs P9,legacy_n_lltype_365d,0.4603415015153587
+P2 vs P9,place_prev_type_code,0.41273002373054624
+P2 vs P9,grid_type_gap_min,0.4126721133943647
+P2 vs P9,Latitude,0.4088575919158757
+P2 vs P9,City activity in past hour,0.4023867903742939
+P2 vs P9,legacy_s_prev_grid,0.4020979148335755
+P2 vs P9,place_prev_p4,0.38945195241831243
+P2 vs P9,group_prior_7d,0.38446226343512535
+P2 vs P9,place_prev_p2,0.3551292112097144
+P2 vs P9,prev_incident_p1,0.3478156141936779
+P2 vs P9,legacy_s_prev_typegrid,0.3296126965433359
+P2 vs P9,CallReceivedGroup_id,0.32133500277996063
+P2 vs P9,code_family_code,0.31674785912036896
+P2 vs P9,legacy_s_prev_city,0.3086992979515344
+P2 vs P9,Time since similar call here,0.299184599192813
+P2 vs P9,channel_count,0.2960029118694365
+P2 vs P9,place_type_history_n,0.2947012315271422
+P2 vs P9,minute_of_week,0.28579512261785567
+P2 vs P9,place_gap_since_officer_min,0.2760964101180434
+P2 vs P9,grid_n_7d,0.272055507870391
+P2 vs P9,OccurrenceMonth,0.26901313962298445
+P2 vs P9,Timestamp out of order,0.26790221594274044
+P2 vs P9,zone_n,0.26069702371023595
+P2 vs P9,place_gap_since_emergency_min,0.2603425789857283
+P2 vs P9,grid_type_n_7d,0.25495777220930904
+P2 vs P9,grid_type_prev_entry_delay_min,0.25395994051359594
+P2 vs P9,InitialCaseType_code,0.2511620535515249
+P2 vs P9,place_gap_since_phone_min,0.24652413232252002
+P2 vs P9,CensusTractID_id,0.23035479872487485
+P2 vs P9,incident_number_gap,0.226368585601449
+P2 vs P9,CallReceivedType_id,0.21308482019230723
+P2 vs P9,place_gap_min,0.20996025193016976
+P2 vs P9,Longitude,0.20868037221953273
+P2 vs P9,place_prev_p5,0.2073791592847556
+P2 vs P9,shift_n,0.20178322540596128
+P2 vs P9,place_gap_since_911_min,0.200823423685506
+P2 vs P9,place_prev_p1,0.1976627360563725
+P2 vs P9,code_suffix_code,0.19560354162240398
+P2 vs P9,place_prev_entry_delay_min,0.19161581317894158
+P2 vs P9,InitialCaseTypeGroup_code,0.18368361936882138
+P2 vs P9,ems_city30,0.17212359607219693
+P2 vs P9,legacy_n_city_60m,0.16811775849782862
+P2 vs P9,since_previous_incident_min,0.16463427222333846
+P2 vs P9,hour,0.1611304817488417
+P2 vs P9,place_type_n_7d,0.14981392113259062
+P2 vs P9,legacy_n_grid_7d,0.14834252279251814
+P2 vs P9,CharacterArea_id,0.14681859058327973
+P2 vs P9,channel_gap,0.13740510866045952
+P2 vs P9,grid_n_24h,0.13616349291987717
+P2 vs P9,place_gap2_min,0.13196145195979625
+P2 vs P9,legacy_s_prev_ll,0.1259463628521189
+P2 vs P9,ems_local365,0.12061337009072302
+P2 vs P9,place_prev_p3,0.11792545684147626
+P2 vs P9,PostalCode_id,0.11599474895047024
+P2 vs P9,Grid_id,0.11575568653643131
+P2 vs P9,ReportDistrict_id,0.10779003586503676
+P2 vs P9,legacy_n_city_15m,0.10185832978459074
+P2 vs P9,place_n_7d,0.09745248762192205
+P2 vs P9,legacy_kw_property,0.09403164213199487
+P2 vs P9,InitialCaseTypeTrans_code,0.09121932409470901
+P2 vs P9,grid_type_n_24h,0.09076418192853451
+P2 vs P9,legacy_n_type_60m,0.08920718252193181
+P2 vs P9,legacy_n_ll_30d,0.08672264032065867
+P2 vs P9,ReportBeat_id,0.08293093205429612
+P2 vs P9,place_n_24h,0.07794906100025399
+P2 vs P9,ems_trend,0.07659474853426217
+P2 vs P9,prev_incident_same_place,0.07026624848367646
+P2 vs P9,tree_density,0.06980210682377218
+P2 vs P9,Zone_id,0.06531154923141003
+P2 vs P9,legacy_kw_traffic,0.06484311964777588
+P2 vs P9,group_prior_1h,0.0640676252078265
+P2 vs P9,land_km2,0.06405054265633224
+P2 vs P9,ems_local90,0.06253671762533485
+P2 vs P9,air_gust,0.06049420475028455
+P2 vs P9,repeat_n,0.057083409978076816
+P2 vs P9,legacy_n_zone_60m,0.05500507465330884
+P2 vs P9,grid_type_prev_channel_code,0.05288821872090921
+P2 vs P9,place_prev_channel_code,0.051025945227593184
+P2 vs P9,air_wind,0.048106716480106115
+P2 vs P9,asu_in_session,0.04711566292098723
+P2 vs P9,prev_incident_channel_code,0.04585741822666022
+P2 vs P9,ems_local30,0.04261405544821172
+P2 vs P9,grid_n_1h,0.040045369445579126
+P2 vs P9,place_type_prev_channel_code,0.039824375315220095
+P2 vs P9,legacy_kw_alarm,0.03509779954401892
+P2 vs P9,type_fraction,0.0330181322642602
+P2 vs P9,grid_n_6h,0.03295422252267599
+P2 vs P9,legacy_n_typezone_30m,0.03202041826443746
+P2 vs P9,place_prev_same_type,0.023701694932242386
+P2 vs P9,same_channel,0.022331997473884254
+P2 vs P9,day_of_week,0.02216685447638156
+P2 vs P9,air_prev_temp,0.020997458486817777
+P2 vs P9,calendar_school,0.019102446385659277
+P2 vs P9,repeat_band,0.01726300544396508
+P2 vs P9,place_n_6h,0.016588542835961558
+P2 vs P9,channel_type_prior_1h,0.015907115070149302
+P2 vs P9,place_prev2_same_type,0.015649304186808877
+P2 vs P9,place_n_1h,0.01219220226175821
+P2 vs P9,place_type_n_24h,0.01180840854794951
+P2 vs P9,tree_wind,0.011715050233760847
+P2 vs P9,land_park_share,0.00823507353197783
+P2 vs P9,phone_repeat,0.008037886585952945
+P2 vs P9,legacy_ct_is_alpha,0.007589575521706136
+P2 vs P9,legacy_kw_injury,0.007495611200283747
+P2 vs P9,legacy_kw_violent,0.007470192774235328
+P2 vs P9,air_rain6,0.007266690954566002
+P2 vs P9,grid_type_n_6h,0.006462345241743606
+P2 vs P9,asu_home_game_day,0.006317436076642479
+P2 vs P9,ems_target,0.005851241032360121
+P2 vs P9,prev_incident_same_type,0.00470848511395161
+P2 vs P9,ctx_wet,0.0046893696271581575
+P2 vs P9,is_holiday,0.004615978061337954
+P2 vs P9,legacy_weekend,0.004205911494864267
+P2 vs P9,legacy_kw_report,0.004100512656805222
+P2 vs P9,legacy_kw_domestic,0.0038800995021119884
+P2 vs P9,legacy_kw_crisis,0.003492899066259269
+P2 vs P9,tree_rain,0.0026696771092247214
+P2 vs P9,legacy_kw_juvenile,0.0025801494020925016
+P2 vs P9,legacy_n_grid_10m,0.0025431281344481245
+P2 vs P9,prev_incident_same_grid,0.002192206800714302
+P2 vs P9,legacy_ct_suffixR,0.0017035477931131022
+P2 vs P9,legacy_kw_weapon,0.0016300843417411668
+P2 vs P9,place_type_n_6h,0.0014304754959084673
+P2 vs P9,calendar_holiday,0.00111350139559363
+P2 vs P9,air_rain,0.0011075827205786481
+P2 vs P9,place_type_n_1h,0.0009434619641979224
+P2 vs P9,grid_type_n_1h,0.0008948120444074447
+P2 vs P9,tree_heat,0.0008857788707246072
+P2 vs P9,legacy_kw_fire,0.0008590962449943617
+P2 vs P9,legacy_kw_progress,0.0004615829620888689
+P2 vs P9,land_park_after_dark,0.0004329757075538509
+P2 vs P9,legacy_n_typegrid_30m,0.00039774628930899775
+P2 vs P9,legacy_n_ll_1h,0.00039243187518422923
+P2 vs P9,legacy_n_ll_10m,0.00038217436394916143
+P2 vs P9,calendar_game,0.00020070598293386863
+P2 vs P9,air_storm,0.00017950952042156132
+P2 vs P9,legacy_has_ll,0.0
+P2 vs P9,air_visibility,0.0
+P2 vs P9,air_dust,0.0
+P2 vs P9,air_rain_code,0.0
+P2 vs P9,ctx_visibility,0.0
+P2 vs P9,ctx_fire_wind,0.0
+P2 vs P9,geo_missing,0.0
+P2 vs P9,geo_outside,0.0
+P3 vs P4,Type,33.06223929912085
+P3 vs P4,Type + line,16.241756921168417
+P3 vs P4,Type + line + time,9.825386378797702
+P3 vs P4,Type + place,7.874038281792308
+P3 vs P4,Type + zone,6.517644464969635
+P3 vs P4,City activity in past 6 hours,2.259486671537161
+P3 vs P4,Type + line + repeat pattern,2.0544103268766776
+P3 vs P4,CallReceivedGroup_id,1.6731332428753374
+P3 vs P4,Day of year,1.0923026576638222
+P3 vs P4,Same type in past day,0.9981026905588805
+P3 vs P4,Reporting channel itself,0.9958048772532492
+P3 vs P4,CallReceivedType_id,0.8686597421765327
+P3 vs P4,channel_n,0.7237227968871593
+P3 vs P4,Time of day,0.6720969476737082
+P3 vs P4,place_prev_p4,0.6226595463231206
+P3 vs P4,place_total_calls_before,0.5675367654766887
+P3 vs P4,City activity in past hour,0.55663404148072
+P3 vs P4,channel_type_prior_7d,0.455788291990757
+P3 vs P4,place_prev_p3,0.44275271124206483
+P3 vs P4,legacy_s_prev_city,0.37770597357302904
+P3 vs P4,place_gap_since_officer_min,0.3714175755158067
+P3 vs P4,grid_n_7d,0.3408807551022619
+P3 vs P4,grid_type_prev_entry_delay_min,0.32603622041642666
+P3 vs P4,place_gap_min,0.3155030703637749
+P3 vs P4,place_prev_entry_delay_min,0.31155295646749437
+P3 vs P4,place_prev_p9,0.2712111393921077
+P3 vs P4,place_gap_since_911_min,0.26035260863136495
+P3 vs P4,incident_number_gap,0.2559648279566318
+P3 vs P4,Longitude,0.25191864976659417
+P3 vs P4,Timestamp out of order,0.2476134670432657
+P3 vs P4,place_gap_since_emergency_min,0.24352253961842507
+P3 vs P4,group_prior_7d,0.2360115023329854
+P3 vs P4,OccurrenceMonth,0.23169861803762615
+P3 vs P4,legacy_n_ll_365d,0.23049287521280348
+P3 vs P4,legacy_s_prev_grid,0.2293429421260953
+P3 vs P4,legacy_s_prev_ll,0.22616688127163798
+P3 vs P4,place_prev_p5,0.22479539620690048
+P3 vs P4,legacy_n_city_60m,0.22447983504389413
+P3 vs P4,place_gap_since_phone_min,0.21952659916132689
+P3 vs P4,legacy_n_grid_7d,0.2151669836603105
+P3 vs P4,prev_incident_p1,0.21462599281221628
+P3 vs P4,code_number,0.21454595489194614
+P3 vs P4,shift_n,0.19365823664702475
+P3 vs P4,minute_of_week,0.19224788760766387
+P3 vs P4,legacy_n_city_15m,0.1904910246375948
+P3 vs P4,grid_type_gap_min,0.189304729225114
+P3 vs P4,place_type_history_n,0.18475461238995194
+P3 vs P4,place_type_prev_entry_delay_min,0.181183110922575
+P3 vs P4,place_prev_p2,0.17464005725923926
+P3 vs P4,repeat_n,0.17361858987715095
+P3 vs P4,hour,0.16902680869679898
+P3 vs P4,Latitude,0.16389069170691073
+P3 vs P4,prev_incident_channel_code,0.1637381385080516
+P3 vs P4,legacy_n_zone_60m,0.16202752344543114
+P3 vs P4,CensusTractID_id,0.15446069499012083
+P3 vs P4,ReportBeat_id,0.15178731735795736
+P3 vs P4,place_prev_p6,0.15075020934455097
+P3 vs P4,since_previous_incident_min,0.1477634598268196
+P3 vs P4,code_suffix_code,0.13648028083844108
+P3 vs P4,InitialCaseTypeGroup_code,0.13165619410574436
+P3 vs P4,InitialCaseTypeTrans_code,0.129153938498348
+P3 vs P4,place_gap2_min,0.128847282147035
+P3 vs P4,channel_count,0.12790151592344046
+P3 vs P4,Grid_id,0.12430540524655953
+P3 vs P4,legacy_s_prev_typegrid,0.12165070720948278
+P3 vs P4,grid_type_prev_channel_code,0.12071906588971615
+P3 vs P4,air_prev_temp,0.11031196732074022
+P3 vs P4,ems_city30,0.10834661428816615
+P3 vs P4,code_family_code,0.10761600552359595
+P3 vs P4,place_type_prev_channel_code,0.09502978873206303
+P3 vs P4,Time since similar call here,0.09387026657350361
+P3 vs P4,place_type_n_7d,0.08412992802914232
+P3 vs P4,zone_n,0.08130688092205673
+P3 vs P4,channel_gap,0.07754105993080884
+P3 vs P4,place_prev_p1,0.07517486985307187
+P3 vs P4,tree_density,0.07184832729399203
+P3 vs P4,legacy_kw_property,0.06959906238625989
+P3 vs P4,place_n_7d,0.06680835818406194
+P3 vs P4,asu_in_session,0.06641631328966469
+P3 vs P4,legacy_n_lltype_365d,0.06555857602506875
+P3 vs P4,ems_trend,0.06529522268101572
+P3 vs P4,CharacterArea_id,0.06138658185955137
+P3 vs P4,place_prev_type_code,0.05892361112637445
+P3 vs P4,Zone_id,0.05868997820653021
+P3 vs P4,prev_incident_same_place,0.057016514940187335
+P3 vs P4,place_prev_channel_code,0.056204786786111065
+P3 vs P4,grid_n_6h,0.05602002303930931
+P3 vs P4,ReportDistrict_id,0.05133193015353754
+P3 vs P4,air_wind,0.05037649883888662
+P3 vs P4,legacy_n_type_60m,0.05021101766033098
+P3 vs P4,tree_wind,0.04918808140791952
+P3 vs P4,ems_local30,0.04746681870892643
+P3 vs P4,ems_local365,0.047290065907873206
+P3 vs P4,legacy_kw_traffic,0.047143663337919854
+P3 vs P4,grid_n_24h,0.04251608459162525
+P3 vs P4,legacy_kw_report,0.04243781420518644
+P3 vs P4,grid_type_n_7d,0.04066197652718983
+P3 vs P4,legacy_n_ll_30d,0.040370611008256674
+P3 vs P4,land_km2,0.040049625677056604
+P3 vs P4,legacy_kw_juvenile,0.036313599470304325
+P3 vs P4,air_gust,0.03393144719302654
+P3 vs P4,InitialCaseType_code,0.03132946859113872
+P3 vs P4,ems_local90,0.030644688638858494
+P3 vs P4,group_prior_1h,0.03001525963190943
+P3 vs P4,tree_heat,0.02730030484963208
+P3 vs P4,same_channel,0.02690826679463498
+P3 vs P4,PostalCode_id,0.02561474882531911
+P3 vs P4,air_rain6,0.02253117668442428
+P3 vs P4,legacy_kw_alarm,0.02244059952863608
+P3 vs P4,ems_target,0.021241571288555857
+P3 vs P4,type_fraction,0.020487701083766297
+P3 vs P4,place_n_24h,0.018882411801314447
+P3 vs P4,legacy_ct_suffixR,0.015988481158274226
+P3 vs P4,day_of_week,0.014861664974887388
+P3 vs P4,place_n_6h,0.013725678822083864
+P3 vs P4,phone_repeat,0.013679479591701236
+P3 vs P4,place_prev_same_type,0.011943941521167288
+P3 vs P4,place_prev2_same_type,0.010062059609481365
+P3 vs P4,prev_incident_same_grid,0.00858692801921279
+P3 vs P4,repeat_band,0.00833348978642334
+P3 vs P4,land_park_share,0.007468448136933147
+P3 vs P4,calendar_school,0.007434820530761499
+P3 vs P4,channel_type_prior_1h,0.006821408111136407
+P3 vs P4,place_n_1h,0.006683825719846936
+P3 vs P4,legacy_kw_violent,0.0065377399180306375
+P3 vs P4,legacy_kw_domestic,0.005497145489584908
+P3 vs P4,asu_home_game_day,0.005417730626504635
+P3 vs P4,grid_n_1h,0.005079015341834746
+P3 vs P4,air_rain,0.004888879397185519
+P3 vs P4,legacy_ct_is_alpha,0.004712370298875611
+P3 vs P4,legacy_n_grid_10m,0.004553797603875864
+P3 vs P4,grid_type_n_1h,0.004127963365078812
+P3 vs P4,prev_incident_same_type,0.004093777044545277
+P3 vs P4,grid_type_n_24h,0.003794550442762556
+P3 vs P4,legacy_n_typezone_30m,0.0037909363491053223
+P3 vs P4,legacy_kw_crisis,0.0035278629238746357
+P3 vs P4,air_visibility,0.0034668211155803874
+P3 vs P4,tree_rain,0.003041578354896046
+P3 vs P4,place_type_n_1h,0.002953344761408516
+P3 vs P4,is_holiday,0.002818449280312052
+P3 vs P4,legacy_kw_weapon,0.0024293879974237593
+P3 vs P4,place_type_n_24h,0.0022138298127174494
+P3 vs P4,grid_type_n_6h,0.0019660114376165434
+P3 vs P4,land_park_after_dark,0.0016709782066754995
+P3 vs P4,legacy_weekend,0.0012751409885822795
+P3 vs P4,place_type_n_6h,0.0011849488255393226
+P3 vs P4,ctx_wet,0.0007599676573590841
+P3 vs P4,legacy_n_ll_1h,0.00037180115549517717
+P3 vs P4,legacy_kw_fire,0.00035644186391436955
+P3 vs P4,calendar_holiday,0.0003418135279389389
+P3 vs P4,legacy_n_ll_10m,0.00033680594606266817
+P3 vs P4,legacy_n_typegrid_30m,0.00024261691373794742
+P3 vs P4,legacy_kw_injury,0.00019622956199327746
+P3 vs P4,legacy_kw_progress,0.00012972003287359255
+P3 vs P4,calendar_game,0.00010832443103936383
+P3 vs P4,legacy_has_ll,0.0
+P3 vs P4,air_dust,0.0
+P3 vs P4,air_storm,0.0
+P3 vs P4,air_rain_code,0.0
+P3 vs P4,ctx_visibility,0.0
+P3 vs P4,ctx_fire_wind,0.0
+P3 vs P4,geo_missing,0.0
+P3 vs P4,geo_outside,0.0
+P3 vs P5,Type,32.519346014538314
+P3 vs P5,Type + line,14.6142468159087
+P3 vs P5,Type + line + time,13.372029038146138
+P3 vs P5,Type + place,7.479979423922487
+P3 vs P5,Type + zone,6.536557027720846
+P3 vs P5,Type + line + repeat pattern,1.904076189151965
+P3 vs P5,City activity in past 6 hours,1.4462964190170169
+P3 vs P5,place_prev_p5,1.086765268817544
+P3 vs P5,place_total_calls_before,1.08046443015337
+P3 vs P5,place_prev_p6,0.9159258222207427
+P3 vs P5,legacy_s_prev_ll,0.7347520287148654
+P3 vs P5,Day of year,0.7105503655038774
+P3 vs P5,place_prev_p3,0.7089494233950973
+P3 vs P5,place_gap_since_emergency_min,0.705470341257751
+P3 vs P5,Same type in past day,0.6858598701655864
+P3 vs P5,place_gap_min,0.6825060900300741
+P3 vs P5,Reporting channel itself,0.57090107165277
+P3 vs P5,Time of day,0.5605196352116764
+P3 vs P5,place_prev_p4,0.5269187954254448
+P3 vs P5,CallReceivedGroup_id,0.4571314833592623
+P3 vs P5,legacy_s_prev_grid,0.42595346202142537
+P3 vs P5,grid_type_prev_entry_delay_min,0.3846052000299096
+P3 vs P5,Timestamp out of order,0.37677340977825224
+P3 vs P5,channel_type_prior_7d,0.3549444191157818
+P3 vs P5,legacy_n_ll_365d,0.3474663232918829
+P3 vs P5,place_gap_since_phone_min,0.3435695562511682
+P3 vs P5,place_gap_since_911_min,0.3427841372322291
+P3 vs P5,City activity in past hour,0.339031845331192
+P3 vs P5,place_prev_entry_delay_min,0.2993536274880171
+P3 vs P5,Longitude,0.2955462383106351
+P3 vs P5,prev_incident_p1,0.28807985479943454
+P3 vs P5,group_prior_7d,0.2766816783696413
+P3 vs P5,place_gap2_min,0.2602213171776384
+P3 vs P5,place_type_history_n,0.25781832751818
+P3 vs P5,code_suffix_code,0.23850980959832668
+P3 vs P5,place_prev_p2,0.23663177865091709
+P3 vs P5,legacy_s_prev_city,0.23521506716497242
+P3 vs P5,place_type_prev_entry_delay_min,0.2314492925070226
+P3 vs P5,Latitude,0.2298782777506858
+P3 vs P5,legacy_n_city_15m,0.22447750647552311
+P3 vs P5,grid_type_gap_min,0.21204770426265895
+P3 vs P5,since_previous_incident_min,0.2050894305575639
+P3 vs P5,place_gap_since_officer_min,0.2044096915051341
+P3 vs P5,grid_n_7d,0.20279041840694845
+P3 vs P5,minute_of_week,0.1990292246919125
+P3 vs P5,OccurrenceMonth,0.19786538544576615
+P3 vs P5,code_number,0.18727362994104624
+P3 vs P5,Time since similar call here,0.18456737557426092
+P3 vs P5,Grid_id,0.18203752901172265
+P3 vs P5,place_prev_p1,0.17493294196901843
+P3 vs P5,place_prev_channel_code,0.1646372830728069
+P3 vs P5,channel_n,0.16268738126382232
+P3 vs P5,InitialCaseTypeGroup_code,0.15873053518589586
+P3 vs P5,incident_number_gap,0.1585682745790109
+P3 vs P5,code_family_code,0.1532235834747553
+P3 vs P5,legacy_n_lltype_365d,0.14528490483644416
+P3 vs P5,hour,0.12960523611400276
+P3 vs P5,place_prev_type_code,0.1279804422520101
+P3 vs P5,channel_count,0.1268805991858244
+P3 vs P5,legacy_n_ll_30d,0.12247148086316884
+P3 vs P5,CallReceivedType_id,0.12001783167943357
+P3 vs P5,legacy_n_city_60m,0.11359315476147458
+P3 vs P5,shift_n,0.11289006774313746
+P3 vs P5,legacy_s_prev_typegrid,0.11209157994017005
+P3 vs P5,grid_type_prev_channel_code,0.11112007522024213
+P3 vs P5,ems_city30,0.1107932268641889
+P3 vs P5,prev_incident_channel_code,0.10724802769254893
+P3 vs P5,legacy_n_grid_7d,0.1072270532604307
+P3 vs P5,place_prev_p9,0.10569904517615214
+P3 vs P5,PostalCode_id,0.10390404885401949
+P3 vs P5,CensusTractID_id,0.09996189724188298
+P3 vs P5,zone_n,0.09878713102079928
+P3 vs P5,CharacterArea_id,0.0958880270482041
+P3 vs P5,InitialCaseTypeTrans_code,0.09095976169919595
+P3 vs P5,legacy_kw_property,0.08986712431942577
+P3 vs P5,ReportBeat_id,0.08506006276002154
+P3 vs P5,prev_incident_same_place,0.08228107914328574
+P3 vs P5,InitialCaseType_code,0.0812470979290083
+P3 vs P5,repeat_n,0.08007160073611885
+P3 vs P5,air_gust,0.07836626982316375
+P3 vs P5,Zone_id,0.07251846190774813
+P3 vs P5,ems_trend,0.06363783474080263
+P3 vs P5,channel_gap,0.0627911196788773
+P3 vs P5,place_n_7d,0.05642619909485802
+P3 vs P5,land_km2,0.05502066388726234
+P3 vs P5,place_type_prev_channel_code,0.053759669390274205
+P3 vs P5,tree_density,0.053758468944579356
+P3 vs P5,ems_local90,0.052661423338577144
+P3 vs P5,asu_in_session,0.05140458594541997
+P3 vs P5,legacy_n_type_60m,0.04681011539651081
+P3 vs P5,tree_wind,0.04675076983403414
+P3 vs P5,ems_local365,0.04461413214448839
+P3 vs P5,grid_n_24h,0.043503627966856584
+P3 vs P5,ReportDistrict_id,0.04209531145170331
+P3 vs P5,air_prev_temp,0.03918495133984834
+P3 vs P5,legacy_n_zone_60m,0.03309508781239856
+P3 vs P5,place_type_n_7d,0.0327311844448559
+P3 vs P5,place_n_24h,0.03083297969715204
+P3 vs P5,legacy_kw_traffic,0.03069117169070523
+P3 vs P5,ems_local30,0.026440790970809754
+P3 vs P5,legacy_kw_alarm,0.025209610206729845
+P3 vs P5,place_prev2_same_type,0.021530837766476907
+P3 vs P5,grid_n_6h,0.021410009925602935
+P3 vs P5,grid_type_n_7d,0.019746446116187144
+P3 vs P5,legacy_kw_report,0.019616052954006587
+P3 vs P5,group_prior_1h,0.01937315968098119
+P3 vs P5,is_holiday,0.01812556817458244
+P3 vs P5,day_of_week,0.017246609153517053
+P3 vs P5,type_fraction,0.016851612308528274
+P3 vs P5,land_park_share,0.01559046300826594
+P3 vs P5,air_wind,0.014961044420488179
+P3 vs P5,place_prev_same_type,0.01463378367043333
+P3 vs P5,grid_n_1h,0.012648878237087047
+P3 vs P5,same_channel,0.012500027078203857
+P3 vs P5,phone_repeat,0.010769536296493241
+P3 vs P5,legacy_kw_juvenile,0.00842738357371786
+P3 vs P5,repeat_band,0.008125448071950814
+P3 vs P5,legacy_kw_violent,0.007953518135536797
+P3 vs P5,legacy_ct_is_alpha,0.007282572258645813
+P3 vs P5,legacy_n_grid_10m,0.007168692565755919
+P3 vs P5,legacy_kw_crisis,0.006961938946915324
+P3 vs P5,calendar_school,0.006383185711456462
+P3 vs P5,place_n_6h,0.006279270528466441
+P3 vs P5,legacy_ct_suffixR,0.006071123432775494
+P3 vs P5,legacy_n_typezone_30m,0.005592054232693044
+P3 vs P5,prev_incident_same_type,0.0052194781637808765
+P3 vs P5,tree_heat,0.005107185337692498
+P3 vs P5,channel_type_prior_1h,0.004494089225772768
+P3 vs P5,prev_incident_same_grid,0.004038556215164134
+P3 vs P5,ems_target,0.004031452277558855
+P3 vs P5,tree_rain,0.003635499670053832
+P3 vs P5,calendar_holiday,0.0030279621350928205
+P3 vs P5,place_n_1h,0.002818209197357646
+P3 vs P5,grid_type_n_24h,0.0024126775201693813
+P3 vs P5,place_type_n_1h,0.0022384919138858095
+P3 vs P5,air_rain6,0.002148863823094871
+P3 vs P5,legacy_kw_domestic,0.0019002608044331735
+P3 vs P5,air_rain,0.0018496201009838842
+P3 vs P5,legacy_kw_weapon,0.0017322939434265547
+P3 vs P5,place_type_n_24h,0.0017271175454425245
+P3 vs P5,asu_home_game_day,0.0016551655343164382
+P3 vs P5,legacy_weekend,0.001588926028489368
+P3 vs P5,land_park_after_dark,0.0012106397916795684
+P3 vs P5,grid_type_n_6h,0.001020413880041815
+P3 vs P5,legacy_kw_fire,0.0007796570916340783
+P3 vs P5,legacy_n_ll_10m,0.0005066696060112008
+P3 vs P5,place_type_n_6h,0.0004561182665554497
+P3 vs P5,legacy_n_ll_1h,0.0004432477998079775
+P3 vs P5,grid_type_n_1h,0.00039365254315271153
+P3 vs P5,ctx_wet,0.00029784635353280464
+P3 vs P5,legacy_kw_injury,0.0002102364999245765
+P3 vs P5,air_visibility,0.00018337871279072715
+P3 vs P5,legacy_n_typegrid_30m,0.00010160074202758548
+P3 vs P5,calendar_game,7.910779390840615e-05
+P3 vs P5,legacy_kw_progress,7.241996877382916e-05
+P3 vs P5,ctx_fire_wind,7.751827126867283e-06
+P3 vs P5,legacy_has_ll,0.0
+P3 vs P5,air_dust,0.0
+P3 vs P5,air_storm,0.0
+P3 vs P5,air_rain_code,0.0
+P3 vs P5,ctx_visibility,0.0
+P3 vs P5,geo_missing,0.0
+P3 vs P5,geo_outside,0.0
+P3 vs P6,Type + line,12.053067322354764
+P3 vs P6,Type,10.633848114870487
+P3 vs P6,Type + place,9.103454687749036
+P3 vs P6,Type + line + time,8.247893657535315
+P3 vs P6,Type + line + repeat pattern,6.9433023212477565
+P3 vs P6,Timestamp out of order,5.572041928768158
+P3 vs P6,Reporting channel itself,5.414066657423973
+P3 vs P6,Type + zone,2.954121098271571
+P3 vs P6,Time since similar call here,2.914592060726136
+P3 vs P6,repeat_n,2.4451199769973755
+P3 vs P6,legacy_s_prev_city,2.079267095774412
+P3 vs P6,since_previous_incident_min,1.7032179236412048
+P3 vs P6,place_gap_min,1.1408475525677204
+P3 vs P6,grid_type_gap_min,1.126907437108457
+P3 vs P6,shift_n,0.9840294299647212
+P3 vs P6,Time of day,0.9797588288784027
+P3 vs P6,legacy_s_prev_typegrid,0.9539466314017772
+P3 vs P6,City activity in past 6 hours,0.9452006937935948
+P3 vs P6,Day of year,0.9195927400141954
+P3 vs P6,legacy_s_prev_ll,0.845929865958169
+P3 vs P6,prev_incident_channel_code,0.6399129470810294
+P3 vs P6,legacy_n_ll_30d,0.6341378533979878
+P3 vs P6,place_gap_since_officer_min,0.6314727836288512
+P3 vs P6,place_prev_p6,0.5943531370721757
+P3 vs P6,grid_type_prev_channel_code,0.5926416120491922
+P3 vs P6,Latitude,0.5778924752958119
+P3 vs P6,place_gap_since_emergency_min,0.5721063483506441
+P3 vs P6,place_type_prev_entry_delay_min,0.5716152794193476
+P3 vs P6,CallReceivedType_id,0.543005483224988
+P3 vs P6,place_type_history_n,0.5285652726888657
+P3 vs P6,place_prev_p3,0.48240557266399264
+P3 vs P6,prev_incident_p1,0.4713576305657625
+P3 vs P6,place_type_n_7d,0.45746964262798423
+P3 vs P6,phone_repeat,0.4458976490423083
+P3 vs P6,place_prev_channel_code,0.43908969196490943
+P3 vs P6,place_prev_entry_delay_min,0.4390441030263901
+P3 vs P6,place_prev_p1,0.43225589813664556
+P3 vs P6,place_total_calls_before,0.42396437376737595
+P3 vs P6,zone_n,0.4034674451686442
+P3 vs P6,place_gap_since_phone_min,0.382734366459772
+P3 vs P6,place_prev_p9,0.3810774509329349
+P3 vs P6,place_gap_since_911_min,0.37041160883381963
+P3 vs P6,minute_of_week,0.35136318393051624
+P3 vs P6,legacy_n_city_15m,0.34206500044092536
+P3 vs P6,Same type in past day,0.3271512717474252
+P3 vs P6,legacy_s_prev_grid,0.3221814977005124
+P3 vs P6,legacy_n_ll_365d,0.3002121374011039
+P3 vs P6,CallReceivedGroup_id,0.2949650774244219
+P3 vs P6,code_number,0.2941928224172443
+P3 vs P6,Longitude,0.28580565098673105
+P3 vs P6,Grid_id,0.26796620595268905
+P3 vs P6,grid_type_prev_entry_delay_min,0.26115691289305687
+P3 vs P6,place_prev_p5,0.256622021086514
+P3 vs P6,City activity in past hour,0.25477690203115344
+P3 vs P6,grid_n_7d,0.2447945293970406
+P3 vs P6,code_family_code,0.23827417427673933
+P3 vs P6,legacy_n_lltype_365d,0.23734459030674768
+P3 vs P6,ems_city30,0.23610001429915425
+P3 vs P6,asu_in_session,0.22587289568036795
+P3 vs P6,channel_count,0.21309866476804018
+P3 vs P6,place_prev_p2,0.21191970817744732
+P3 vs P6,InitialCaseTypeGroup_code,0.20989496179390696
+P3 vs P6,place_prev_same_type,0.20978674030629915
+P3 vs P6,place_prev2_same_type,0.2048783676000312
+P3 vs P6,hour,0.20238824863918123
+P3 vs P6,place_gap2_min,0.20165447238832712
+P3 vs P6,channel_gap,0.19868278480134904
+P3 vs P6,place_type_prev_channel_code,0.18614109011832625
+P3 vs P6,legacy_n_grid_7d,0.1792126455111429
+P3 vs P6,place_prev_type_code,0.1780779589898884
+P3 vs P6,legacy_n_typezone_30m,0.17216942951199599
+P3 vs P6,group_prior_7d,0.17012183088809252
+P3 vs P6,InitialCaseTypeTrans_code,0.16848441865295172
+P3 vs P6,place_prev_p4,0.15677067346405238
+P3 vs P6,CensusTractID_id,0.1538071861723438
+P3 vs P6,InitialCaseType_code,0.147754761390388
+P3 vs P6,channel_n,0.1476500374265015
+P3 vs P6,legacy_kw_property,0.1475922055542469
+P3 vs P6,air_gust,0.1297618020325899
+P3 vs P6,legacy_n_type_60m,0.12934216507710516
+P3 vs P6,air_prev_temp,0.12875520251691341
+P3 vs P6,ReportBeat_id,0.12764805438928306
+P3 vs P6,channel_type_prior_7d,0.12007084675133228
+P3 vs P6,code_suffix_code,0.11362352658761664
+P3 vs P6,incident_number_gap,0.11233638500561938
+P3 vs P6,place_n_7d,0.09715659424546175
+P3 vs P6,ems_local365,0.0883360297884792
+P3 vs P6,OccurrenceMonth,0.08298865478718653
+P3 vs P6,grid_type_n_7d,0.07845426880521698
+P3 vs P6,ems_trend,0.07748559885658322
+P3 vs P6,legacy_n_city_60m,0.07712214655475691
+P3 vs P6,CharacterArea_id,0.07705901807639748
+P3 vs P6,land_km2,0.07560096937231718
+P3 vs P6,legacy_n_zone_60m,0.07477806869428603
+P3 vs P6,repeat_band,0.07406996557256207
+P3 vs P6,ReportDistrict_id,0.07232506055152044
+P3 vs P6,ems_local30,0.06791573530063032
+P3 vs P6,place_type_n_24h,0.06425677437800914
+P3 vs P6,prev_incident_same_place,0.06201181976939551
+P3 vs P6,Zone_id,0.060414684005081654
+P3 vs P6,air_wind,0.05814596638083458
+P3 vs P6,grid_n_24h,0.05661889718612656
+P3 vs P6,place_n_24h,0.04571216169279069
+P3 vs P6,ems_local90,0.04085053142625838
+P3 vs P6,legacy_kw_alarm,0.04029014246498263
+P3 vs P6,PostalCode_id,0.038424683385528624
+P3 vs P6,legacy_kw_violent,0.038013019660866114
+P3 vs P6,legacy_kw_traffic,0.036613966934964985
+P3 vs P6,place_type_n_6h,0.034845895504986395
+P3 vs P6,tree_density,0.034785535302944474
+P3 vs P6,same_channel,0.033214435912668705
+P3 vs P6,calendar_school,0.032853067852556705
+P3 vs P6,legacy_ct_suffixR,0.03263097143644699
+P3 vs P6,grid_n_6h,0.029704476095503196
+P3 vs P6,prev_incident_same_type,0.027940327025135048
+P3 vs P6,tree_wind,0.026638740266207602
+P3 vs P6,day_of_week,0.025480852207692806
+P3 vs P6,legacy_kw_juvenile,0.022246098661526045
+P3 vs P6,place_n_6h,0.020734033350890968
+P3 vs P6,group_prior_1h,0.018859128816984594
+P3 vs P6,grid_type_n_24h,0.01460069119639229
+P3 vs P6,legacy_ct_is_alpha,0.013636260438943282
+P3 vs P6,grid_type_n_6h,0.013485168616170993
+P3 vs P6,type_fraction,0.012379773092106914
+P3 vs P6,legacy_kw_report,0.009735502178045861
+P3 vs P6,is_holiday,0.009711036458611488
+P3 vs P6,legacy_kw_domestic,0.007568180973635207
+P3 vs P6,land_park_share,0.006282130634644999
+P3 vs P6,tree_heat,0.005488739116117357
+P3 vs P6,grid_n_1h,0.0050622214239410815
+P3 vs P6,legacy_kw_crisis,0.004125982686673523
+P3 vs P6,ems_target,0.00411824278126005
+P3 vs P6,air_rain6,0.003903004093444906
+P3 vs P6,place_type_n_1h,0.0037259066593833268
+P3 vs P6,channel_type_prior_1h,0.003180339146638289
+P3 vs P6,air_rain,0.002844856702722609
+P3 vs P6,legacy_n_grid_10m,0.002771455197034811
+P3 vs P6,legacy_weekend,0.0021242032453301363
+P3 vs P6,legacy_kw_weapon,0.0016264671820636065
+P3 vs P6,grid_type_n_1h,0.0015347512091352653
+P3 vs P6,calendar_holiday,0.0013131574924045706
+P3 vs P6,prev_incident_same_grid,0.001223039875640097
+P3 vs P6,legacy_kw_injury,0.0011398550186640932
+P3 vs P6,tree_rain,0.0010144526859221512
+P3 vs P6,asu_home_game_day,0.0008140325350041165
+P3 vs P6,legacy_n_typegrid_30m,0.0007781216436342218
+P3 vs P6,legacy_kw_fire,0.0006987440113874753
+P3 vs P6,land_park_after_dark,0.000629116208074265
+P3 vs P6,legacy_n_ll_10m,0.00046025512165215327
+P3 vs P6,place_n_1h,0.000450334298875532
+P3 vs P6,ctx_wet,0.0004432575824466767
+P3 vs P6,legacy_n_ll_1h,0.00036134494848738535
+P3 vs P6,calendar_game,0.00033212018115591485
+P3 vs P6,legacy_kw_progress,0.0002775945957864678
+P3 vs P6,air_visibility,2.913127104875457e-05
+P3 vs P6,legacy_has_ll,0.0
+P3 vs P6,air_dust,0.0
+P3 vs P6,air_storm,0.0
+P3 vs P6,air_rain_code,0.0
+P3 vs P6,ctx_visibility,0.0
+P3 vs P6,ctx_fire_wind,0.0
+P3 vs P6,geo_missing,0.0
+P3 vs P6,geo_outside,0.0
+P3 vs P9,Type,35.761536418052856
+P3 vs P9,Type + line + time,11.496605740045197
+P3 vs P9,Type + line,9.930718434043229
+P3 vs P9,Type + place,8.335088452324271
+P3 vs P9,Type + zone,3.9513679479714483
+P3 vs P9,channel_n,3.231095813214779
+P3 vs P9,City activity in past 6 hours,2.0338825583457947
+P3 vs P9,Type + line + repeat pattern,1.3000165963894688
+P3 vs P9,Day of year,0.92499930690974
+P3 vs P9,CallReceivedGroup_id,0.858114537084475
+P3 vs P9,Same type in past day,0.8193749128840863
+P3 vs P9,place_total_calls_before,0.7590662515722215
+P3 vs P9,place_prev_p6,0.7180998767726123
+P3 vs P9,place_prev_p9,0.7157683130353689
+P3 vs P9,Reporting channel itself,0.6915450103115289
+P3 vs P9,group_prior_7d,0.6530989687889814
+P3 vs P9,legacy_s_prev_grid,0.5048404335975647
+P3 vs P9,legacy_n_lltype_365d,0.4985410030931233
+P3 vs P9,Time of day,0.49423385621048505
+P3 vs P9,code_number,0.4705501407152041
+P3 vs P9,grid_type_gap_min,0.46523682051338255
+P3 vs P9,City activity in past hour,0.4453944971319288
+P3 vs P9,channel_count,0.4002755393739789
+P3 vs P9,Timestamp out of order,0.3993739008437842
+P3 vs P9,place_type_prev_entry_delay_min,0.3975460061337799
+P3 vs P9,place_prev_p4,0.3805018807761371
+P3 vs P9,place_prev_type_code,0.36989100789651275
+P3 vs P9,grid_type_prev_entry_delay_min,0.3670648466795683
+P3 vs P9,grid_type_n_7d,0.3608173623797483
+P3 vs P9,prev_incident_p1,0.3584514474496245
+P3 vs P9,legacy_n_ll_365d,0.354454850545153
+P3 vs P9,Latitude,0.3544453459326178
+P3 vs P9,minute_of_week,0.3541854948271066
+P3 vs P9,legacy_s_prev_city,0.31990758678875864
+P3 vs P9,place_gap_since_emergency_min,0.30213972786441445
+P3 vs P9,grid_n_7d,0.28842863044701517
+P3 vs P9,place_type_history_n,0.27809209446422756
+P3 vs P9,code_suffix_code,0.27544006740208715
+P3 vs P9,InitialCaseType_code,0.2669139946810901
+P3 vs P9,OccurrenceMonth,0.2657973812601995
+P3 vs P9,code_family_code,0.2545762383379042
+P3 vs P9,ReportBeat_id,0.25081339303869754
+P3 vs P9,ReportDistrict_id,0.24725826433859763
+P3 vs P9,place_gap_since_officer_min,0.2368715640623122
+P3 vs P9,shift_n,0.2368092769756913
+P3 vs P9,place_gap_since_phone_min,0.22716635232791305
+P3 vs P9,place_gap_min,0.21848861523903906
+P3 vs P9,place_type_n_7d,0.20766932214610279
+P3 vs P9,CallReceivedType_id,0.2048142640851438
+P3 vs P9,legacy_s_prev_typegrid,0.20424330607056618
+P3 vs P9,place_gap2_min,0.19947996363043785
+P3 vs P9,place_prev_entry_delay_min,0.19769850955344734
+P3 vs P9,Longitude,0.19699663575738668
+P3 vs P9,place_prev_p5,0.1949255041545257
+P3 vs P9,place_gap_since_911_min,0.18753906129859388
+P3 vs P9,incident_number_gap,0.18745896371547133
+P3 vs P9,zone_n,0.18411445803940296
+P3 vs P9,place_prev_p3,0.1836432699346915
+P3 vs P9,since_previous_incident_min,0.1822190857492387
+P3 vs P9,legacy_n_city_60m,0.1815855469321832
+P3 vs P9,InitialCaseTypeGroup_code,0.17881602840498087
+P3 vs P9,CensusTractID_id,0.17857659317087382
+P3 vs P9,place_prev_p1,0.1714558764360845
+P3 vs P9,ems_city30,0.1659607486799359
+P3 vs P9,Time since similar call here,0.16382448736112562
+P3 vs P9,CharacterArea_id,0.15972710255300626
+P3 vs P9,legacy_n_grid_7d,0.1591361187165603
+P3 vs P9,legacy_n_city_15m,0.1514449306996539
+P3 vs P9,Grid_id,0.15062931831926107
+P3 vs P9,channel_type_prior_7d,0.13695485796779394
+P3 vs P9,place_prev_p2,0.1362938726088032
+P3 vs P9,legacy_kw_property,0.13410828255655358
+P3 vs P9,grid_n_24h,0.12888492015190423
+P3 vs P9,legacy_s_prev_ll,0.12186614971142262
+P3 vs P9,hour,0.11302867636550218
+P3 vs P9,PostalCode_id,0.11174186941934747
+P3 vs P9,ems_local365,0.10632917121984063
+P3 vs P9,prev_incident_channel_code,0.10301572736352682
+P3 vs P9,legacy_n_ll_30d,0.09556262276601046
+P3 vs P9,legacy_kw_traffic,0.0947780697242706
+P3 vs P9,place_n_7d,0.09337920864345506
+P3 vs P9,asu_in_session,0.0907548371469602
+P3 vs P9,channel_gap,0.09063116298057139
+P3 vs P9,InitialCaseTypeTrans_code,0.08468714385526255
+P3 vs P9,tree_density,0.08380602649413048
+P3 vs P9,grid_type_prev_channel_code,0.08264375338330864
+P3 vs P9,place_n_24h,0.08259455335792153
+P3 vs P9,ems_trend,0.07775337994098662
+P3 vs P9,group_prior_1h,0.07609107485041022
+P3 vs P9,grid_type_n_24h,0.0753861333723762
+P3 vs P9,air_wind,0.06069402163848281
+P3 vs P9,prev_incident_same_place,0.059481797448825084
+P3 vs P9,place_prev_channel_code,0.05670874728821218
+P3 vs P9,land_km2,0.0552520005730912
+P3 vs P9,ems_local90,0.05516919970978051
+P3 vs P9,Zone_id,0.0544581696158275
+P3 vs P9,air_gust,0.053641297621652484
+P3 vs P9,legacy_n_type_60m,0.04614870861405507
+P3 vs P9,ems_local30,0.045776402927003794
+P3 vs P9,legacy_n_zone_60m,0.045252595009515055
+P3 vs P9,repeat_n,0.04235233768122271
+P3 vs P9,place_type_prev_channel_code,0.04108235708554275
+P3 vs P9,tree_wind,0.039257798111066215
+P3 vs P9,grid_n_6h,0.0340718628722243
+P3 vs P9,air_prev_temp,0.03125411504879594
+P3 vs P9,type_fraction,0.031109597766771913
+P3 vs P9,grid_n_1h,0.03082104289205745
+P3 vs P9,legacy_ct_is_alpha,0.025207405504261256
+P3 vs P9,day_of_week,0.023205780365969986
+P3 vs P9,place_prev_same_type,0.019711773078597613
+P3 vs P9,legacy_n_typezone_30m,0.01816661574412137
+P3 vs P9,calendar_school,0.01808519341284409
+P3 vs P9,place_n_6h,0.016085429830127392
+P3 vs P9,same_channel,0.014078389736823736
+P3 vs P9,place_prev2_same_type,0.01239526358403964
+P3 vs P9,place_n_1h,0.01185637792377747
+P3 vs P9,legacy_kw_alarm,0.011434831154474521
+P3 vs P9,repeat_band,0.009366874161059968
+P3 vs P9,place_type_n_24h,0.007306472820346242
+P3 vs P9,land_park_share,0.0071263375284615895
+P3 vs P9,channel_type_prior_1h,0.006487240927526727
+P3 vs P9,ems_target,0.006487129532615653
+P3 vs P9,phone_repeat,0.0062993158867357115
+P3 vs P9,legacy_kw_juvenile,0.004839921754609121
+P3 vs P9,legacy_kw_domestic,0.004796880581352524
+P3 vs P9,legacy_kw_violent,0.004670920520254639
+P3 vs P9,asu_home_game_day,0.004569324621115811
+P3 vs P9,legacy_ct_suffixR,0.004426541966381591
+P3 vs P9,legacy_n_grid_10m,0.004395024254336022
+P3 vs P9,tree_heat,0.004218088448396883
+P3 vs P9,legacy_kw_report,0.004048967399285175
+P3 vs P9,legacy_weekend,0.0038819358851469588
+P3 vs P9,is_holiday,0.003472899180678723
+P3 vs P9,air_rain6,0.00313420694146771
+P3 vs P9,air_rain,0.003038538256078027
+P3 vs P9,place_type_n_1h,0.0024915824924391927
+P3 vs P9,prev_incident_same_type,0.0022323602306641983
+P3 vs P9,legacy_kw_crisis,0.0021667006831194158
+P3 vs P9,grid_type_n_6h,0.0019556057841327856
+P3 vs P9,prev_incident_same_grid,0.0017645807320150197
+P3 vs P9,place_type_n_6h,0.001755379137193813
+P3 vs P9,land_park_after_dark,0.0010607520744088104
+P3 vs P9,calendar_holiday,0.0009272136958315967
+P3 vs P9,grid_type_n_1h,0.0005668870749673259
+P3 vs P9,legacy_kw_weapon,0.0005208170483257389
+P3 vs P9,legacy_kw_injury,0.0003723930175283385
+P3 vs P9,legacy_n_ll_10m,0.0003383481653145281
+P3 vs P9,legacy_n_typegrid_30m,0.000312861714292012
+P3 vs P9,tree_rain,0.000282982172393531
+P3 vs P9,ctx_wet,0.00023428725489793578
+P3 vs P9,legacy_kw_fire,0.0002115118504377733
+P3 vs P9,legacy_n_ll_1h,0.00017743860126984143
+P3 vs P9,calendar_game,6.146564123810093e-05
+P3 vs P9,legacy_kw_progress,5.8053442899108625e-05
+P3 vs P9,air_visibility,4.5529003500632825e-05
+P3 vs P9,legacy_has_ll,0.0
+P3 vs P9,air_dust,0.0
+P3 vs P9,air_storm,0.0
+P3 vs P9,air_rain_code,0.0
+P3 vs P9,ctx_visibility,0.0
+P3 vs P9,ctx_fire_wind,0.0
+P3 vs P9,geo_missing,0.0
+P3 vs P9,geo_outside,0.0
+P4 vs P5,Type,41.45080905180657
+P4 vs P5,Type + line,9.503120590001345
+P4 vs P5,Type + line + time,9.344612450455315
+P4 vs P5,Type + zone,7.751192060764879
+P4 vs P5,Type + place,6.7507194803329185
+P4 vs P5,Type + line + repeat pattern,1.6367010769899935
+P4 vs P5,place_prev_p5,1.2840661406517029
+P4 vs P5,City activity in past 6 hours,1.232095055282116
+P4 vs P5,place_prev_p4,1.0621533934026957
+P4 vs P5,place_total_calls_before,0.9110308587551117
+P4 vs P5,place_prev_p6,0.8096316740848124
+P4 vs P5,CallReceivedGroup_id,0.8031734088435769
+P4 vs P5,Day of year,0.6917821967508644
+P4 vs P5,legacy_s_prev_ll,0.5966185489669442
+P4 vs P5,CallReceivedType_id,0.5713082263246179
+P4 vs P5,place_gap_since_emergency_min,0.5542287155985832
+P4 vs P5,place_gap_min,0.5392752629704773
+P4 vs P5,channel_n,0.5293630715459585
+P4 vs P5,Reporting channel itself,0.4990926219616085
+P4 vs P5,Time of day,0.47190083749592304
+P4 vs P5,City activity in past hour,0.44355585565790534
+P4 vs P5,legacy_s_prev_grid,0.4039734285324812
+P4 vs P5,place_prev_entry_delay_min,0.3930343978572637
+P4 vs P5,grid_type_prev_entry_delay_min,0.38381658331491053
+P4 vs P5,legacy_n_ll_365d,0.3780743961688131
+P4 vs P5,place_gap_since_officer_min,0.3632979013491422
+P4 vs P5,Same type in past day,0.36139971180818975
+P4 vs P5,place_type_prev_entry_delay_min,0.331712044775486
+P4 vs P5,place_gap_since_911_min,0.3277839082293212
+P4 vs P5,code_suffix_code,0.3264720116276294
+P4 vs P5,Longitude,0.3010275608394295
+P4 vs P5,place_prev_p9,0.28635750454850495
+P4 vs P5,place_prev_p3,0.2572142593562603
+P4 vs P5,channel_type_prior_7d,0.23806281946599483
+P4 vs P5,grid_n_7d,0.22980071255005896
+P4 vs P5,code_number,0.2245232418645173
+P4 vs P5,place_gap_since_phone_min,0.21962755778804421
+P4 vs P5,place_gap2_min,0.21540658990852535
+P4 vs P5,group_prior_7d,0.20858387555927038
+P4 vs P5,Timestamp out of order,0.2036920264363289
+P4 vs P5,since_previous_incident_min,0.20233574253506958
+P4 vs P5,OccurrenceMonth,0.2003173356933985
+P4 vs P5,place_prev_p1,0.19983834621962157
+P4 vs P5,legacy_s_prev_city,0.1911477425601333
+P4 vs P5,incident_number_gap,0.19043803913518786
+P4 vs P5,minute_of_week,0.1898753991117701
+P4 vs P5,grid_type_prev_channel_code,0.1866042425390333
+P4 vs P5,Time since similar call here,0.18504055193625388
+P4 vs P5,legacy_n_city_15m,0.1753471398260444
+P4 vs P5,legacy_n_city_60m,0.17265282363223378
+P4 vs P5,place_prev_p2,0.16324059525504708
+P4 vs P5,prev_incident_p1,0.16043730918318033
+P4 vs P5,shift_n,0.1598610479850322
+P4 vs P5,InitialCaseTypeGroup_code,0.1595671923132613
+P4 vs P5,Grid_id,0.15856167243327945
+P4 vs P5,CharacterArea_id,0.1550883293384686
+P4 vs P5,grid_type_gap_min,0.14114948431961238
+P4 vs P5,place_type_history_n,0.13428799016401172
+P4 vs P5,legacy_n_grid_7d,0.1311263538664207
+P4 vs P5,Latitude,0.12899017066229135
+P4 vs P5,legacy_n_lltype_365d,0.12738037726376203
+P4 vs P5,legacy_n_zone_60m,0.12053114257287234
+P4 vs P5,CensusTractID_id,0.11805368447676301
+P4 vs P5,place_prev_type_code,0.11543674592394382
+P4 vs P5,place_prev_channel_code,0.11461698659695685
+P4 vs P5,repeat_n,0.10760856908746064
+P4 vs P5,legacy_n_ll_30d,0.106228215736337
+P4 vs P5,channel_count,0.10358116251882166
+P4 vs P5,place_type_prev_channel_code,0.10200012195855378
+P4 vs P5,air_gust,0.10156994545832276
+P4 vs P5,legacy_s_prev_typegrid,0.09476571367122233
+P4 vs P5,code_family_code,0.09296360812732017
+P4 vs P5,tree_density,0.09160818648524581
+P4 vs P5,hour,0.09007708716671914
+P4 vs P5,Zone_id,0.08285983582027255
+P4 vs P5,ems_city30,0.08200569008477031
+P4 vs P5,PostalCode_id,0.0812156190513633
+P4 vs P5,prev_incident_same_place,0.08084623009199275
+P4 vs P5,ems_trend,0.08044597110711037
+P4 vs P5,ReportBeat_id,0.08042586053488776
+P4 vs P5,legacy_kw_report,0.07872548617888242
+P4 vs P5,zone_n,0.07694994483608752
+P4 vs P5,air_prev_temp,0.0765610970556736
+P4 vs P5,prev_incident_channel_code,0.07522719266125931
+P4 vs P5,place_type_n_7d,0.0730999584775418
+P4 vs P5,land_km2,0.07289485377259551
+P4 vs P5,tree_wind,0.07264018524438141
+P4 vs P5,InitialCaseTypeTrans_code,0.07046374923083931
+P4 vs P5,legacy_kw_traffic,0.06233945195890555
+P4 vs P5,ems_local90,0.05230299883987754
+P4 vs P5,channel_gap,0.052249621017836034
+P4 vs P5,ems_local30,0.046301114489324384
+P4 vs P5,grid_n_24h,0.04430946774664335
+P4 vs P5,place_n_7d,0.04262136924080551
+P4 vs P5,InitialCaseType_code,0.04250858281739056
+P4 vs P5,ems_local365,0.03933116630651056
+P4 vs P5,legacy_n_type_60m,0.0393103841051925
+P4 vs P5,grid_n_6h,0.035090321995085105
+P4 vs P5,asu_in_session,0.03416645841207355
+P4 vs P5,air_wind,0.034065261483192444
+P4 vs P5,grid_type_n_7d,0.02840818003460299
+P4 vs P5,type_fraction,0.025129288231255487
+P4 vs P5,legacy_kw_property,0.023500601804698817
+P4 vs P5,is_holiday,0.021661147504346445
+P4 vs P5,ems_target,0.021649297850672152
+P4 vs P5,place_prev2_same_type,0.02146250985970255
+P4 vs P5,same_channel,0.020398496504640207
+P4 vs P5,day_of_week,0.01998918283788953
+P4 vs P5,place_n_24h,0.01990411547012627
+P4 vs P5,grid_n_1h,0.015427843653014861
+P4 vs P5,place_prev_same_type,0.014478570508799747
+P4 vs P5,group_prior_1h,0.013276353653054684
+P4 vs P5,place_n_6h,0.012418269165209495
+P4 vs P5,legacy_n_grid_10m,0.01211113264434971
+P4 vs P5,ReportDistrict_id,0.011789960299211089
+P4 vs P5,phone_repeat,0.011033349233912302
+P4 vs P5,legacy_kw_juvenile,0.010992088456987403
+P4 vs P5,land_park_share,0.009968236787244676
+P4 vs P5,legacy_kw_violent,0.009958475171060853
+P4 vs P5,calendar_school,0.008753992355195805
+P4 vs P5,legacy_kw_alarm,0.008214959059841929
+P4 vs P5,prev_incident_same_type,0.007606521248362696
+P4 vs P5,asu_home_game_day,0.007268597898018924
+P4 vs P5,air_rain6,0.006562166759977117
+P4 vs P5,repeat_band,0.006229558510312926
+P4 vs P5,tree_rain,0.0056198760721599674
+P4 vs P5,legacy_n_typezone_30m,0.005586300783761543
+P4 vs P5,prev_incident_same_grid,0.005217236470343777
+P4 vs P5,place_n_1h,0.004994093776986119
+P4 vs P5,legacy_ct_suffixR,0.004987948821508326
+P4 vs P5,legacy_kw_crisis,0.004727179941255599
+P4 vs P5,grid_type_n_24h,0.0037493767013074826
+P4 vs P5,calendar_holiday,0.0037159413818699245
+P4 vs P5,grid_type_n_1h,0.0027567495126277204
+P4 vs P5,place_type_n_24h,0.002309015386344981
+P4 vs P5,air_visibility,0.0022679016037727706
+P4 vs P5,legacy_kw_domestic,0.0022329716721856126
+P4 vs P5,legacy_ct_is_alpha,0.0019945568446928514
+P4 vs P5,grid_type_n_6h,0.0017393508669556468
+P4 vs P5,air_rain,0.0013296947072376497
+P4 vs P5,tree_heat,0.0012280822302273007
+P4 vs P5,channel_type_prior_1h,0.0010858259956876282
+P4 vs P5,legacy_weekend,0.000993478621239774
+P4 vs P5,legacy_n_ll_10m,0.0007179209920309403
+P4 vs P5,legacy_kw_fire,0.0007166376253735506
+P4 vs P5,place_type_n_6h,0.000507840783939173
+P4 vs P5,place_type_n_1h,0.000500431064665463
+P4 vs P5,legacy_kw_weapon,0.0004092187737114727
+P4 vs P5,legacy_n_ll_1h,0.0002361992501391796
+P4 vs P5,land_park_after_dark,0.00020693076021416343
+P4 vs P5,legacy_kw_progress,0.00013515653245121936
+P4 vs P5,legacy_kw_injury,9.206122103933011e-05
+P4 vs P5,legacy_n_typegrid_30m,8.775152900852844e-05
+P4 vs P5,calendar_game,7.436865848831074e-05
+P4 vs P5,ctx_fire_wind,7.0362064548135095e-06
+P4 vs P5,legacy_has_ll,0.0
+P4 vs P5,air_dust,0.0
+P4 vs P5,air_storm,0.0
+P4 vs P5,air_rain_code,0.0
+P4 vs P5,ctx_visibility,0.0
+P4 vs P5,ctx_wet,0.0
+P4 vs P5,geo_missing,0.0
+P4 vs P5,geo_outside,0.0
+P4 vs P6,Type,20.95203759134165
+P4 vs P6,Type + line,9.344879230717197
+P4 vs P6,Type + place,7.6028010584414005
+P4 vs P6,Type + line + repeat pattern,5.829826023662463
+P4 vs P6,Reporting channel itself,5.627923160791397
+P4 vs P6,Type + line + time,4.412973050959408
+P4 vs P6,Type + zone,4.232289973064326
+P4 vs P6,Timestamp out of order,3.9475798532366753
+P4 vs P6,Time since similar call here,2.411267706658691
+P4 vs P6,repeat_n,1.7656491547822952
+P4 vs P6,City activity in past 6 hours,1.7185303419828415
+P4 vs P6,legacy_s_prev_city,1.4122880958020687
+P4 vs P6,place_gap_min,1.307321741245687
+P4 vs P6,since_previous_incident_min,1.3041101656854153
+P4 vs P6,Day of year,1.2779384590685368
+P4 vs P6,CallReceivedGroup_id,1.1708976635709405
+P4 vs P6,grid_type_gap_min,0.975299870595336
+P4 vs P6,legacy_s_prev_typegrid,0.8531344085931777
+P4 vs P6,CallReceivedType_id,0.8521052682772279
+P4 vs P6,legacy_s_prev_ll,0.8237512689083815
+P4 vs P6,shift_n,0.8159301029518247
+P4 vs P6,Time of day,0.7359691858291625
+P4 vs P6,Same type in past day,0.6858463864773512
+P4 vs P6,place_gap_since_officer_min,0.6281891479156911
+P4 vs P6,Latitude,0.5970779126510024
+P4 vs P6,grid_type_prev_channel_code,0.5955892871133983
+P4 vs P6,channel_n,0.5932577927596867
+P4 vs P6,place_type_prev_entry_delay_min,0.5751585944090039
+P4 vs P6,legacy_n_ll_30d,0.5695120400050655
+P4 vs P6,place_prev_entry_delay_min,0.5487835756503046
+P4 vs P6,prev_incident_p1,0.5227251295000315
+P4 vs P6,place_prev_p6,0.5227206833660603
+P4 vs P6,place_type_history_n,0.49946495704352856
+P4 vs P6,place_gap_since_911_min,0.46426613512448967
+P4 vs P6,prev_incident_channel_code,0.45758248469792306
+P4 vs P6,place_prev_p4,0.39771614223718643
+P4 vs P6,place_prev_channel_code,0.3879926260560751
+P4 vs P6,place_total_calls_before,0.3740860754624009
+P4 vs P6,place_type_n_7d,0.3730730529641732
+P4 vs P6,place_prev_p5,0.3727189642377198
+P4 vs P6,City activity in past hour,0.3649015580303967
+P4 vs P6,zone_n,0.3591144015081227
+P4 vs P6,place_prev_p1,0.3454401053022593
+P4 vs P6,place_gap_since_emergency_min,0.3279658961109817
+P4 vs P6,phone_repeat,0.32726215594448144
+P4 vs P6,minute_of_week,0.3190802598837763
+P4 vs P6,legacy_s_prev_grid,0.31688614399172366
+P4 vs P6,legacy_n_ll_365d,0.3046265938319266
+P4 vs P6,place_gap_since_phone_min,0.29768573679029936
+P4 vs P6,Longitude,0.2824206908699125
+P4 vs P6,Grid_id,0.2725224585738033
+P4 vs P6,channel_type_prior_7d,0.25468982197344303
+P4 vs P6,place_prev_p3,0.2399569398257881
+P4 vs P6,ems_city30,0.23669255059212443
+P4 vs P6,channel_count,0.23284525331109762
+P4 vs P6,grid_type_prev_entry_delay_min,0.2279727146960795
+P4 vs P6,code_number,0.2264145215740427
+P4 vs P6,grid_n_7d,0.2257088990882039
+P4 vs P6,place_prev_p9,0.21862124046310782
+P4 vs P6,legacy_n_lltype_365d,0.21615696535445747
+P4 vs P6,legacy_n_typezone_30m,0.20804836036404595
+P4 vs P6,place_gap2_min,0.20660593011416495
+P4 vs P6,legacy_n_city_15m,0.19250097952317446
+P4 vs P6,group_prior_7d,0.1899113841354847
+P4 vs P6,code_family_code,0.1890742596006021
+P4 vs P6,OccurrenceMonth,0.1875840398715809
+P4 vs P6,channel_gap,0.17970589152537286
+P4 vs P6,place_prev_type_code,0.17481076181866226
+P4 vs P6,place_prev_same_type,0.1732171792828012
+P4 vs P6,legacy_n_zone_60m,0.16935811412986368
+P4 vs P6,place_type_prev_channel_code,0.16438525170087812
+P4 vs P6,InitialCaseTypeGroup_code,0.16349192813504487
+P4 vs P6,place_prev2_same_type,0.15119419759139419
+P4 vs P6,place_prev_p2,0.1494426332646981
+P4 vs P6,incident_number_gap,0.14827712217811495
+P4 vs P6,asu_in_session,0.1466872808523476
+P4 vs P6,legacy_n_grid_7d,0.1368394368328154
+P4 vs P6,legacy_n_type_60m,0.13358827168121934
+P4 vs P6,InitialCaseType_code,0.13340384373441339
+P4 vs P6,legacy_n_city_60m,0.13084871883620508
+P4 vs P6,air_gust,0.1278171236626804
+P4 vs P6,CensusTractID_id,0.12738697358872741
+P4 vs P6,hour,0.12490765610709786
+P4 vs P6,InitialCaseTypeTrans_code,0.1185350677696988
+P4 vs P6,code_suffix_code,0.1129496644134633
+P4 vs P6,ems_local365,0.10523595404811202
+P4 vs P6,air_prev_temp,0.10010100994259119
+P4 vs P6,CharacterArea_id,0.09828820789698511
+P4 vs P6,ems_trend,0.09356832457706331
+P4 vs P6,legacy_kw_juvenile,0.08275738055817783
+P4 vs P6,tree_density,0.07502171443775295
+P4 vs P6,ReportBeat_id,0.07381204125704244
+P4 vs P6,prev_incident_same_place,0.06701926363166422
+P4 vs P6,grid_type_n_7d,0.06483489886159077
+P4 vs P6,land_km2,0.06243578065186738
+P4 vs P6,place_n_7d,0.060875696945004165
+P4 vs P6,repeat_band,0.05933685513446107
+P4 vs P6,Zone_id,0.051643811340909444
+P4 vs P6,air_wind,0.050980335334315896
+P4 vs P6,place_type_n_24h,0.050761808932293206
+P4 vs P6,grid_n_6h,0.049564403627300635
+P4 vs P6,legacy_kw_alarm,0.04926352924667298
+P4 vs P6,legacy_kw_traffic,0.04369360893178963
+P4 vs P6,grid_n_24h,0.04346113416249863
+P4 vs P6,ems_local30,0.043193978839553886
+P4 vs P6,legacy_kw_property,0.04249552128021605
+P4 vs P6,legacy_kw_report,0.03911987520405091
+P4 vs P6,ems_local90,0.037194396951235824
+P4 vs P6,place_n_24h,0.035360012989258394
+P4 vs P6,ReportDistrict_id,0.03049072429712396
+P4 vs P6,prev_incident_same_type,0.02798748247732874
+P4 vs P6,same_channel,0.02696806969470344
+P4 vs P6,PostalCode_id,0.02641647937707603
+P4 vs P6,tree_wind,0.02536821999819949
+P4 vs P6,place_type_n_6h,0.025363207394548223
+P4 vs P6,day_of_week,0.023222850264573935
+P4 vs P6,calendar_school,0.022743904497474432
+P4 vs P6,group_prior_1h,0.020604809280484915
+P4 vs P6,type_fraction,0.01937847537919879
+P4 vs P6,legacy_kw_violent,0.017975787963223407
+P4 vs P6,place_n_6h,0.017533631747937758
+P4 vs P6,legacy_ct_suffixR,0.01637656288949074
+P4 vs P6,ems_target,0.01621117070317268
+P4 vs P6,air_rain6,0.013168652658350766
+P4 vs P6,grid_type_n_6h,0.012630792534764622
+P4 vs P6,grid_type_n_24h,0.011863996420288457
+P4 vs P6,legacy_ct_is_alpha,0.0101060004599276
+P4 vs P6,is_holiday,0.010079855608637445
+P4 vs P6,prev_incident_same_grid,0.0067346411249218354
+P4 vs P6,place_n_1h,0.005536194635169522
+P4 vs P6,grid_n_1h,0.0053622696163984065
+P4 vs P6,tree_rain,0.005273694798233918
+P4 vs P6,grid_type_n_1h,0.004862115958530921
+P4 vs P6,legacy_kw_weapon,0.004653028037864714
+P4 vs P6,land_park_share,0.004599319814587942
+P4 vs P6,asu_home_game_day,0.004363081606925333
+P4 vs P6,legacy_kw_crisis,0.00427638698965893
+P4 vs P6,legacy_n_grid_10m,0.003353332390361174
+P4 vs P6,place_type_n_1h,0.002497293753549456
+P4 vs P6,channel_type_prior_1h,0.0021577109655481763
+P4 vs P6,land_park_after_dark,0.0020167927577858786
+P4 vs P6,air_visibility,0.0019395634008105844
+P4 vs P6,legacy_weekend,0.0019227098346163982
+P4 vs P6,legacy_kw_domestic,0.001772802992434208
+P4 vs P6,air_rain,0.0016250626285909675
+P4 vs P6,calendar_holiday,0.0012526750695656117
+P4 vs P6,legacy_n_typegrid_30m,0.000883152545611665
+P4 vs P6,legacy_kw_injury,0.0005136159816174767
+P4 vs P6,calendar_game,0.0004605423491739202
+P4 vs P6,tree_heat,0.00042109981222893106
+P4 vs P6,legacy_n_ll_10m,0.00038158371444296785
+P4 vs P6,legacy_n_ll_1h,0.0003679079295579868
+P4 vs P6,legacy_kw_fire,0.0002653390965861035
+P4 vs P6,legacy_kw_progress,0.0001991277920296852
+P4 vs P6,legacy_has_ll,0.0
+P4 vs P6,air_dust,0.0
+P4 vs P6,air_storm,0.0
+P4 vs P6,air_rain_code,0.0
+P4 vs P6,ctx_visibility,0.0
+P4 vs P6,ctx_wet,0.0
+P4 vs P6,ctx_fire_wind,0.0
+P4 vs P6,geo_missing,0.0
+P4 vs P6,geo_outside,0.0
+P4 vs P9,Type,43.252676890348084
+P4 vs P9,Type + line + time,7.651158726075664
+P4 vs P9,Type + place,7.521589502925053
+P4 vs P9,Type + line,7.339671616675332
+P4 vs P9,Type + zone,5.397050501778722
+P4 vs P9,channel_n,2.9618969298899174
+P4 vs P9,City activity in past 6 hours,1.8071705969050527
+P4 vs P9,Type + line + repeat pattern,1.334002420102479
+P4 vs P9,Day of year,0.9357718136161566
+P4 vs P9,place_prev_p6,0.807186568621546
+P4 vs P9,place_total_calls_before,0.7025505537167192
+P4 vs P9,place_prev_p9,0.6735574724152684
+P4 vs P9,CallReceivedType_id,0.625918410718441
+P4 vs P9,CallReceivedGroup_id,0.5723492335528135
+P4 vs P9,group_prior_7d,0.5264285076409578
+P4 vs P9,legacy_n_lltype_365d,0.48824675427749753
+P4 vs P9,place_prev_p4,0.4865741301327944
+P4 vs P9,City activity in past hour,0.47744104848243296
+P4 vs P9,code_number,0.4650431363843381
+P4 vs P9,legacy_n_ll_365d,0.45736471540294577
+P4 vs P9,legacy_s_prev_grid,0.43824025709182024
+P4 vs P9,place_prev_type_code,0.40994345233775675
+P4 vs P9,Time of day,0.40532225114293396
+P4 vs P9,grid_type_n_7d,0.39555813343031326
+P4 vs P9,legacy_s_prev_city,0.381308599608019
+P4 vs P9,grid_type_gap_min,0.3756761464755982
+P4 vs P9,place_type_prev_entry_delay_min,0.36244895483832806
+P4 vs P9,Same type in past day,0.347522224066779
+P4 vs P9,Reporting channel itself,0.3456235115882009
+P4 vs P9,minute_of_week,0.3364287947770208
+P4 vs P9,place_gap_since_officer_min,0.3245676583610475
+P4 vs P9,grid_type_prev_entry_delay_min,0.322058446938172
+P4 vs P9,Latitude,0.31911670113913715
+P4 vs P9,OccurrenceMonth,0.31186419937876053
+P4 vs P9,channel_count,0.3024955154396593
+P4 vs P9,Timestamp out of order,0.27408478525467217
+P4 vs P9,channel_type_prior_7d,0.2649305462837219
+P4 vs P9,place_gap_since_phone_min,0.2643463655840605
+P4 vs P9,place_gap_since_911_min,0.2596064439276233
+P4 vs P9,prev_incident_p1,0.2545692096464336
+P4 vs P9,legacy_s_prev_typegrid,0.25103324896190315
+P4 vs P9,Longitude,0.23793122172355652
+P4 vs P9,code_suffix_code,0.23729396465932945
+P4 vs P9,place_gap_since_emergency_min,0.23297521681524813
+P4 vs P9,code_family_code,0.2255905824713409
+P4 vs P9,shift_n,0.22538943169638512
+P4 vs P9,place_prev_entry_delay_min,0.2235028629656881
+P4 vs P9,incident_number_gap,0.21817020932212472
+P4 vs P9,CharacterArea_id,0.2104225423536263
+P4 vs P9,place_prev_p1,0.2096982633229345
+P4 vs P9,legacy_n_city_60m,0.20903547885245644
+P4 vs P9,place_type_history_n,0.20855965057853607
+P4 vs P9,CensusTractID_id,0.20762401074171066
+P4 vs P9,place_gap_min,0.20756151305977255
+P4 vs P9,InitialCaseType_code,0.2014611212071031
+P4 vs P9,since_previous_incident_min,0.19752618158236146
+P4 vs P9,place_gap2_min,0.19589670142158863
+P4 vs P9,grid_n_7d,0.1941196161787957
+P4 vs P9,Time since similar call here,0.18997829197905955
+P4 vs P9,place_prev_p5,0.17253131105098873
+P4 vs P9,legacy_n_city_15m,0.16464596317382527
+P4 vs P9,InitialCaseTypeTrans_code,0.15077665605349466
+P4 vs P9,place_prev_p3,0.150713354581967
+P4 vs P9,zone_n,0.1451546282041818
+P4 vs P9,legacy_kw_traffic,0.14191497378033088
+P4 vs P9,grid_type_prev_channel_code,0.13961481401929632
+P4 vs P9,ems_city30,0.13882914138957855
+P4 vs P9,legacy_s_prev_ll,0.13549098512157798
+P4 vs P9,place_type_n_7d,0.12853624118724838
+P4 vs P9,repeat_n,0.12355608958750963
+P4 vs P9,channel_gap,0.12098440609406678
+P4 vs P9,legacy_n_zone_60m,0.11540519713889807
+P4 vs P9,legacy_n_grid_7d,0.11510791315231471
+P4 vs P9,ems_local365,0.1140061137266457
+P4 vs P9,place_prev_p2,0.11244554386939853
+P4 vs P9,legacy_kw_property,0.11163594897152505
+P4 vs P9,tree_density,0.10987866320647298
+P4 vs P9,PostalCode_id,0.10952311032451688
+P4 vs P9,InitialCaseTypeGroup_code,0.10567807173356412
+P4 vs P9,Grid_id,0.10285472800023854
+P4 vs P9,grid_n_24h,0.10221236466895789
+P4 vs P9,ems_trend,0.09277801285497843
+P4 vs P9,ReportDistrict_id,0.09248510035104117
+P4 vs P9,ReportBeat_id,0.09044300811365247
+P4 vs P9,hour,0.08878233353607357
+P4 vs P9,place_n_7d,0.07483678864082322
+P4 vs P9,place_prev_channel_code,0.07449250831268728
+P4 vs P9,grid_type_n_24h,0.07437051776105362
+P4 vs P9,Zone_id,0.07244848500704393
+P4 vs P9,legacy_n_ll_30d,0.07114998315228149
+P4 vs P9,ems_local90,0.06532844970934092
+P4 vs P9,prev_incident_same_place,0.06202586542349309
+P4 vs P9,place_n_24h,0.058520054910331964
+P4 vs P9,air_wind,0.05789305013604462
+P4 vs P9,place_type_prev_channel_code,0.05764583000564015
+P4 vs P9,air_prev_temp,0.056875258684158325
+P4 vs P9,land_km2,0.05509246222209185
+P4 vs P9,tree_wind,0.049537957762368016
+P4 vs P9,legacy_n_type_60m,0.04927447414956986
+P4 vs P9,air_gust,0.04827318247407675
+P4 vs P9,grid_n_6h,0.04494614168652333
+P4 vs P9,asu_in_session,0.04435821941297035
+P4 vs P9,group_prior_1h,0.040368807851336896
+P4 vs P9,prev_incident_channel_code,0.03918293383321725
+P4 vs P9,type_fraction,0.038194374938029796
+P4 vs P9,ems_local30,0.03646343608852475
+P4 vs P9,same_channel,0.03443523160240147
+P4 vs P9,grid_n_1h,0.027514369008713402
+P4 vs P9,place_prev_same_type,0.026445995783433315
+P4 vs P9,legacy_kw_report,0.024755345060839318
+P4 vs P9,legacy_n_typezone_30m,0.022675692132906985
+P4 vs P9,day_of_week,0.022057651935028844
+P4 vs P9,ems_target,0.02022380026755854
+P4 vs P9,place_n_6h,0.0194595048269548
+P4 vs P9,calendar_school,0.018362504546530545
+P4 vs P9,repeat_band,0.01633855788895744
+P4 vs P9,place_prev2_same_type,0.013846146553987635
+P4 vs P9,legacy_kw_juvenile,0.013334133618627675
+P4 vs P9,place_n_1h,0.013070337378394468
+P4 vs P9,land_park_share,0.012017537053907288
+P4 vs P9,asu_home_game_day,0.011328876353218218
+P4 vs P9,channel_type_prior_1h,0.007831509079551324
+P4 vs P9,legacy_ct_is_alpha,0.0068378469659364765
+P4 vs P9,phone_repeat,0.006762334960512816
+P4 vs P9,is_holiday,0.006547256336489226
+P4 vs P9,air_rain6,0.00637563326745294
+P4 vs P9,legacy_ct_suffixR,0.006303175854554865
+P4 vs P9,prev_incident_same_grid,0.00608343322892324
+P4 vs P9,legacy_kw_alarm,0.005661887076257698
+P4 vs P9,place_type_n_24h,0.0050234131267643525
+P4 vs P9,prev_incident_same_type,0.004898915464764285
+P4 vs P9,grid_type_n_1h,0.004867740817644516
+P4 vs P9,legacy_n_grid_10m,0.003627568869660535
+P4 vs P9,grid_type_n_6h,0.0029966995625727577
+P4 vs P9,legacy_kw_violent,0.0026581539709695785
+P4 vs P9,legacy_weekend,0.0026271517908753594
+P4 vs P9,air_visibility,0.0019518472108757123
+P4 vs P9,tree_rain,0.0018038344132946802
+P4 vs P9,place_type_n_6h,0.0015664366310375042
+P4 vs P9,legacy_kw_domestic,0.0014211477428602846
+P4 vs P9,legacy_kw_crisis,0.0013243403195701828
+P4 vs P9,air_rain,0.001175059333036188
+P4 vs P9,calendar_holiday,0.001163753713242954
+P4 vs P9,legacy_kw_weapon,0.0011574568598007315
+P4 vs P9,tree_heat,0.001121273999160621
+P4 vs P9,legacy_n_ll_10m,0.0005168207444512517
+P4 vs P9,place_type_n_1h,0.0003595771804612013
+P4 vs P9,land_park_after_dark,0.00022487633486889533
+P4 vs P9,legacy_kw_injury,0.00021800405457383928
+P4 vs P9,legacy_kw_fire,0.0002043231615971308
+P4 vs P9,legacy_n_ll_1h,0.00016337044189640435
+P4 vs P9,legacy_n_typegrid_30m,0.00012070714183209928
+P4 vs P9,legacy_kw_progress,0.00010351358105253893
+P4 vs P9,calendar_game,3.663634845452179e-05
+P4 vs P9,legacy_has_ll,0.0
+P4 vs P9,air_dust,0.0
+P4 vs P9,air_storm,0.0
+P4 vs P9,air_rain_code,0.0
+P4 vs P9,ctx_visibility,0.0
+P4 vs P9,ctx_wet,0.0
+P4 vs P9,ctx_fire_wind,0.0
+P4 vs P9,geo_missing,0.0
+P4 vs P9,geo_outside,0.0
+P5 vs P6,Type,21.56356191483792
+P5 vs P6,Type + place,8.68773199885618
+P5 vs P6,Type + line,7.633942958898842
+P5 vs P6,Type + line + time,7.313241002382711
+P5 vs P6,Type + line + repeat pattern,5.269278340099845
+P5 vs P6,Type + zone,5.03252790402621
+P5 vs P6,Reporting channel itself,4.3006221409887075
+P5 vs P6,Timestamp out of order,3.600320627912879
+P5 vs P6,Time since similar call here,1.980829758103937
+P5 vs P6,repeat_n,1.7034332416951656
+P5 vs P6,place_gap_min,1.4437487414106727
+P5 vs P6,City activity in past 6 hours,1.4252410186454654
+P5 vs P6,legacy_s_prev_city,1.3793833581730723
+P5 vs P6,place_prev_p6,1.3128769481554627
+P5 vs P6,legacy_s_prev_ll,1.2752777095884085
+P5 vs P6,Day of year,1.0895169842988253
+P5 vs P6,since_previous_incident_min,1.0632941219955683
+P5 vs P6,place_prev_p5,0.9595922455191612
+P5 vs P6,grid_type_gap_min,0.9515601331368089
+P5 vs P6,shift_n,0.8172026118263602
+P5 vs P6,legacy_s_prev_typegrid,0.8088080291636287
+P5 vs P6,place_total_calls_before,0.7050610969308764
+P5 vs P6,Latitude,0.6253933263942599
+P5 vs P6,Same type in past day,0.6094009969383478
+P5 vs P6,place_gap_since_emergency_min,0.5961864558048546
+P5 vs P6,place_prev_p4,0.5840165046975017
+P5 vs P6,Time of day,0.5440974840894341
+P5 vs P6,legacy_s_prev_grid,0.540956393815577
+P5 vs P6,place_type_history_n,0.5239568231627345
+P5 vs P6,place_gap_since_officer_min,0.5084165628068149
+P5 vs P6,prev_incident_p1,0.48418743582442403
+P5 vs P6,place_prev_channel_code,0.46603291761130095
+P5 vs P6,legacy_n_ll_30d,0.4657782029826194
+P5 vs P6,place_prev_p1,0.43263861653394997
+P5 vs P6,prev_incident_channel_code,0.41694487468339503
+P5 vs P6,place_gap_since_911_min,0.4130019985605031
+P5 vs P6,place_prev_entry_delay_min,0.3864844925701618
+P5 vs P6,place_gap_since_phone_min,0.3786510906647891
+P5 vs P6,Longitude,0.3711262936703861
+P5 vs P6,place_prev_p3,0.3673816663213074
+P5 vs P6,place_prev_p9,0.35778410360217094
+P5 vs P6,minute_of_week,0.3543799694161862
+P5 vs P6,grid_type_prev_channel_code,0.34393397183157504
+P5 vs P6,place_type_n_7d,0.3404497284791432
+P5 vs P6,phone_repeat,0.33584657660685474
+P5 vs P6,CallReceivedGroup_id,0.33189538685837755
+P5 vs P6,grid_type_prev_entry_delay_min,0.33000985416583717
+P5 vs P6,place_type_prev_entry_delay_min,0.3210462843999266
+P5 vs P6,Grid_id,0.28828438371419907
+P5 vs P6,zone_n,0.28210275946184993
+P5 vs P6,grid_n_7d,0.2744450098834932
+P5 vs P6,City activity in past hour,0.26597494608722627
+P5 vs P6,CallReceivedType_id,0.2652548507321626
+P5 vs P6,place_gap2_min,0.2563286379445344
+P5 vs P6,place_prev_p2,0.2517005261033773
+P5 vs P6,code_suffix_code,0.24726148141780868
+P5 vs P6,place_prev_type_code,0.23344923462718725
+P5 vs P6,ems_city30,0.21500064199790356
+P5 vs P6,code_family_code,0.21417753945570436
+P5 vs P6,channel_count,0.21369053865782917
+P5 vs P6,legacy_n_lltype_365d,0.21199639886617658
+P5 vs P6,legacy_n_ll_365d,0.21099869208410382
+P5 vs P6,OccurrenceMonth,0.20102774660335854
+P5 vs P6,code_number,0.17709734267555177
+P5 vs P6,channel_gap,0.17146307765506208
+P5 vs P6,legacy_n_grid_7d,0.1699317655293271
+P5 vs P6,legacy_n_city_15m,0.16278006613720208
+P5 vs P6,group_prior_7d,0.15656194696202874
+P5 vs P6,place_prev_same_type,0.15480543382000175
+P5 vs P6,asu_in_session,0.15264819283038378
+P5 vs P6,CensusTractID_id,0.1481742027681321
+P5 vs P6,channel_n,0.13497527071740478
+P5 vs P6,place_prev2_same_type,0.1339416685514152
+P5 vs P6,channel_type_prior_7d,0.12797404546290636
+P5 vs P6,legacy_n_typezone_30m,0.1266243298741756
+P5 vs P6,InitialCaseType_code,0.12393428711220622
+P5 vs P6,InitialCaseTypeGroup_code,0.11704094999004154
+P5 vs P6,incident_number_gap,0.11407531111035496
+P5 vs P6,place_type_prev_channel_code,0.11121738364454359
+P5 vs P6,InitialCaseTypeTrans_code,0.10592619463568553
+P5 vs P6,hour,0.1036114098969847
+P5 vs P6,legacy_n_zone_60m,0.09960929653607309
+P5 vs P6,legacy_n_type_60m,0.0951246561598964
+P5 vs P6,ems_trend,0.09164462075568734
+P5 vs P6,ems_local365,0.08829877176322042
+P5 vs P6,land_km2,0.08742372808046638
+P5 vs P6,legacy_n_city_60m,0.08709005216951482
+P5 vs P6,PostalCode_id,0.08615968184312806
+P5 vs P6,CharacterArea_id,0.08281401760177687
+P5 vs P6,legacy_kw_property,0.07738955324748531
+P5 vs P6,air_prev_temp,0.07622081623412669
+P5 vs P6,prev_incident_same_place,0.06671438011107966
+P5 vs P6,place_n_7d,0.06663978533470072
+P5 vs P6,Zone_id,0.06475502188550308
+P5 vs P6,ReportBeat_id,0.0628786173183471
+P5 vs P6,grid_type_n_7d,0.060040332929929704
+P5 vs P6,air_gust,0.059369256254285574
+P5 vs P6,repeat_band,0.05191210535122081
+P5 vs P6,legacy_kw_alarm,0.05112243327312171
+P5 vs P6,tree_wind,0.04834267264232039
+P5 vs P6,tree_density,0.04644676716998219
+P5 vs P6,place_type_n_24h,0.045124634401872754
+P5 vs P6,ems_local30,0.044095078832469874
+P5 vs P6,grid_n_24h,0.04224981559673324
+P5 vs P6,air_wind,0.039359145099297166
+P5 vs P6,place_n_24h,0.03651099174749106
+P5 vs P6,ems_local90,0.03438833693508058
+P5 vs P6,legacy_kw_juvenile,0.031423784756952955
+P5 vs P6,legacy_kw_violent,0.03081601549274637
+P5 vs P6,grid_n_6h,0.029723188650677912
+P5 vs P6,legacy_kw_traffic,0.028346870050881986
+P5 vs P6,day_of_week,0.02656963728077244
+P5 vs P6,ReportDistrict_id,0.022630248407949694
+P5 vs P6,calendar_school,0.022220877988729626
+P5 vs P6,place_type_n_6h,0.019846930837957185
+P5 vs P6,same_channel,0.019560955639462915
+P5 vs P6,prev_incident_same_type,0.01761181355686858
+P5 vs P6,legacy_ct_suffixR,0.01756272143393289
+P5 vs P6,legacy_kw_report,0.01716978320655471
+P5 vs P6,place_n_6h,0.016123595123644915
+P5 vs P6,type_fraction,0.015256183658493681
+P5 vs P6,land_park_share,0.0138213119644206
+P5 vs P6,group_prior_1h,0.011453006824012846
+P5 vs P6,grid_n_1h,0.01086871707229875
+P5 vs P6,grid_type_n_6h,0.010570771519269329
+P5 vs P6,grid_type_n_24h,0.010314424333046189
+P5 vs P6,legacy_ct_is_alpha,0.008951091091148555
+P5 vs P6,is_holiday,0.00883383958353079
+P5 vs P6,legacy_kw_crisis,0.006826401247963076
+P5 vs P6,legacy_n_grid_10m,0.005261957747279666
+P5 vs P6,tree_rain,0.004701205456512979
+P5 vs P6,legacy_kw_weapon,0.0036985658662160854
+P5 vs P6,ems_target,0.0035759783204412083
+P5 vs P6,legacy_kw_domestic,0.0035562668635975565
+P5 vs P6,prev_incident_same_grid,0.00355552733708464
+P5 vs P6,place_n_1h,0.0020475719957175893
+P5 vs P6,grid_type_n_1h,0.0017468490532337453
+P5 vs P6,place_type_n_1h,0.0017086970092350382
+P5 vs P6,land_park_after_dark,0.0016435049074061678
+P5 vs P6,legacy_weekend,0.0015394293495774036
+P5 vs P6,asu_home_game_day,0.0013582779029093215
+P5 vs P6,calendar_holiday,0.0009360239055240526
+P5 vs P6,channel_type_prior_1h,0.00092355667220545
+P5 vs P6,legacy_n_typegrid_30m,0.0006574170733983918
+P5 vs P6,legacy_kw_fire,0.0006281020232563604
+P5 vs P6,air_rain6,0.0006260748687054729
+P5 vs P6,tree_heat,0.00046720797945454246
+P5 vs P6,legacy_kw_injury,0.0003679744841065257
+P5 vs P6,calendar_game,0.00034737003716145404
+P5 vs P6,legacy_kw_progress,0.00027647133407526775
+P5 vs P6,air_visibility,0.00021224056308710715
+P5 vs P6,legacy_n_ll_10m,0.00020680697224406683
+P5 vs P6,legacy_n_ll_1h,0.00019078368865166337
+P5 vs P6,ctx_fire_wind,5.791312474912047e-06
+P5 vs P6,legacy_has_ll,0.0
+P5 vs P6,air_rain,0.0
+P5 vs P6,air_dust,0.0
+P5 vs P6,air_storm,0.0
+P5 vs P6,air_rain_code,0.0
+P5 vs P6,ctx_visibility,0.0
+P5 vs P6,ctx_wet,0.0
+P5 vs P6,geo_missing,0.0
+P5 vs P6,geo_outside,0.0
+P5 vs P9,Type,42.56767894010409
+P5 vs P9,Type + line + time,10.497594563057646
+P5 vs P9,Type + place,7.434683766681701
+P5 vs P9,Type + line,6.056249277316965
+P5 vs P9,Type + zone,5.268948397715576
+P5 vs P9,channel_n,2.6399641633033752
+P5 vs P9,City activity in past 6 hours,1.2512163585051894
+P5 vs P9,Type + line + repeat pattern,1.202400877722539
+P5 vs P9,place_prev_p5,0.8477975390851498
+P5 vs P9,Day of year,0.7938173140864819
+P5 vs P9,place_prev_p9,0.7204530402086675
+P5 vs P9,place_prev_p6,0.6642628021072596
+P5 vs P9,place_total_calls_before,0.6390767018310726
+P5 vs P9,code_suffix_code,0.6088333484949544
+P5 vs P9,legacy_s_prev_ll,0.536603917600587
+P5 vs P9,place_prev_p4,0.5115506881847978
+P5 vs P9,legacy_n_lltype_365d,0.5066435155458747
+P5 vs P9,legacy_s_prev_grid,0.5024911765940487
+P5 vs P9,code_number,0.4724889706121757
+P5 vs P9,grid_type_n_7d,0.44427077891305083
+P5 vs P9,Reporting channel itself,0.4430080603342503
+P5 vs P9,place_type_prev_entry_delay_min,0.4410224608145654
+P5 vs P9,place_prev_type_code,0.409151166677475
+P5 vs P9,grid_type_gap_min,0.4049032651819289
+P5 vs P9,place_gap_since_emergency_min,0.39389122533611953
+P5 vs P9,Same type in past day,0.39029610902070994
+P5 vs P9,grid_type_prev_entry_delay_min,0.3891431693919003
+P5 vs P9,group_prior_7d,0.3689149282872677
+P5 vs P9,Latitude,0.35156376380473375
+P5 vs P9,City activity in past hour,0.3504121508449316
+P5 vs P9,Time of day,0.34065460530109704
+P5 vs P9,place_type_history_n,0.322217692155391
+P5 vs P9,place_gap_min,0.3205265386495739
+P5 vs P9,legacy_n_ll_365d,0.31652953336015344
+P5 vs P9,channel_count,0.3150202082470059
+P5 vs P9,minute_of_week,0.3108690825756639
+P5 vs P9,prev_incident_p1,0.3028902099467814
+P5 vs P9,place_gap_since_911_min,0.2996448292396962
+P5 vs P9,CallReceivedGroup_id,0.2936749047330522
+P5 vs P9,OccurrenceMonth,0.2905734937521629
+P5 vs P9,place_prev_p3,0.29020244092680514
+P5 vs P9,legacy_s_prev_city,0.2894528084434569
+P5 vs P9,code_family_code,0.2750592730008065
+P5 vs P9,grid_n_7d,0.26416405325289816
+P5 vs P9,legacy_kw_property,0.24634695940767412
+P5 vs P9,place_gap_since_phone_min,0.24523105658590794
+P5 vs P9,place_gap2_min,0.2365566329099238
+P5 vs P9,InitialCaseTypeGroup_code,0.22642733517568556
+P5 vs P9,place_gap_since_officer_min,0.22584336320869625
+P5 vs P9,Timestamp out of order,0.22335629747249183
+P5 vs P9,Time since similar call here,0.2214343931991607
+P5 vs P9,Longitude,0.21924069477245212
+P5 vs P9,legacy_s_prev_typegrid,0.21870795905124396
+P5 vs P9,place_prev_entry_delay_min,0.21181117929518223
+P5 vs P9,InitialCaseType_code,0.20010829018428922
+P5 vs P9,incident_number_gap,0.1802982051158324
+P5 vs P9,zone_n,0.17630142625421286
+P5 vs P9,shift_n,0.17463019164279103
+P5 vs P9,CensusTractID_id,0.16603824612684548
+P5 vs P9,CharacterArea_id,0.16170627874089405
+P5 vs P9,PostalCode_id,0.15709766536019742
+P5 vs P9,ems_city30,0.15380180347710845
+P5 vs P9,InitialCaseTypeTrans_code,0.1519258082844317
+P5 vs P9,place_prev_p1,0.1472509615123272
+P5 vs P9,place_prev_channel_code,0.1471696230582893
+P5 vs P9,legacy_n_city_15m,0.14652465586550534
+P5 vs P9,place_type_n_7d,0.14350465981988236
+P5 vs P9,since_previous_incident_min,0.14314711769111454
+P5 vs P9,legacy_n_city_60m,0.13999284978490323
+P5 vs P9,channel_type_prior_7d,0.1370273195207119
+P5 vs P9,legacy_n_grid_7d,0.13680925406515598
+P5 vs P9,ems_local365,0.1356510818004608
+P5 vs P9,Grid_id,0.1301967320614494
+P5 vs P9,grid_n_24h,0.12158699333667752
+P5 vs P9,place_prev_p2,0.11396465211873874
+P5 vs P9,legacy_n_ll_30d,0.11082839500159025
+P5 vs P9,channel_gap,0.108986520441249
+P5 vs P9,ems_local90,0.103938952088356
+P5 vs P9,Zone_id,0.10262651124503462
+P5 vs P9,ReportDistrict_id,0.09805845387745647
+P5 vs P9,prev_incident_same_place,0.09049715375294907
+P5 vs P9,legacy_kw_traffic,0.08999100655546498
+P5 vs P9,repeat_n,0.07951029762625694
+P5 vs P9,ReportBeat_id,0.07841046899557112
+P5 vs P9,hour,0.07208363217068836
+P5 vs P9,air_gust,0.07056069863028824
+P5 vs P9,prev_incident_channel_code,0.06763217173283918
+P5 vs P9,ems_trend,0.06189960404299199
+P5 vs P9,asu_in_session,0.06121201990754343
+P5 vs P9,grid_type_n_24h,0.06067350679222726
+P5 vs P9,land_km2,0.059430047869682305
+P5 vs P9,place_n_24h,0.05484473952674307
+P5 vs P9,tree_density,0.05282543832436203
+P5 vs P9,ems_local30,0.052070223959162824
+P5 vs P9,place_n_7d,0.05042123938619625
+P5 vs P9,group_prior_1h,0.049679645569995046
+P5 vs P9,legacy_n_zone_60m,0.04762460361234843
+P5 vs P9,air_wind,0.04744485206902027
+P5 vs P9,grid_n_1h,0.03654313206789083
+P5 vs P9,grid_type_prev_channel_code,0.03468290198361501
+P5 vs P9,tree_wind,0.032517994870431714
+P5 vs P9,legacy_n_type_60m,0.03192597618908621
+P5 vs P9,grid_n_6h,0.03096686687786132
+P5 vs P9,place_type_prev_channel_code,0.030807981020188887
+P5 vs P9,type_fraction,0.029601027927128598
+P5 vs P9,air_prev_temp,0.024674530257470906
+P5 vs P9,day_of_week,0.02143086332216626
+P5 vs P9,place_prev2_same_type,0.01951886292954441
+P5 vs P9,land_park_share,0.01880379550857469
+P5 vs P9,same_channel,0.01758100207916868
+P5 vs P9,repeat_band,0.017483011753938623
+P5 vs P9,legacy_kw_report,0.016217972741287667
+P5 vs P9,place_n_6h,0.015341637343226466
+P5 vs P9,calendar_school,0.014090929820667952
+P5 vs P9,place_prev_same_type,0.01381674870935967
+P5 vs P9,legacy_n_typezone_30m,0.013520390362828037
+P5 vs P9,legacy_kw_alarm,0.011691147145484136
+P5 vs P9,legacy_n_grid_10m,0.01112378772450029
+P5 vs P9,is_holiday,0.010958365252008662
+P5 vs P9,legacy_kw_violent,0.00882379672702882
+P5 vs P9,legacy_ct_is_alpha,0.008497488806824547
+P5 vs P9,phone_repeat,0.006766490871086716
+P5 vs P9,place_n_1h,0.006699764948962183
+P5 vs P9,place_type_n_24h,0.0065477335047035
+P5 vs P9,channel_type_prior_1h,0.00632869460969232
+P5 vs P9,legacy_kw_juvenile,0.005661341070663183
+P5 vs P9,prev_incident_same_grid,0.005593685142230242
+P5 vs P9,legacy_kw_crisis,0.004405189771205187
+P5 vs P9,CallReceivedType_id,0.004324859510234091
+P5 vs P9,prev_incident_same_type,0.004141668730881064
+P5 vs P9,ems_target,0.0038991273759165774
+P5 vs P9,asu_home_game_day,0.003171856191329425
+P5 vs P9,legacy_kw_domestic,0.0030843606436974365
+P5 vs P9,legacy_weekend,0.003008668065376696
+P5 vs P9,legacy_ct_suffixR,0.00290964584928588
+P5 vs P9,grid_type_n_6h,0.0020153451259830035
+P5 vs P9,tree_rain,0.0019167225837009025
+P5 vs P9,legacy_n_ll_10m,0.0011414450535482954
+P5 vs P9,calendar_holiday,0.0010011453741753937
+P5 vs P9,place_type_n_6h,0.0009819277693168258
+P5 vs P9,place_type_n_1h,0.0007278864732143119
+P5 vs P9,legacy_kw_fire,0.0007009838573139858
+P5 vs P9,legacy_kw_weapon,0.0007009205564827424
+P5 vs P9,grid_type_n_1h,0.0006412047150661236
+P5 vs P9,tree_heat,0.00033056247957574664
+P5 vs P9,legacy_kw_injury,0.00025273158212257835
+P5 vs P9,legacy_n_ll_1h,0.00019477429850667247
+P5 vs P9,air_rain6,0.00012812917566407123
+P5 vs P9,air_visibility,0.00012355232229310786
+P5 vs P9,land_park_after_dark,0.00011252939975747721
+P5 vs P9,legacy_n_typegrid_30m,6.175530188556876e-05
+P5 vs P9,calendar_game,3.082484090555226e-05
+P5 vs P9,legacy_kw_progress,1.914907016953293e-05
+P5 vs P9,ctx_fire_wind,5.48135983535758e-06
+P5 vs P9,legacy_has_ll,0.0
+P5 vs P9,air_rain,0.0
+P5 vs P9,air_dust,0.0
+P5 vs P9,air_storm,0.0
+P5 vs P9,air_rain_code,0.0
+P5 vs P9,ctx_visibility,0.0
+P5 vs P9,ctx_wet,0.0
+P5 vs P9,geo_missing,0.0
+P5 vs P9,geo_outside,0.0
+P6 vs P9,Type,26.707683306885883
+P6 vs P9,Type + place,10.475454319268465
+P6 vs P9,Type + line + time,5.9477528501302
+P6 vs P9,Reporting channel itself,4.628530438989401
+P6 vs P9,Type + line,4.573974029975943
+P6 vs P9,Type + line + repeat pattern,4.260946804424748
+P6 vs P9,Type + zone,3.28493348590564
+P6 vs P9,channel_n,2.808601278811693
+P6 vs P9,City activity in past 6 hours,2.0576092023402452
+P6 vs P9,Timestamp out of order,2.0308936946094036
+P6 vs P9,repeat_n,1.5630209743976593
+P6 vs P9,Time since similar call here,1.4939294976647943
+P6 vs P9,legacy_s_prev_city,1.3673004852607846
+P6 vs P9,grid_type_gap_min,1.116630930453539
+P6 vs P9,place_prev_p6,0.9910409892909229
+P6 vs P9,Day of year,0.9145695213228464
+P6 vs P9,legacy_s_prev_typegrid,0.879634388256818
+P6 vs P9,Latitude,0.8291717576794326
+P6 vs P9,Same type in past day,0.7772048152983188
+P6 vs P9,place_gap_min,0.74195028655231
+P6 vs P9,shift_n,0.7014905735850334
+P6 vs P9,place_type_prev_entry_delay_min,0.6480021239258349
+P6 vs P9,since_previous_incident_min,0.6465432839468122
+P6 vs P9,Time of day,0.6367119695059955
+P6 vs P9,CallReceivedGroup_id,0.6166901730466633
+P6 vs P9,place_prev_p9,0.5994230394717306
+P6 vs P9,legacy_s_prev_ll,0.5975937142502517
+P6 vs P9,prev_incident_p1,0.520842656493187
+P6 vs P9,place_type_history_n,0.5179403023794293
+P6 vs P9,legacy_n_ll_30d,0.5096659569535404
+P6 vs P9,channel_count,0.499254323542118
+P6 vs P9,place_gap_since_officer_min,0.47489885007962584
+P6 vs P9,legacy_n_lltype_365d,0.4644971755333245
+P6 vs P9,place_total_calls_before,0.4411865146830678
+P6 vs P9,legacy_s_prev_grid,0.43141437438316643
+P6 vs P9,place_gap_since_emergency_min,0.4147769457194954
+P6 vs P9,place_prev_p1,0.41314401803538203
+P6 vs P9,Grid_id,0.4041230557486415
+P6 vs P9,minute_of_week,0.3962869606912136
+P6 vs P9,grid_type_n_7d,0.38134069018997246
+P6 vs P9,City activity in past hour,0.38087262888439
+P6 vs P9,Longitude,0.37135004717856646
+P6 vs P9,zone_n,0.35931377997621894
+P6 vs P9,code_number,0.3555105953710153
+P6 vs P9,place_prev_entry_delay_min,0.34989032172597945
+P6 vs P9,grid_type_prev_entry_delay_min,0.33253397326916456
+P6 vs P9,prev_incident_channel_code,0.3174693272449076
+P6 vs P9,CallReceivedType_id,0.3076556669548154
+P6 vs P9,group_prior_7d,0.29936586041003466
+P6 vs P9,grid_type_prev_channel_code,0.28935582865960896
+P6 vs P9,place_gap_since_phone_min,0.28115931199863553
+P6 vs P9,place_prev_p5,0.276710819453001
+P6 vs P9,legacy_n_ll_365d,0.2732354069594294
+P6 vs P9,place_type_n_7d,0.26512179168639705
+P6 vs P9,place_prev_type_code,0.26241082011256367
+P6 vs P9,place_prev_p4,0.26206053874921054
+P6 vs P9,place_gap_since_911_min,0.2555201741633937
+P6 vs P9,ems_city30,0.24535602051764724
+P6 vs P9,grid_n_7d,0.24095896678045392
+P6 vs P9,phone_repeat,0.23482948541641233
+P6 vs P9,place_prev_channel_code,0.23286190954968333
+P6 vs P9,place_gap2_min,0.21759909065440297
+P6 vs P9,OccurrenceMonth,0.2081798299914226
+P6 vs P9,code_suffix_code,0.20092533947899935
+P6 vs P9,place_prev_p3,0.20044651697389781
+P6 vs P9,legacy_n_city_15m,0.1960071458015591
+P6 vs P9,place_prev_p2,0.1942868633195758
+P6 vs P9,tree_density,0.19370926730334756
+P6 vs P9,legacy_kw_property,0.1919505202095024
+P6 vs P9,InitialCaseTypeGroup_code,0.19165793125284833
+P6 vs P9,code_family_code,0.16150172264315188
+P6 vs P9,incident_number_gap,0.1612737769028172
+P6 vs P9,place_prev_same_type,0.16115696122869846
+P6 vs P9,CensusTractID_id,0.15405829809606075
+P6 vs P9,legacy_n_grid_7d,0.15236394834937528
+P6 vs P9,InitialCaseTypeTrans_code,0.14918619592208415
+P6 vs P9,ems_local365,0.1489809337072074
+P6 vs P9,legacy_n_city_60m,0.1464739485818427
+P6 vs P9,InitialCaseType_code,0.13822042616084218
+P6 vs P9,legacy_n_typezone_30m,0.12430554295133334
+P6 vs P9,channel_type_prior_7d,0.1224259352311492
+P6 vs P9,hour,0.11973383219446987
+P6 vs P9,place_prev2_same_type,0.11929251835681498
+P6 vs P9,channel_gap,0.11102888151071966
+P6 vs P9,air_gust,0.10581854917109013
+P6 vs P9,ems_trend,0.10150356148369609
+P6 vs P9,PostalCode_id,0.09819614712614566
+P6 vs P9,place_type_prev_channel_code,0.09694380231667309
+P6 vs P9,ReportDistrict_id,0.09611520782345906
+P6 vs P9,grid_n_24h,0.09434858709573746
+P6 vs P9,legacy_n_zone_60m,0.08628845284692943
+P6 vs P9,asu_in_session,0.08574511320330203
+P6 vs P9,legacy_kw_traffic,0.08157509097509318
+P6 vs P9,place_n_7d,0.0804901048541069
+P6 vs P9,legacy_n_type_60m,0.08007980324327944
+P6 vs P9,air_wind,0.07873912411741912
+P6 vs P9,ems_local90,0.07345978752709924
+P6 vs P9,CharacterArea_id,0.07071413530502468
+P6 vs P9,prev_incident_same_place,0.06655367216444574
+P6 vs P9,Zone_id,0.06456076755421236
+P6 vs P9,grid_type_n_24h,0.06428675065399146
+P6 vs P9,ReportBeat_id,0.0625643742387183
+P6 vs P9,group_prior_1h,0.057331751799210906
+P6 vs P9,air_prev_temp,0.054540881887078285
+P6 vs P9,place_n_24h,0.05198477616067976
+P6 vs P9,repeat_band,0.0463362268928904
+P6 vs P9,land_km2,0.04432232037652283
+P6 vs P9,place_type_n_24h,0.044042065856046975
+P6 vs P9,ems_local30,0.038212665938772254
+P6 vs P9,grid_n_1h,0.03716091356182005
+P6 vs P9,legacy_kw_alarm,0.035355029971924516
+P6 vs P9,grid_n_6h,0.033806310428190045
+P6 vs P9,calendar_school,0.03118718019686639
+P6 vs P9,day_of_week,0.029753220842394512
+P6 vs P9,type_fraction,0.029585748416138813
+P6 vs P9,place_n_6h,0.02647647050616797
+P6 vs P9,same_channel,0.025652493350207802
+P6 vs P9,prev_incident_same_type,0.025114964664680883
+P6 vs P9,legacy_ct_suffixR,0.019684698563651182
+P6 vs P9,place_type_n_6h,0.01896513022802537
+P6 vs P9,tree_wind,0.01569635263876989
+P6 vs P9,grid_type_n_6h,0.013956221824628301
+P6 vs P9,legacy_ct_is_alpha,0.013794323254842311
+P6 vs P9,legacy_kw_violent,0.013775283889117416
+P6 vs P9,place_n_1h,0.010519054257201786
+P6 vs P9,legacy_kw_juvenile,0.010408901856862938
+P6 vs P9,legacy_kw_report,0.008057671788264997
+P6 vs P9,land_park_share,0.007273684139363467
+P6 vs P9,channel_type_prior_1h,0.005418545479187742
+P6 vs P9,ems_target,0.005248076529824174
+P6 vs P9,is_holiday,0.004051802654430503
+P6 vs P9,asu_home_game_day,0.003828872737358324
+P6 vs P9,legacy_n_grid_10m,0.003692197616601333
+P6 vs P9,legacy_kw_crisis,0.0033842697057480105
+P6 vs P9,legacy_weekend,0.003259495504607912
+P6 vs P9,place_type_n_1h,0.002729293779339059
+P6 vs P9,grid_type_n_1h,0.00256057717706426
+P6 vs P9,legacy_kw_weapon,0.0022862958358018655
+P6 vs P9,prev_incident_same_grid,0.0013141388769781768
+P6 vs P9,air_rain6,0.001164423953014193
+P6 vs P9,land_park_after_dark,0.001160149782663211
+P6 vs P9,legacy_kw_domestic,0.0010869383622775783
+P6 vs P9,legacy_n_ll_10m,0.0005855095841980073
+P6 vs P9,legacy_n_typegrid_30m,0.0004713783437182428
+P6 vs P9,tree_heat,0.00044383820932125667
+P6 vs P9,calendar_game,0.00033390871976735065
+P6 vs P9,legacy_kw_fire,0.0002828100468832417
+P6 vs P9,legacy_kw_progress,0.00025586187416593015
+P6 vs P9,legacy_n_ll_1h,0.00021342823447412224
+P6 vs P9,legacy_kw_injury,0.00015347743817528678
+P6 vs P9,calendar_holiday,0.00013224373151388133
+P6 vs P9,legacy_has_ll,0.0
+P6 vs P9,tree_rain,0.0
+P6 vs P9,air_visibility,0.0
+P6 vs P9,air_rain,0.0
+P6 vs P9,air_dust,0.0
+P6 vs P9,air_storm,0.0
+P6 vs P9,air_rain_code,0.0
+P6 vs P9,ctx_visibility,0.0
+P6 vs P9,ctx_wet,0.0
+P6 vs P9,ctx_fire_wind,0.0
+P6 vs P9,geo_missing,0.0
+P6 vs P9,geo_outside,0.0
